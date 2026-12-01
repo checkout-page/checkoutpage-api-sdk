@@ -10,6 +10,14 @@
       {
         "label": "Ticket created",
         "value": "ticket.created"
+      },
+      {
+        "label": "Ticket updated",
+        "value": "ticket.updated"
+      },
+      {
+        "label": "Ticket canceled",
+        "value": "ticket.canceled"
       }
     ]
   }

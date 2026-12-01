@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CheckoutPageApiClient } from '../../client';
+import { ValidationError } from '../../errors';
 import { InvoiceResource } from './invoices';
 
 const INVOICE_ID = '6812fe6e9f39b6760576f01c';
@@ -11,6 +12,44 @@ describe('InvoiceResource', () => {
   beforeEach(() => {
     client = new CheckoutPageApiClient({ apiKey: 'test_api_key' });
     resource = new InvoiceResource(client);
+  });
+
+  describe('create', () => {
+    const params = {
+      clientId: '6650a1f2c3d4e5f6a7b8c9d0',
+      customer: { email: 'ada@example.com', name: 'Ada Lovelace' },
+      currency: 'usd',
+      lineItems: [{ description: 'Workshop', quantity: 2, unitPrice: 1500 }],
+      dueDate: '2027-01-31',
+    };
+
+    it('POSTs the params to /v1/invoices/ and returns the envelope', async () => {
+      const mockResponse = { data: { id: INVOICE_ID } } as any;
+      vi.spyOn(client, 'request').mockResolvedValue(mockResponse);
+
+      const result = await resource.create(params);
+
+      expect(result).toBe(mockResponse);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: '/v1/invoices/',
+        body: params,
+      });
+    });
+
+    it('invoices an existing customer by id', async () => {
+      const spy = vi.spyOn(client, 'request').mockResolvedValue({ data: { id: INVOICE_ID } });
+
+      await resource.create({ ...params, customer: { id: INVOICE_ID } });
+
+      expect(spy.mock.calls[0][0].body).toMatchObject({ customer: { id: INVOICE_ID } });
+    });
+
+    it('lets a validation error through', async () => {
+      vi.spyOn(client, 'request').mockRejectedValue(new ValidationError('dueDate is in the past'));
+
+      await expect(resource.create(params)).rejects.toThrow(ValidationError);
+    });
   });
 
   describe('get', () => {

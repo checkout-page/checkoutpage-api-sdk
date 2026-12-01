@@ -1,5 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { CheckoutPageClient, createCheckoutPageClient, NotFoundError } from '../../index';
+import {
+  CheckoutPageClient,
+  createCheckoutPageClient,
+  type CreateInvoiceParams,
+  NotFoundError,
+  ValidationError,
+} from '../../index';
 import { loadIntegrationConfig } from '../../test-helpers/integration-config';
 
 describe('InvoiceResource integration tests', () => {
@@ -11,6 +17,99 @@ describe('InvoiceResource integration tests', () => {
     client = createCheckoutPageClient({
       apiKey: config.apiKey,
       baseUrl: config.baseUrl,
+    });
+  });
+
+  // Each create renders a PDF and sends an email.
+  describe('create', { timeout: 60_000 }, () => {
+    const hexId = () =>
+      Array.from({ length: 24 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+
+    const dueInDays = (days: number) =>
+      new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+
+    const invoiceParams = (overrides: Partial<CreateInvoiceParams> = {}): CreateInvoiceParams => ({
+      customer: { email: `sdk-invoice-${hexId()}@example.com`, name: 'SDK Invoice Buyer' },
+      currency: 'usd',
+      lineItems: [{ description: 'Workshop', quantity: 2, unitPrice: 1500 }],
+      dueDate: dueInDays(14),
+      ...overrides,
+    });
+
+    it('creates an open invoice and reads it back', async () => {
+      const params = invoiceParams({
+        notes: 'Payable within 14 days.',
+        poNumber: 'PO-SDK-1',
+        timeZone: 'Europe/London',
+      });
+
+      const { data: created } = await client.invoices.create(params);
+
+      expect(created).toMatchObject({
+        amount: 3000,
+        amountDue: 3000,
+        currency: 'usd',
+        status: 'open',
+        source: 'invoice',
+        notes: params.notes,
+        poNumber: params.poNumber,
+        timeZone: params.timeZone,
+      });
+      expect(created.dueDate?.slice(0, 10)).toBe(params.dueDate);
+      expect(created.lineItems?.[0]).toMatchObject({ name: 'Workshop', quantity: 2 });
+
+      const { data: read } = await client.invoices.get(created.id);
+      expect(read).toMatchObject({ id: created.id, notes: params.notes, source: 'invoice' });
+
+      const { data: listed } = await client.invoices.list({ chargeId: created.chargeId! });
+      expect(listed.map((invoice) => invoice.id)).toEqual([created.id]);
+    });
+
+    it('returns the same invoice for the same clientId', async () => {
+      const params = invoiceParams({ clientId: hexId() });
+
+      const first = await client.invoices.create(params);
+      const retry = await client.invoices.create(params);
+
+      expect(retry.data.id).toBe(first.data.id);
+      expect(first.data.chargeId).toBe(params.clientId);
+    });
+
+    it('makes a new invoice for every call without a clientId', async () => {
+      const params = invoiceParams();
+
+      const first = await client.invoices.create(params);
+      const second = await client.invoices.create(params);
+
+      expect(second.data.id).not.toBe(first.data.id);
+    });
+
+    it('records the payment as made by the API key', async () => {
+      const { data: invoice } = await client.invoices.create(invoiceParams());
+
+      const { data: payment } = await client.payments.get(invoice.chargeId!);
+
+      expect(payment.source).toBe('invoice');
+      expect(payment.createdByApiKey).toEqual(expect.any(String));
+      expect(payment.createdByApiKeyName).toEqual(expect.any(String));
+    });
+
+    it('rejects a due date in the past', async () => {
+      await expect(
+        client.invoices.create(invoiceParams({ dueDate: '2020-01-01' }))
+      ).rejects.toThrow(ValidationError);
+    });
+
+    it('rejects an invoice without line items', async () => {
+      await expect(client.invoices.create(invoiceParams({ lineItems: [] }))).rejects.toThrow(
+        ValidationError
+      );
+    });
+
+    it("rejects a customer that is not the seller's", async () => {
+      await expect(
+        client.invoices.create(invoiceParams({ customer: { id: '507f1f77bcf86cd799439011' } }))
+      ).rejects.toThrow(NotFoundError);
     });
   });
 

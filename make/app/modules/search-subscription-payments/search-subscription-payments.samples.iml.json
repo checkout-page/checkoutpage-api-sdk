@@ -27,6 +27,7 @@
     "wallet": "text"
   },
   "paymentStatus": "succeeded",
+  "processingFeeContribution": null,
   "productId": "65f4a1c2e4a9f3d2b1c0a9e8",
   "productTitle": "text",
   "refunded": false,
