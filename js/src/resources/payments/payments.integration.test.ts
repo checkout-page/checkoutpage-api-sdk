@@ -187,15 +187,16 @@ describe('PaymentResource Integration Tests', () => {
     });
 
     it('should filter payments by pageId', async () => {
-      const seed = await listPayments({ limit: 1 });
-      if (!seed || !seed.data[0]?.pageId) throw Error();
+      const seed = await listPayments({ limit: 100 });
+      const pageId = seed?.data.find((payment) => payment.pageId)?.pageId;
+      if (!pageId) throw Error();
 
-      const result = await listPayments({ pageId: seed.data[0].pageId });
+      const result = await listPayments({ pageId });
       if (!result) throw Error();
 
       expect(Array.isArray(result.data)).toBe(true);
       for (const payment of result.data) {
-        expect(payment.pageId).toBe(seed.data[0].pageId);
+        expect(payment.pageId).toBe(pageId);
       }
     });
 
@@ -261,7 +262,7 @@ describe('PaymentResource Integration Tests', () => {
     });
 
     it('should filter payments by productId', async () => {
-      const seed = await listPayments({ limit: 10 });
+      const seed = await listPayments({ limit: 100 });
       if (!seed) throw Error();
 
       const paymentWithProduct = seed.data.find((p) => p.productId != null);

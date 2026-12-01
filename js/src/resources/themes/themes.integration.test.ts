@@ -137,6 +137,14 @@ describe('ThemeResource Integration Tests', () => {
         ...baseTheme.variables?.tokens,
         colorPrimary: { ...baseTheme.variables?.tokens?.colorPrimary, light: '#123456' },
       },
+      // A new theme opens product images in a zoom view.
+      elements: {
+        ...baseTheme.variables?.elements,
+        product: {
+          ...baseTheme.variables?.elements?.product,
+          image: { ...baseTheme.variables?.elements?.product?.image, clickAction: 'zoom' },
+        },
+      },
     });
 
     expect(await client.themes.get(created.id)).toEqual({ data: created });

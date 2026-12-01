@@ -55,6 +55,11 @@
     "label": "Customize email confirmation"
   },
   {
+    "name": "embedLayoutType",
+    "type": "text",
+    "label": "Embed layout type"
+  },
+  {
     "name": "fields",
     "type": "array",
     "label": "Fields",
@@ -365,6 +370,11 @@
     "name": "notifyEmail",
     "type": "text",
     "label": "Notify email"
+  },
+  {
+    "name": "popupLayoutType",
+    "type": "text",
+    "label": "Popup layout type"
   },
   {
     "name": "redirect",

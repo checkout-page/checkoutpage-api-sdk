@@ -104,7 +104,7 @@ selected by default:
 | --------------------------------- | ------------------------------------------------------------------------------------------ |
 | Watch payments                    | Payment created, paid, abandoned, canceled                                                 |
 | Watch bookings                    | Booking created, paid, abandoned, canceled                                                 |
-| Watch tickets                     | Ticket created                                                                             |
+| Watch tickets                     | Ticket created, updated or canceled                                                        |
 | Watch subscriptions               | Subscription created, trialing, scheduled, active, completed, canceled, expired, abandoned |
 | Watch submissions                 | Submission created, updated, canceled                                                      |
 | Watch customers                   | Customer created, updated                                                                  |
