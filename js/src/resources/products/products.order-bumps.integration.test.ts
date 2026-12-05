@@ -66,7 +66,7 @@ describe('ProductResource order bump products (integration)', () => {
   }, CLEANUP_TIMEOUT_MS);
 
   describe('create', () => {
-    it('creates a one-time order bump product with role orderbump', async () => {
+    it('creates a one-time product with role orderbump, which is deprecated and ignored', async () => {
       const title = bumpTitle('one-time');
       const outcome = await withStatus(() =>
         client.products.create({
@@ -81,7 +81,7 @@ describe('ProductResource order bump products (integration)', () => {
       createdProductIds.push(product.id);
       expect(product).toMatchObject({
         title,
-        role: 'orderbump',
+        role: 'product',
         type: 'charge',
         price: { amount: 1500, currency: 'usd', payWhatYouWant: false },
       });
@@ -109,7 +109,7 @@ describe('ProductResource order bump products (integration)', () => {
       expect(outcome.status).toBe(201);
       const product = outcome.value!.data!;
       createdProductIds.push(product.id);
-      expect(product.role).toBe('orderbump');
+      expect(product.role).toBe('product');
       expect(product.price).toMatchObject({ amount: 1500, setupFee: 500 });
       expect(product.prices?.[0]).toMatchObject({ billingType: 'one_time', setupFee: 500 });
     });
@@ -126,7 +126,7 @@ describe('ProductResource order bump products (integration)', () => {
       expect(outcome.status).toBe(201);
       const product = outcome.value!.data!;
       createdProductIds.push(product.id);
-      expect(product.role).toBe('orderbump');
+      expect(product.role).toBe('product');
       expect(product.prices?.[0]).toMatchObject({
         billingType: 'one_time',
         amount: 500,
@@ -158,7 +158,7 @@ describe('ProductResource order bump products (integration)', () => {
       });
     });
 
-    it('refuses a recurring price with 400 (order bumps are one-time only)', async () => {
+    it('creates a subscription product from a recurring price', async () => {
       const outcome = await withStatus(() =>
         client.products.create({
           role: 'orderbump',
@@ -172,17 +172,20 @@ describe('ProductResource order bump products (integration)', () => {
         })
       );
 
-      expect(outcome.status).toBe(400);
-      expect(outcome.error).toBeInstanceOf(ValidationError);
-      expect((outcome.error as Error).message).toBe(
-        'An order bump product can only use a one-time price.'
-      );
+      expect(outcome.status).toBe(201);
+      const product = outcome.value!.data!;
+      createdProductIds.push(product.id);
+      expect(product.type).toBe('subscription');
+      expect(product.prices?.[0]).toMatchObject({
+        billingType: 'recurring',
+        amount: 1500,
+        recurring: { interval: 'month', intervalCount: 1 },
+      });
     });
 
-    it('refuses a payment plan price with 400', async () => {
+    it('creates a payment plan product', async () => {
       const outcome = await withStatus(() =>
         client.products.create({
-          role: 'orderbump',
           title: bumpTitle('payment-plan'),
           price: {
             amount: 1500,
@@ -193,26 +196,45 @@ describe('ProductResource order bump products (integration)', () => {
         })
       );
 
-      expect(outcome.status).toBe(400);
-      expect(outcome.error).toBeInstanceOf(ValidationError);
-      expect((outcome.error as Error).message).toBe(
-        'An order bump product cannot use a payment plan.'
-      );
+      expect(outcome.status).toBe(201);
+      const product = outcome.value!.data!;
+      createdProductIds.push(product.id);
+      expect(product.prices?.[0]).toMatchObject({
+        billingType: 'recurring',
+        paymentPlan: { interval: 'month', intervalCount: 1, planIterations: 3 },
+      });
     });
 
-    it('requires role orderbump: page products are created with their page', async () => {
+    it('refuses pay what you want on a payment plan with 400', async () => {
       const outcome = await withStatus(() =>
         client.products.create({
-          // @ts-expect-error only 'orderbump' is accepted
+          title: bumpTitle('pwyw-plan'),
+          price: {
+            amount: 1500,
+            currency: 'usd',
+            payWhatYouWant: true,
+            paymentPlan: { interval: 'month', intervalCount: 1, planIterations: 3 },
+          },
+        })
+      );
+
+      expect(outcome.status).toBe(400);
+      expect(outcome.error).toBeInstanceOf(ValidationError);
+    });
+
+    it('accepts role product: both roles make the same product', async () => {
+      const outcome = await withStatus(() =>
+        client.products.create({
+          // @ts-expect-error the spec in this repo still lists only 'orderbump'
           role: 'product',
           title: bumpTitle('page-role'),
         })
       );
 
-      expect(outcome.status).toBe(400);
-      expect((outcome.error as Error).message).toBe(
-        "Bad request - Invalid body: Field 'role' must be one of: orderbump"
-      );
+      expect(outcome.status).toBe(201);
+      const product = outcome.value!.data!;
+      createdProductIds.push(product.id);
+      expect(product.role).toBe('product');
     });
 
     it('rejects fields outside the order bump shape (multiple prices)', async () => {
@@ -232,28 +254,24 @@ describe('ProductResource order bump products (integration)', () => {
   });
 
   describe('list role filter', () => {
-    it('role=orderbump includes order bump products and role=product excludes them', async () => {
+    it('role=orderbump lists the products offered as order bumps and role=product lists every product', async () => {
       const bump = await createBump({ title: bumpTitle('listed') });
-      const { productId: pageProductId } = await createPage();
+      const unplaced = await createBump({ title: bumpTitle('listed-unplaced') });
+      const { pageId, productId: pageProductId } = await createPage();
+      await client.checkoutPages.orderBumps.create(pageId, { productId: bump.id });
 
-      const bumps = await client.products.list({
-        role: 'orderbump',
-        search: bump.title,
-        limit: 100,
-      });
-      expect(bumps.data.map((product) => product?.id)).toContain(bump.id);
-      expect(bumps.data.every((product) => product?.role === 'orderbump')).toBe(true);
-      expect(bumps.data.map((product) => product?.id)).not.toContain(pageProductId);
+      const bumps = await client.products.list({ role: 'orderbump', limit: 100 });
+      const bumpIds = bumps.data.map((product) => product?.id);
+      expect(bumpIds).toContain(bump.id);
+      expect(bumpIds).not.toContain(unplaced.id);
+      expect(bumpIds).not.toContain(pageProductId);
 
-      const pageProducts = await client.products.list({
+      const all = await client.products.list({
         role: 'product',
-        search: bump.title,
+        search: unplaced.title,
         limit: 100,
       });
-      expect(pageProducts.data.map((product) => product?.id)).not.toContain(bump.id);
-
-      const pageProductsOnly = await client.products.list({ role: 'product', limit: 100 });
-      expect(pageProductsOnly.data.every((product) => product?.role === 'product')).toBe(true);
+      expect(all.data.map((product) => product?.id)).toContain(unplaced.id);
     });
 
     it('rejects an unknown role with 400', async () => {
@@ -270,21 +288,21 @@ describe('ProductResource order bump products (integration)', () => {
   });
 
   describe('update', () => {
-    it('refuses order bump card fields on a page product with 400', async () => {
+    it('saves order bump card fields on a page product', async () => {
       const { productId } = await createPage();
 
       const outcome = await withStatus(() =>
         client.products.update(productId, {
-          shortDescription: 'Not on a page product',
-          headingText: 'Nope',
+          shortDescription: 'Shown when offered as an order bump',
+          headingText: 'Add this',
         })
       );
 
-      expect(outcome.status).toBe(400);
-      expect(outcome.error).toBeInstanceOf(ValidationError);
-      expect((outcome.error as Error).message).toBe(
-        'shortDescription, headingText can only be set on order bump products.'
-      );
+      expect(outcome.status).toBe(200);
+      expect(outcome.value!.data).toMatchObject({
+        shortDescription: 'Shown when offered as an order bump',
+        headingText: 'Add this',
+      });
     });
 
     it('lets empty card fields through on a page product', async () => {
@@ -322,7 +340,7 @@ describe('ProductResource order bump products (integration)', () => {
       expect(cleared?.features ?? []).toEqual([]);
     });
 
-    it('refuses switching an order bump product to a recurring price with 400', async () => {
+    it('refuses changing the billing type of a saved price through price with 400', async () => {
       const bump = await createBump();
 
       const outcome = await withStatus(() =>
@@ -337,8 +355,8 @@ describe('ProductResource order bump products (integration)', () => {
       );
 
       expect(outcome.status).toBe(400);
-      expect((outcome.error as Error).message).toBe(
-        'An order bump product can only use a one-time price.'
+      expect((outcome.error as Error).message).toContain(
+        'billingType is fixed at creation and cannot be changed'
       );
     });
   });
@@ -356,14 +374,14 @@ describe('ProductResource order bump products (integration)', () => {
       await expect(client.products.get(bump.id)).rejects.toThrow(NotFoundError);
     });
 
-    it('refuses a page product with 400', async () => {
+    it('refuses a product a page sells with 400', async () => {
       const { productId } = await createPage();
 
       const outcome = await withStatus(() => client.products.delete(productId));
 
       expect(outcome.status).toBe(400);
       expect((outcome.error as Error).message).toBe(
-        'Only order bump products can be deleted. Page products are deleted with their page.'
+        'Cannot delete a product that is still used on a page.'
       );
     });
 
