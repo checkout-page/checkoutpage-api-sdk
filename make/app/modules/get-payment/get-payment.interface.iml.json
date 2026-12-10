@@ -144,6 +144,11 @@
     "label": "Canceled by api key name"
   },
   {
+    "name": "canceledByName",
+    "type": "text",
+    "label": "Canceled by name"
+  },
+  {
     "name": "canceledReason",
     "type": "text",
     "label": "Canceled reason"
@@ -199,6 +204,26 @@
     "name": "createdAt",
     "type": "date",
     "label": "Created at"
+  },
+  {
+    "name": "createdBy",
+    "type": "text",
+    "label": "Created by"
+  },
+  {
+    "name": "createdByApiKey",
+    "type": "text",
+    "label": "Created by api key"
+  },
+  {
+    "name": "createdByApiKeyName",
+    "type": "text",
+    "label": "Created by api key name"
+  },
+  {
+    "name": "createdByName",
+    "type": "text",
+    "label": "Created by name"
   },
   {
     "name": "currency",
@@ -413,6 +438,11 @@
     "name": "pageSlug",
     "type": "text",
     "label": "Checkout page slug"
+  },
+  {
+    "name": "paidAt",
+    "type": "date",
+    "label": "Paid at"
   },
   {
     "name": "payWhatYouWantPrice",
@@ -714,6 +744,38 @@
     ]
   },
   {
+    "name": "processingFeeContribution",
+    "type": "collection",
+    "label": "Processing fee contribution",
+    "spec": [
+      {
+        "name": "amount",
+        "type": "number",
+        "label": "Amount"
+      },
+      {
+        "name": "fixedAmount",
+        "type": "number",
+        "label": "Fixed amount"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "percentage",
+        "type": "number",
+        "label": "Percentage"
+      },
+      {
+        "name": "percentageAmount",
+        "type": "number",
+        "label": "Percentage amount"
+      }
+    ]
+  },
+  {
     "name": "productId",
     "type": "text",
     "label": "Product ID"
@@ -821,6 +883,11 @@
     "name": "sku",
     "type": "text",
     "label": "SKU"
+  },
+  {
+    "name": "source",
+    "type": "text",
+    "label": "Source"
   },
   {
     "name": "status",

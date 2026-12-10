@@ -19,7 +19,7 @@ const spec: {
 } = JSON.parse(fs.readFileSync(path.join(__dirname, '../../spec/openapi.json'), 'utf-8'));
 
 // Methods that build their body field by field, where a new spec field is easy to miss.
-const COVERED_OPERATIONS = /^products\//;
+const COVERED_OPERATIONS = /^(products\/|invoices\/create$)/;
 
 function resolveSchema(schema: SpecSchema | undefined): SpecSchema {
   const ref = schema?.$ref?.replace('#/components/schemas/', '');

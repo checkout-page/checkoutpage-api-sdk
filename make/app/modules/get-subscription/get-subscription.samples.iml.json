@@ -82,6 +82,7 @@
   "planIterations": 0,
   "priceId": null,
   "priceSnapshot": null,
+  "processingFeeContribution": null,
   "productId": "text",
   "productPrice": 0,
   "productTitle": "text",

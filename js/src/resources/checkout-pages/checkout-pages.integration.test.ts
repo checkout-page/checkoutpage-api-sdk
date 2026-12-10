@@ -713,6 +713,7 @@ describe('CheckoutPagesResource integration tests', () => {
         createdAt: expect.any(String),
         customizeCheckoutConfirmation: false,
         customizeEmailConfirmation: false,
+        embedLayoutType: 'center',
         fees: [],
         fields: [
           {
@@ -902,9 +903,12 @@ describe('CheckoutPagesResource integration tests', () => {
             updatedAt: expect.any(String),
           },
         ],
-        formLayout: [...(data.fields ?? [])]
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-          .map((field) => ({ type: 'field', fieldId: field.id })),
+        formLayout: [
+          { type: 'heading', id: 'payment-details', level: 'heading', text: 'Payment details' },
+          ...[...(data.fields ?? [])]
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+            .map((field) => ({ type: 'field', fieldId: field.id })),
+        ],
         funnelSteps: [],
         googleIndex: true,
         hostedLayoutType: 'double',
@@ -926,6 +930,7 @@ describe('CheckoutPagesResource integration tests', () => {
           },
         },
         paymentOptions: [],
+        popupLayoutType: 'center',
         product: {
           createdAt: expect.any(String),
           defaultPriceId: expect.any(String),
@@ -980,6 +985,8 @@ describe('CheckoutPagesResource integration tests', () => {
         sendRecurringPaymentSucceededNotifications: true,
         showCouponCodeField: false,
         showCouponCodeFieldType: 'link',
+        showFilesList: true,
+        showViewDownloadsButton: false,
         slug: expect.any(String),
         status: 'published',
         tax: {
@@ -989,7 +996,7 @@ describe('CheckoutPagesResource integration tests', () => {
         testmode: false,
         testmodeEnabledAt: null,
         themeId: expect.any(String),
-        themeOverrides: null,
+        themeOverrides: { elements: { product: { image: { clickAction: 'zoom' } } } },
         type: 'checkout',
         updatedAt: expect.any(String),
         url: expect.any(String),

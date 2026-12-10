@@ -15,6 +15,7 @@
     "createdAt": "2026-01-01T12:00:00.000Z",
     "customizeCheckoutConfirmation": null,
     "customizeEmailConfirmation": null,
+    "embedLayoutType": "double",
     "fields": null,
     "googleIndex": null,
     "hostedLayoutType": null,
@@ -22,6 +23,7 @@
     "locale": null,
     "name": null,
     "notifyEmail": null,
+    "popupLayoutType": "center",
     "redirect": null,
     "redirectPageId": null,
     "redirectUrl": null,
@@ -56,6 +58,7 @@
       "showStoreLogo": false,
       "showStoreName": false
     },
+    "coverProcessingFees": null,
     "fees": null,
     "invoiceSettings": null,
     "paymentMethods": null,

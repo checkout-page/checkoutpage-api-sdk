@@ -398,6 +398,38 @@ const paidFor = await checkoutpage.bookings.list({
 });
 ```
 
+### Invoices
+
+#### Create and send an invoice
+
+Creates the invoice and emails it to the customer. Needs a live API key and a connected Stripe
+account. Amounts are in the smallest currency unit.
+
+```typescript
+const { data: invoice } = await checkoutpage.invoices.create({
+  clientId: '6650a1f2c3d4e5f6a7b8c9d0', // a 24-character hex id you generate
+  customer: { email: 'ada@example.com', name: 'Ada Lovelace' },
+  currency: 'usd',
+  lineItems: [{ description: 'Brand strategy workshop', quantity: 1, unitPrice: 180000 }],
+  dueDate: '2027-01-31',
+});
+```
+
+Send the same `clientId` again to retry safely. You get the existing invoice back and no second
+email goes out. Without a `clientId`, every call creates and sends a new invoice.
+
+#### List invoices
+
+```typescript
+const open = await checkoutpage.invoices.list({ status: 'open' });
+```
+
+#### Get an invoice
+
+```typescript
+const { data: invoice } = await checkoutpage.invoices.get('invoice_id');
+```
+
 ### Products
 
 #### Get a product
@@ -629,6 +661,19 @@ const { data: deleted } = await checkoutpage.themes.delete(themeId);
 A theme that any of your pages uses, archived ones included, or that is your store's default theme,
 can't be deleted and throws a `ConflictError`. Move those pages to another theme with `themeId`
 first.
+
+### Embed and pop-up layout
+
+`embedLayoutType` and `popupLayoutType` set how a checkout page, event or form looks when it is
+embedded in a website or opened in a pop-up: `center` (one column) or `double` (two columns).
+`null` resets it to `center`.
+
+```typescript
+await checkoutpage.checkoutPages.update(pageId, {
+  embedLayoutType: 'double',
+  popupLayoutType: 'center',
+});
+```
 
 ### Form layout
 
