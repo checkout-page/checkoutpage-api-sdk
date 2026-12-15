@@ -17,6 +17,10 @@ import { TaxRateResource } from './resources/tax-rates/tax-rates';
 import { InvoiceResource } from './resources/invoices/invoices';
 import { WebhookResource } from './resources/webhooks/webhooks';
 import { ThemeResource } from './resources/themes/themes';
+import { SegmentResource } from './resources/segments/segments';
+import { TagResource } from './resources/tags/tags';
+import { StoresResource } from './resources/stores/stores';
+import { SubscriptionPauseResource } from './resources/subscription-pauses/subscription-pauses';
 
 export class CheckoutPageClient {
   public readonly accounts: AccountResource;
@@ -37,6 +41,10 @@ export class CheckoutPageClient {
   public readonly invoices: InvoiceResource;
   public readonly webhooks: WebhookResource;
   public readonly themes: ThemeResource;
+  public readonly segments: SegmentResource;
+  public readonly tags: TagResource;
+  public readonly stores: StoresResource;
+  public readonly subscriptionPauses: SubscriptionPauseResource;
   private readonly client: CheckoutPageApiClient;
 
   constructor(options: CheckoutPageApiClientOptions) {
@@ -59,6 +67,10 @@ export class CheckoutPageClient {
     this.invoices = new InvoiceResource(this.client);
     this.webhooks = new WebhookResource(this.client);
     this.themes = new ThemeResource(this.client);
+    this.segments = new SegmentResource(this.client);
+    this.tags = new TagResource(this.client);
+    this.stores = new StoresResource(this.client);
+    this.subscriptionPauses = new SubscriptionPauseResource(this.client);
   }
 }
 
@@ -72,6 +84,14 @@ export type {
   OrderBumpsResource,
   OrderBumpPageResource,
 } from './resources/order-bumps/order-bumps';
+export type { CustomerTagsResource } from './resources/customers/customers';
+export type {
+  StoreEventsResource,
+  StoreFieldsResource,
+  StoreOrderBumpsResource,
+  StoreProductsResource,
+  StoreSignupsResource,
+} from './resources/stores/stores';
 export type {
   ReadOptions,
   Account,
@@ -223,6 +243,92 @@ export type {
   UpdateThemeParams,
   UpdateThemeResponse,
   DeleteThemeResponse,
+  UpdateAccountParams,
+  CreateCustomerParams,
+  CreateCustomerResponse,
+  CustomerAudience,
+  CustomerAudienceResponse,
+  SetCustomerTagsParams,
+  SetCustomerTagsResponse,
+  BulkCustomerTagsParams,
+  BulkCustomerTagsResponse,
+  PauseSubscriptionParams,
+  PauseSubscriptionResponse,
+  ResumeSubscriptionResponse,
+  SubscriptionPause,
+  SubscriptionPauseResponse,
+  CreateSubscriptionPauseParams,
+  LatestSubscriptionPauseParams,
+  LatestSubscriptionPauseResponse,
+  PreviewSubscriptionPauseParams,
+  PreviewSubscriptionPauseResponse,
+  ResumeSubscriptionPausesParams,
+  ResumeSubscriptionPausesResponse,
+  PreviewSubscriptionResumeParams,
+  PreviewSubscriptionResumeResponse,
+  CancelScheduledSubscriptionPauseParams,
+  CancelScheduledSubscriptionPauseResponse,
+  Segment,
+  SegmentList,
+  SegmentListParams,
+  SegmentRule,
+  CreateSegmentParams,
+  CreateSegmentResponse,
+  SegmentResponse,
+  UpdateSegmentParams,
+  UpdateSegmentResponse,
+  DeleteSegmentResponse,
+  ArchiveSegmentResponse,
+  UnarchiveSegmentResponse,
+  PreviewSegmentParams,
+  PreviewSegmentResponse,
+  Tag,
+  TagList,
+  TagListParams,
+  CreateTagParams,
+  CreateTagResponse,
+  TagResponse,
+  UpdateTagParams,
+  UpdateTagResponse,
+  DeleteTagResponse,
+  Store,
+  StoreResponse,
+  CreateStoreResponse,
+  UpdateStoreParams,
+  UpdateStoreResponse,
+  StoreEvent,
+  StoreEventList,
+  StoreEventListParams,
+  AddStoreEventsParams,
+  AddStoreEventsResponse,
+  RemoveStoreEventResponse,
+  StoreProduct,
+  StoreProductList,
+  StoreProductListParams,
+  AddStoreProductsParams,
+  AddStoreProductsResponse,
+  UpdateStoreProductParams,
+  UpdateStoreProductResponse,
+  RemoveStoreProductResponse,
+  StoreField,
+  StoreFieldList,
+  StoreFieldResponse,
+  CreateStoreFieldParams,
+  CreateStoreFieldResponse,
+  UpdateStoreFieldParams,
+  UpdateStoreFieldResponse,
+  StoreFieldDeleteResponse,
+  StoreOrderBump,
+  StoreOrderBumpList,
+  StoreOrderBumpResponse,
+  CreateStoreOrderBumpParams,
+  UpdateStoreOrderBumpParams,
+  UpdateStoreOrderBumpResponse,
+  ReorderStoreOrderBumpsParams,
+  DeleteStoreOrderBumpResponse,
+  StoreSignup,
+  StoreSignupList,
+  StoreSignupListParams,
 } from './types';
 export {
   CheckoutPageError,

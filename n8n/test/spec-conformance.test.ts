@@ -824,6 +824,14 @@ describe('spec conformance: the node only sends what the seller API spec accepts
         },
         "POST /v1/coupons/": {
           "body": [
+            "customerAccess",
+            "customerAccess.anyOf",
+            "customerAccess.anyOf[].relationship",
+            "customerAccess.anyOf[].segment",
+            "customerAccess.anyOf[].tag",
+            "customerAccess.anyOf[].type",
+            "customerAccess.whenDenied",
+            "customerAccess.who",
             "pageIds",
             "rules[].bumpProductIds",
             "ticketTypeIds",

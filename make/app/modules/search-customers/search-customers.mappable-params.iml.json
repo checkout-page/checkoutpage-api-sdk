@@ -16,6 +16,54 @@
     "label": "Created before"
   },
   {
+    "name": "segmentId",
+    "type": "text",
+    "label": "Segment ID",
+    "help": "Only customers in this segment right now. Archived segments work too."
+  },
+  {
+    "name": "tagId",
+    "type": "text",
+    "label": "Tag ID",
+    "help": "Only customers with this tag."
+  },
+  {
+    "name": "relationship",
+    "type": "select",
+    "label": "Relationship",
+    "options": [
+      {
+        "label": "Active subscriber",
+        "value": "active_subscriber"
+      },
+      {
+        "label": "Paused subscriber",
+        "value": "paused_subscriber"
+      },
+      {
+        "label": "Former subscriber",
+        "value": "former_subscriber"
+      },
+      {
+        "label": "Customer",
+        "value": "customer"
+      },
+      {
+        "label": "Event booker",
+        "value": "event_booker"
+      },
+      {
+        "label": "Event attendee",
+        "value": "event_attendee"
+      },
+      {
+        "label": "Form respondent",
+        "value": "form_respondent"
+      }
+    ],
+    "help": "Only customers in this built-in segment. Customer means anyone who bought something."
+  },
+  {
     "name": "limit",
     "type": "uinteger",
     "label": "Limit",

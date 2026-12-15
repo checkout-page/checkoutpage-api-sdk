@@ -18,6 +18,11 @@
   "confirmationEmailSubject": null,
   "coverProcessingFees": null,
   "createdAt": "2026-01-01T12:00:00.000Z",
+  "customerAccess": {
+    "anyOf": [],
+    "whenDenied": "hide",
+    "who": "anyone"
+  },
   "customizeCheckoutConfirmation": null,
   "customizeEmailConfirmation": null,
   "description": null,

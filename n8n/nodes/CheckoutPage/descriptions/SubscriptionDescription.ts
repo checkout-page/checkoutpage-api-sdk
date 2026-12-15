@@ -66,6 +66,7 @@ export const subscriptionDescription: INodeProperties[] = [
       'Search',
       'Case-insensitive search matched against the customer email, customer name, product title, order ID and subscription ID'
     ),
+    textOption('storeId', 'Store ID', 'Only return subscriptions started in this store'),
     {
       displayName: 'Status',
       name: 'status',

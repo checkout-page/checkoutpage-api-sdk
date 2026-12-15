@@ -153,6 +153,9 @@ export class ProductResource {
     if (params.pricePicker !== undefined) {
       body.pricePicker = params.pricePicker;
     }
+    if (params.customerAccess !== undefined) {
+      body.customerAccess = params.customerAccess;
+    }
     for (const field of ORDER_BUMP_CARD_FIELDS) {
       if (params[field] !== undefined) {
         body[field] = params[field];

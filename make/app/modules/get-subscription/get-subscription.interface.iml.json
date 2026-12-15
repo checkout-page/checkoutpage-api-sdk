@@ -398,6 +398,21 @@
     "label": "Checkout page slug"
   },
   {
+    "name": "pauseNextPaymentAt",
+    "type": "date",
+    "label": "Pause next payment at"
+  },
+  {
+    "name": "pauseResumesAt",
+    "type": "date",
+    "label": "Pause resumes at"
+  },
+  {
+    "name": "pausedAt",
+    "type": "date",
+    "label": "Paused at"
+  },
+  {
     "name": "paymentError",
     "type": "text",
     "label": "Payment error"
@@ -881,6 +896,11 @@
     "name": "status",
     "type": "text",
     "label": "Status"
+  },
+  {
+    "name": "storeId",
+    "type": "text",
+    "label": "Store ID"
   },
   {
     "name": "stripeCustomerId",

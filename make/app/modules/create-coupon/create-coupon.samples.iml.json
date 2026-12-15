@@ -5,6 +5,11 @@
   "code": "10Off",
   "createdAt": "2026-01-01T12:00:00.000Z",
   "currency": "text",
+  "customerAccess": {
+    "anyOf": [],
+    "whenDenied": "hide",
+    "who": "anyone"
+  },
   "deleted": false,
   "duration": "once",
   "durationInMonths": 0,

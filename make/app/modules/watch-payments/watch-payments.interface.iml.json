@@ -920,6 +920,11 @@
         "label": "Status"
       },
       {
+        "name": "storeId",
+        "type": "text",
+        "label": "Store ID"
+      },
+      {
         "name": "stripeChargeId",
         "type": "text",
         "label": "Stripe charge ID"

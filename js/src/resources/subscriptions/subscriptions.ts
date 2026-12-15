@@ -1,11 +1,14 @@
 import type { CheckoutPageApiClient } from '../../client';
 import type {
+  PauseSubscriptionParams,
+  PauseSubscriptionResponse,
+  ReadOptions,
+  ResumeSubscriptionResponse,
   SubscriptionCancelParams,
   SubscriptionCancelResponse,
   SubscriptionList,
   SubscriptionListParams,
   SubscriptionResponse,
-  ReadOptions,
 } from '../../types';
 
 export class SubscriptionResource {
@@ -39,6 +42,7 @@ export class SubscriptionResource {
     const query: Record<string, string | undefined> = {
       search: args.search,
       pageId: args.pageId,
+      storeId: args.storeId,
       customerId: args.customerId,
       orderId: args.orderId,
       createdAfter: args.createdAfter,
@@ -79,6 +83,45 @@ export class SubscriptionResource {
       method: 'POST',
       path: `/v1/subscriptions/${subscriptionId}/cancel`,
       body: params,
+    });
+  }
+
+  /**
+   * Pause an active subscription for a number of payments. Those payments are
+   * skipped, not collected later, and the subscription resumes by itself on its
+   * normal renewal date after them. Payment plans and subscriptions that are
+   * overdue, on a free trial, not started yet or set to cancel cannot be paused.
+   *
+   * @example
+   * await client.subscriptions.pause(subscriptionId, { payments: 2, sendCustomerEmail: true });
+   */
+  async pause(
+    subscriptionId: string,
+    params: PauseSubscriptionParams
+  ): Promise<PauseSubscriptionResponse> {
+    if (!subscriptionId) {
+      throw new Error('Subscription ID is required');
+    }
+
+    return this.client.request<PauseSubscriptionResponse>({
+      method: 'POST',
+      path: `/v1/subscriptions/${subscriptionId}/pause`,
+      body: params,
+    });
+  }
+
+  /**
+   * Resume a paused subscription. Nothing is charged at once: the next payment
+   * is taken on the subscription's normal renewal date.
+   */
+  async resume(subscriptionId: string): Promise<ResumeSubscriptionResponse> {
+    if (!subscriptionId) {
+      throw new Error('Subscription ID is required');
+    }
+
+    return this.client.request<ResumeSubscriptionResponse>({
+      method: 'POST',
+      path: `/v1/subscriptions/${subscriptionId}/resume`,
     });
   }
 }

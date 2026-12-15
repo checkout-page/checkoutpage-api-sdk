@@ -53,4 +53,25 @@ describe('AccountResource', () => {
       await expect(resource.get()).rejects.toThrow(NotFoundError);
     });
   });
+
+  describe('update', () => {
+    it('PATCHes /v1/account/ with the fields sent and unwraps the data envelope', async () => {
+      const account = {
+        id: '507f1f77bcf86cd799439011',
+        name: 'mystore',
+        displayName: 'Riverside Running Club',
+        logo: null,
+      };
+      vi.spyOn(client, 'request').mockResolvedValue({ data: account } as any);
+
+      const result = await resource.update({ displayName: 'Riverside Running Club', logoId: null });
+
+      expect(result).toEqual(account);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'PATCH',
+        path: '/v1/account/',
+        body: { displayName: 'Riverside Running Club', logoId: null },
+      });
+    });
+  });
 });

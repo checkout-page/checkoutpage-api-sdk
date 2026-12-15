@@ -5,6 +5,7 @@
     "limit": "100",
     "search": "{{parameters.search}}",
     "pageId": "{{parameters.pageId}}",
+    "storeId": "{{parameters.storeId}}",
     "customerId": "{{parameters.customerId}}",
     "orderId": "{{parameters.orderId}}",
     "createdAfter": "{{toQueryDate(parameters.createdAfter)}}",

@@ -59,6 +59,7 @@ export const paymentDescription: INodeProperties[] = [
       'Search',
       'Case-insensitive search matched against the customer email, customer name and product title'
     ),
+    textOption('storeId', 'Store ID', 'Only return payments made in this store'),
     {
       displayName: 'Status',
       name: 'status',

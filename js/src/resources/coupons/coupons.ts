@@ -103,6 +103,9 @@ export class CouponResource {
     if (params.redeemBy !== undefined) {
       body.redeemBy = params.redeemBy;
     }
+    if (params.customerAccess !== undefined) {
+      body.customerAccess = params.customerAccess;
+    }
 
     if (params.type === 'amount') {
       body.amountOff = params.amountOff;

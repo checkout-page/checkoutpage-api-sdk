@@ -624,6 +624,21 @@ describe('ProductResource', () => {
       expect(priceIds).toEqual(['price_monthly', 'price_annual']);
     });
   });
+
+  describe('update with customerAccess', () => {
+    it('forwards customerAccess in the body', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue({ data: {} } as any);
+      const customerAccess = { who: 'logged_in' as const, anyOf: [], whenDenied: 'hide' as const };
+
+      await productResource.update('product_123', { customerAccess });
+
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'PATCH',
+        path: '/v1/products/product_123',
+        body: { customerAccess },
+      });
+    });
+  });
 });
 
 describe('ProductResource list', () => {

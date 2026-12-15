@@ -30,6 +30,10 @@ export type Account = operations['account/get']['responses'][200]['content']['ap
 /** Store logo on an account, or `null` when none is set. */
 export type AccountLogo = Account['logo'];
 
+export type UpdateAccountParams = NonNullable<
+  operations['account/update']['requestBody']
+>['content']['application/json'];
+
 // Customers
 export type Customer = operations['customers/get']['responses'][200]['content']['application/json'];
 export type CustomerList =
@@ -50,6 +54,35 @@ export type UpdateCustomerParams = NonNullable<
 
 export type UpdateCustomerResponse =
   operations['customers/update']['responses'][200]['content']['application/json'];
+
+export type CreateCustomerParams = NonNullable<
+  operations['customers/create']['requestBody']
+>['content']['application/json'];
+
+export type CreateCustomerResponse =
+  operations['customers/create']['responses'][201]['content']['application/json'];
+
+/** The segments, tags and built-in relationships a customer belongs to. */
+export type CustomerAudienceResponse =
+  operations['customers/audience']['responses'][200]['content']['application/json'];
+
+export type CustomerAudience = CustomerAudienceResponse['data'];
+
+/** Replaces every tag on one customer. */
+export type SetCustomerTagsParams = NonNullable<
+  operations['customers/tags/set']['requestBody']
+>['content']['application/json'];
+
+export type SetCustomerTagsResponse =
+  operations['customers/tags/set']['responses'][200]['content']['application/json'];
+
+/** Adds and removes tags on many customers at once. */
+export type BulkCustomerTagsParams = NonNullable<
+  operations['customers/tags/bulk']['requestBody']
+>['content']['application/json'];
+
+export type BulkCustomerTagsResponse =
+  operations['customers/tags/bulk']['responses'][200]['content']['application/json'];
 
 // Submissions
 export type SubmissionResponse =
@@ -208,6 +241,74 @@ export type SubscriptionCancelParams = SubscriptionCancelTiming & SubscriptionCa
 
 export type SubscriptionCancelResponse =
   operations['subscriptions/cancel']['responses'][200]['content']['application/json'];
+
+export type PauseSubscriptionParams = NonNullable<
+  operations['subscriptions/pause']['requestBody']
+>['content']['application/json'];
+
+export type PauseSubscriptionResponse =
+  operations['subscriptions/pause']['responses'][200]['content']['application/json'];
+
+export type ResumeSubscriptionResponse =
+  operations['subscriptions/resume']['responses'][200]['content']['application/json'];
+
+// Subscription pauses: pause or resume every subscription on a checkout page or product
+export type CreateSubscriptionPauseParams = NonNullable<
+  operations['subscription-pauses/create']['requestBody']
+>['content']['application/json'];
+
+export type SubscriptionPauseResponse =
+  operations['subscription-pauses/create']['responses'][200]['content']['application/json'];
+
+/** A bulk pause or resume run and its progress. */
+export type SubscriptionPause = SubscriptionPauseResponse['data'];
+
+export type LatestSubscriptionPauseParams = NonNullable<
+  operations['subscription-pauses/latest']['parameters']['query']
+>;
+
+export type LatestSubscriptionPauseResponse =
+  operations['subscription-pauses/latest']['responses'][200]['content']['application/json'];
+
+type SubscriptionPausePreviewArgs = NonNullable<
+  operations['subscription-pauses/preview']['parameters']['query']
+>;
+
+export type PreviewSubscriptionPauseParams = Omit<SubscriptionPausePreviewArgs, 'prices'> & {
+  /** Price keys to limit the preview to. Left out: every price. */
+  prices?: string[];
+};
+
+export type PreviewSubscriptionPauseResponse =
+  operations['subscription-pauses/preview']['responses'][200]['content']['application/json'];
+
+export type ResumeSubscriptionPausesParams = NonNullable<
+  operations['subscription-pauses/resume']['requestBody']
+>['content']['application/json'];
+
+export type ResumeSubscriptionPausesResponse =
+  operations['subscription-pauses/resume']['responses'][200]['content']['application/json'];
+
+type SubscriptionResumePreviewArgs = NonNullable<
+  operations['subscription-pauses/resume-preview']['parameters']['query']
+>;
+
+export type PreviewSubscriptionResumeParams = Omit<
+  SubscriptionResumePreviewArgs,
+  'includeIndividual'
+> & {
+  includeIndividual?: boolean;
+};
+
+export type PreviewSubscriptionResumeResponse =
+  operations['subscription-pauses/resume-preview']['responses'][200]['content']['application/json'];
+
+export type CancelScheduledSubscriptionPauseParams = NonNullable<
+  operations['subscription-pauses/cancel-scheduled']['requestBody']
+>['content']['application/json'];
+
+export type CancelScheduledSubscriptionPauseResponse =
+  operations['subscription-pauses/cancel-scheduled']['responses'][200]['content']['application/json'];
 
 // Bookings
 export type BookingList =
@@ -740,6 +841,221 @@ export type UpdateThemeResponse =
 
 export type DeleteThemeResponse =
   operations['themes/delete']['responses'][200]['content']['application/json'];
+
+// Segments
+export type SegmentList =
+  operations['segments/list']['responses'][200]['content']['application/json'];
+
+/** A saved group of customers, picked by a rule. */
+export type Segment = SegmentList['data'][number];
+
+export type SegmentListArgs = operations['segments/list']['parameters']['query'];
+
+export type SegmentListParams = Omit<NonNullable<SegmentListArgs>, 'limit' | 'archived'> & {
+  limit?: number;
+  /** `true` lists only archived segments, `false` only active ones. Left out: both. */
+  archived?: boolean;
+};
+
+export type CreateSegmentParams = NonNullable<
+  operations['segments/create']['requestBody']
+>['content']['application/json'];
+
+/** The rule that decides which customers are in a segment. */
+export type SegmentRule = CreateSegmentParams['rule'];
+
+export type CreateSegmentResponse =
+  operations['segments/create']['responses'][201]['content']['application/json'];
+
+export type SegmentResponse =
+  operations['segments/get']['responses'][200]['content']['application/json'];
+
+export type UpdateSegmentParams = NonNullable<
+  operations['segments/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateSegmentResponse =
+  operations['segments/update']['responses'][200]['content']['application/json'];
+
+export type DeleteSegmentResponse =
+  operations['segments/delete']['responses'][200]['content']['application/json'];
+
+export type ArchiveSegmentResponse =
+  operations['segments/archive']['responses'][200]['content']['application/json'];
+
+export type UnarchiveSegmentResponse =
+  operations['segments/unarchive']['responses'][200]['content']['application/json'];
+
+export type PreviewSegmentParams = NonNullable<
+  operations['segments/preview']['requestBody']
+>['content']['application/json'];
+
+export type PreviewSegmentResponse =
+  operations['segments/preview']['responses'][200]['content']['application/json'];
+
+// Tags
+export type TagList = operations['tags/list']['responses'][200]['content']['application/json'];
+
+/** A label you put on customers by hand or through the API. */
+export type Tag = TagList['data'][number];
+
+export type TagListArgs = operations['tags/list']['parameters']['query'];
+
+export type TagListParams = Omit<NonNullable<TagListArgs>, 'limit'> & {
+  limit?: number;
+};
+
+export type CreateTagParams = NonNullable<
+  operations['tags/create']['requestBody']
+>['content']['application/json'];
+
+export type CreateTagResponse =
+  operations['tags/create']['responses'][201]['content']['application/json'];
+
+export type TagResponse = operations['tags/get']['responses'][200]['content']['application/json'];
+
+export type UpdateTagParams = NonNullable<
+  operations['tags/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateTagResponse =
+  operations['tags/update']['responses'][200]['content']['application/json'];
+
+export type DeleteTagResponse =
+  operations['tags/delete']['responses'][200]['content']['application/json'];
+
+// Stores
+export type StoreResponse =
+  operations['stores/get']['responses'][200]['content']['application/json'];
+
+/** The seller's store: the page that lists their products and events. */
+export type Store = StoreResponse['data'];
+
+export type CreateStoreResponse =
+  operations['stores/create']['responses'][201]['content']['application/json'];
+
+export type UpdateStoreParams = NonNullable<
+  operations['stores/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateStoreResponse =
+  operations['stores/update']['responses'][200]['content']['application/json'];
+
+// Store events
+export type StoreEventList =
+  operations['stores/events/list']['responses'][200]['content']['application/json'];
+
+export type StoreEvent = StoreEventList['data'][number];
+
+export type StoreEventListArgs = operations['stores/events/list']['parameters']['query'];
+
+export type StoreEventListParams = Omit<NonNullable<StoreEventListArgs>, 'limit'> & {
+  limit?: number;
+};
+
+export type AddStoreEventsParams = NonNullable<
+  operations['stores/events/create']['requestBody']
+>['content']['application/json'];
+
+export type AddStoreEventsResponse =
+  operations['stores/events/create']['responses'][201]['content']['application/json'];
+
+export type RemoveStoreEventResponse =
+  operations['stores/events/delete']['responses'][200]['content']['application/json'];
+
+// Store products
+export type StoreProductList =
+  operations['stores/products/list']['responses'][200]['content']['application/json'];
+
+export type StoreProduct = StoreProductList['data'][number];
+
+export type StoreProductListArgs = operations['stores/products/list']['parameters']['query'];
+
+export type StoreProductListParams = Omit<NonNullable<StoreProductListArgs>, 'limit'> & {
+  limit?: number;
+};
+
+export type AddStoreProductsParams = NonNullable<
+  operations['stores/products/create']['requestBody']
+>['content']['application/json'];
+
+export type AddStoreProductsResponse =
+  operations['stores/products/create']['responses'][201]['content']['application/json'];
+
+export type UpdateStoreProductParams = NonNullable<
+  operations['stores/products/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateStoreProductResponse =
+  operations['stores/products/update']['responses'][200]['content']['application/json'];
+
+export type RemoveStoreProductResponse =
+  operations['stores/products/delete']['responses'][200]['content']['application/json'];
+
+// Store fields: the checkout fields every store purchase asks for
+export type StoreFieldList =
+  operations['stores/fields/list']['responses'][200]['content']['application/json'];
+
+export type StoreField = StoreFieldList['data'][number];
+
+export type StoreFieldResponse =
+  operations['stores/fields/get']['responses'][200]['content']['application/json'];
+
+export type CreateStoreFieldParams = NonNullable<
+  operations['stores/fields/create']['requestBody']
+>['content']['application/json'];
+
+export type CreateStoreFieldResponse =
+  operations['stores/fields/create']['responses'][201]['content']['application/json'];
+
+export type UpdateStoreFieldParams = NonNullable<
+  operations['stores/fields/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateStoreFieldResponse =
+  operations['stores/fields/update']['responses'][200]['content']['application/json'];
+
+export type StoreFieldDeleteResponse =
+  operations['stores/fields/delete']['responses'][200]['content']['application/json'];
+
+// Store order bumps
+export type StoreOrderBumpList =
+  operations['stores/order-bumps/list']['responses'][200]['content']['application/json'];
+
+export type StoreOrderBump = StoreOrderBumpList['data'][number];
+
+export type CreateStoreOrderBumpParams = NonNullable<
+  operations['stores/order-bumps/create']['requestBody']
+>['content']['application/json'];
+
+export type StoreOrderBumpResponse =
+  operations['stores/order-bumps/create']['responses'][201]['content']['application/json'];
+
+export type UpdateStoreOrderBumpParams = NonNullable<
+  operations['stores/order-bumps/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateStoreOrderBumpResponse =
+  operations['stores/order-bumps/update']['responses'][200]['content']['application/json'];
+
+export type ReorderStoreOrderBumpsParams = NonNullable<
+  operations['stores/order-bumps/reorder']['requestBody']
+>['content']['application/json'];
+
+export type DeleteStoreOrderBumpResponse =
+  operations['stores/order-bumps/delete']['responses'][200]['content']['application/json'];
+
+// Store signups: customers who created an account on the store
+export type StoreSignupList =
+  operations['stores/signups/list']['responses'][200]['content']['application/json'];
+
+export type StoreSignup = StoreSignupList['data'][number];
+
+export type StoreSignupListArgs = operations['stores/signups/list']['parameters']['query'];
+
+export type StoreSignupListParams = Omit<NonNullable<StoreSignupListArgs>, 'limit'> & {
+  limit?: number;
+};
 
 // Re-export the generated types for advanced usage
 export type { components, operations, paths } from './generated/schema';

@@ -5,6 +5,16 @@
     "label": "After payment action"
   },
   {
+    "name": "allowDynamicDescription",
+    "type": "boolean",
+    "label": "Allow dynamic description"
+  },
+  {
+    "name": "allowDynamicTitle",
+    "type": "boolean",
+    "label": "Allow dynamic title"
+  },
+  {
     "name": "closePopupOnClickOutside",
     "type": "boolean",
     "label": "Close popup on click outside"
@@ -45,6 +55,50 @@
     "label": "Created at"
   },
   {
+    "name": "customerAccess",
+    "type": "collection",
+    "label": "Customer access",
+    "spec": [
+      {
+        "name": "anyOf",
+        "type": "array",
+        "label": "Any of",
+        "spec": [
+          {
+            "name": "segment",
+            "type": "text",
+            "label": "Segment"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "label": "Type"
+          },
+          {
+            "name": "tag",
+            "type": "text",
+            "label": "Tag"
+          },
+          {
+            "name": "relationship",
+            "type": "text",
+            "label": "Relationship"
+          }
+        ]
+      },
+      {
+        "name": "whenDenied",
+        "type": "text",
+        "label": "When denied"
+      },
+      {
+        "name": "who",
+        "type": "text",
+        "label": "Who"
+      }
+    ]
+  },
+  {
     "name": "customizeCheckoutConfirmation",
     "type": "boolean",
     "label": "Customize checkout confirmation"
@@ -53,6 +107,16 @@
     "name": "customizeEmailConfirmation",
     "type": "boolean",
     "label": "Customize email confirmation"
+  },
+  {
+    "name": "description",
+    "type": "text",
+    "label": "Description"
+  },
+  {
+    "name": "descriptionHtml",
+    "type": "text",
+    "label": "Description html"
   },
   {
     "name": "embedLayoutType",
@@ -342,6 +406,77 @@
     ]
   },
   {
+    "name": "files",
+    "type": "array",
+    "label": "Files",
+    "spec": [
+      {
+        "name": "height",
+        "type": "number",
+        "label": "Height"
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+      },
+      {
+        "name": "location",
+        "type": "text",
+        "label": "Location"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "purpose",
+        "type": "text",
+        "label": "Purpose"
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "label": "Size"
+      },
+      {
+        "name": "type",
+        "type": "text",
+        "label": "Type"
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "label": "Width"
+      }
+    ]
+  },
+  {
+    "name": "formDetails",
+    "type": "collection",
+    "label": "Form details",
+    "spec": [
+      {
+        "name": "limitSubmissions",
+        "type": "collection",
+        "label": "Limit submissions",
+        "spec": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "label": "Enabled"
+          },
+          {
+            "name": "enabledAt",
+            "type": "text",
+            "label": "Enabled at"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "googleIndex",
     "type": "boolean",
     "label": "Google index"
@@ -355,6 +490,57 @@
     "name": "id",
     "type": "text",
     "label": "ID"
+  },
+  {
+    "name": "invoiceSettings",
+    "type": "collection",
+    "label": "Invoice settings",
+    "spec": [
+      {
+        "name": "additionalInformation",
+        "type": "collection",
+        "label": "Additional information",
+        "spec": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "label": "Enabled"
+          },
+          {
+            "name": "message",
+            "type": "text",
+            "label": "Message"
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "label": "Title"
+          }
+        ]
+      },
+      {
+        "name": "bankDetails",
+        "type": "text",
+        "label": "Bank details"
+      },
+      {
+        "name": "dueDays",
+        "type": "collection",
+        "label": "Due days",
+        "spec": [
+          {
+            "name": "days",
+            "type": "number",
+            "label": "Days"
+          },
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "label": "Enabled"
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "locale",
@@ -483,6 +669,11 @@
     "label": "Status"
   },
   {
+    "name": "submissionCount",
+    "type": "number",
+    "label": "Submission count"
+  },
+  {
     "name": "testmode",
     "type": "boolean",
     "label": "Testmode"
@@ -496,6 +687,11 @@
     "name": "themeId",
     "type": "text",
     "label": "Theme ID"
+  },
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title"
   },
   {
     "name": "type",
@@ -516,157 +712,5 @@
     "name": "visitCount",
     "type": "number",
     "label": "Visit count"
-  },
-  {
-    "name": "allowDynamicDescription",
-    "type": "boolean",
-    "label": "Allow dynamic description"
-  },
-  {
-    "name": "allowDynamicTitle",
-    "type": "boolean",
-    "label": "Allow dynamic title"
-  },
-  {
-    "name": "description",
-    "type": "text",
-    "label": "Description"
-  },
-  {
-    "name": "descriptionHtml",
-    "type": "text",
-    "label": "Description html"
-  },
-  {
-    "name": "files",
-    "type": "array",
-    "label": "Files",
-    "spec": [
-      {
-        "name": "height",
-        "type": "number",
-        "label": "Height"
-      },
-      {
-        "name": "id",
-        "type": "text",
-        "label": "ID"
-      },
-      {
-        "name": "location",
-        "type": "text",
-        "label": "Location"
-      },
-      {
-        "name": "name",
-        "type": "text",
-        "label": "Name"
-      },
-      {
-        "name": "purpose",
-        "type": "text",
-        "label": "Purpose"
-      },
-      {
-        "name": "size",
-        "type": "number",
-        "label": "Size"
-      },
-      {
-        "name": "type",
-        "type": "text",
-        "label": "Type"
-      },
-      {
-        "name": "width",
-        "type": "number",
-        "label": "Width"
-      }
-    ]
-  },
-  {
-    "name": "formDetails",
-    "type": "collection",
-    "label": "Form details",
-    "spec": [
-      {
-        "name": "limitSubmissions",
-        "type": "collection",
-        "label": "Limit submissions",
-        "spec": [
-          {
-            "name": "enabled",
-            "type": "boolean",
-            "label": "Enabled"
-          },
-          {
-            "name": "enabledAt",
-            "type": "text",
-            "label": "Enabled at"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "invoiceSettings",
-    "type": "collection",
-    "label": "Invoice settings",
-    "spec": [
-      {
-        "name": "additionalInformation",
-        "type": "collection",
-        "label": "Additional information",
-        "spec": [
-          {
-            "name": "enabled",
-            "type": "boolean",
-            "label": "Enabled"
-          },
-          {
-            "name": "message",
-            "type": "text",
-            "label": "Message"
-          },
-          {
-            "name": "title",
-            "type": "text",
-            "label": "Title"
-          }
-        ]
-      },
-      {
-        "name": "bankDetails",
-        "type": "text",
-        "label": "Bank details"
-      },
-      {
-        "name": "dueDays",
-        "type": "collection",
-        "label": "Due days",
-        "spec": [
-          {
-            "name": "days",
-            "type": "number",
-            "label": "Days"
-          },
-          {
-            "name": "enabled",
-            "type": "boolean",
-            "label": "Enabled"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "name": "submissionCount",
-    "type": "number",
-    "label": "Submission count"
-  },
-  {
-    "name": "title",
-    "type": "text",
-    "label": "Title"
   }
 ]

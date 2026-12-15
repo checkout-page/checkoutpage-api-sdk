@@ -70,6 +70,9 @@
     "orderId": "text",
     "pageId": "text",
     "pageSlug": "text",
+    "pauseNextPaymentAt": "2026-01-01T12:00:00.000Z",
+    "pauseResumesAt": "2026-01-01T12:00:00.000Z",
+    "pausedAt": "2026-01-01T12:00:00.000Z",
     "paymentError": "text",
     "paymentMethod": {
       "brand": "text",
@@ -120,6 +123,7 @@
     "sku": "text",
     "startDate": "2026-01-01T12:00:00.000Z",
     "status": "draft",
+    "storeId": "text",
     "stripeCustomerId": "text",
     "stripePaymentIntentId": "text",
     "stripeSetupIntentId": "text",

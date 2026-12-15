@@ -136,6 +136,23 @@
     "label": "Stripe customer ID"
   },
   {
+    "name": "tags",
+    "type": "array",
+    "label": "Tags",
+    "spec": [
+      {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+      }
+    ]
+  },
+  {
     "name": "taxId",
     "type": "text",
     "label": "Tax ID"
