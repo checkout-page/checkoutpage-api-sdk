@@ -33,7 +33,7 @@ Checkout Page support gave you another URL.
 | --------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Watch payments                    | Triggers when a payment is created, paid, abandoned or canceled.                                |
 | Watch bookings                    | Triggers when an event booking is created, paid, abandoned or canceled.                         |
-| Watch tickets                     | Triggers when a ticket is created for an event.                                                 |
+| Watch tickets                     | Triggers when a ticket is created, updated or canceled.                                         |
 | Watch subscriptions               | Triggers when a subscription is created or changes status.                                      |
 | Watch submissions                 | Triggers when a form submission is created, updated or canceled.                                |
 | Watch customers                   | Triggers when a customer is created or updated.                                                 |
@@ -104,7 +104,7 @@ selected by default:
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Watch payments                    | Payment created, paid, abandoned, canceled                                                                  |
 | Watch bookings                    | Booking created, paid, abandoned, canceled                                                                  |
-| Watch tickets                     | Ticket created, updated or canceled                                                                         |
+| Watch tickets                     | Ticket created, updated, canceled                                                                           |
 | Watch subscriptions               | Subscription created, trialing, scheduled, active, completed, canceled, paused, resumed, expired, abandoned |
 | Watch submissions                 | Submission created, updated, canceled                                                                       |
 | Watch customers                   | Customer created, updated                                                                                   |
