@@ -647,4 +647,48 @@ describe('SubscriptionResource', () => {
       });
     });
   });
+
+  describe('pause', () => {
+    it('POSTs the number of payments to skip', async () => {
+      const response = { data: { id: 'sub_123' } };
+      vi.spyOn(client, 'request').mockResolvedValue(response);
+
+      const result = await subscriptionResource.pause('sub_123', {
+        payments: 2,
+        sendCustomerEmail: true,
+      });
+
+      expect(result).toBe(response);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: '/v1/subscriptions/sub_123/pause',
+        body: { payments: 2, sendCustomerEmail: true },
+      });
+    });
+
+    it('throws without a subscription ID', async () => {
+      await expect(subscriptionResource.pause('', { payments: 1 })).rejects.toThrow(
+        'Subscription ID is required'
+      );
+    });
+  });
+
+  describe('resume', () => {
+    it('POSTs to the resume path with no body', async () => {
+      const response = { data: { id: 'sub_123' } };
+      vi.spyOn(client, 'request').mockResolvedValue(response);
+
+      const result = await subscriptionResource.resume('sub_123');
+
+      expect(result).toBe(response);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: '/v1/subscriptions/sub_123/resume',
+      });
+    });
+
+    it('throws without a subscription ID', async () => {
+      await expect(subscriptionResource.resume('')).rejects.toThrow('Subscription ID is required');
+    });
+  });
 });

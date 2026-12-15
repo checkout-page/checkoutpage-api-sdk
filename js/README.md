@@ -67,6 +67,14 @@ console.log(account.displayName); // 'My Store' — shown to customers
 console.log(account.logo?.url); // store logo, or null when none is set
 ```
 
+#### Update the account
+
+Changes the display name or logo shown to customers. Send `logoId: null` to remove the logo.
+
+```typescript
+const account = await checkoutpage.accounts.update({ displayName: 'Riverside Running Club' });
+```
+
 ### Customers
 
 #### Get a customer
@@ -79,6 +87,108 @@ const customer = await checkoutpage.customers.get('6812fe6e9f39b6760576f01c');
 
 ```typescript
 const results = await checkoutpage.customers.list();
+```
+
+Only the customers in a segment, with a tag, or in a built-in segment:
+
+```typescript
+const members = await checkoutpage.customers.list({ segmentId: '65f4a1c2e4a9f3d2b1c0a9e8' });
+const vips = await checkoutpage.customers.list({ tagId: '65f4a1c2e4a9f3d2b1c0a9e9' });
+const subscribers = await checkoutpage.customers.list({ relationship: 'active_subscriber' });
+```
+
+#### Create a customer
+
+Nothing is sent to the customer. An email that already belongs to one of your customers is refused with code `EMAIL_TAKEN`.
+
+```typescript
+const { data: customer } = await checkoutpage.customers.create({
+  name: 'Erik Lindqvist',
+  email: 'erik@example.com',
+  tags: ['Members'],
+});
+```
+
+#### Update a customer
+
+When a customer changes their email, update it here so their records stay on one customer.
+
+```typescript
+await checkoutpage.customers.update(customer.id, { email: 'erik.lindqvist@example.com' });
+```
+
+#### Tag customers
+
+Set every tag on one customer by name. A name you have no tag for yet creates one.
+
+```typescript
+await checkoutpage.customers.tags.set(customer.id, { tags: ['Members', 'VIP'] });
+```
+
+Add and remove tags on up to 1,000 customers at once. `add` takes tag names and `remove` takes tag IDs.
+
+```typescript
+await checkoutpage.customers.tags.bulk({
+  customerIds: ['65f4a1c2e4a9f3d2b1c0a9e8', '65f4a1c2e4a9f3d2b1c0a9e7'],
+  add: ['VIP'],
+  remove: ['65f4a1c2e4a9f3d2b1c0a9e9'],
+});
+```
+
+#### Get a customer's audience
+
+The built-in segments a customer is in, the segments of yours they match and their tags.
+
+```typescript
+const { data: audience } = await checkoutpage.customers.audience(customer.id);
+
+console.log(audience.segments, audience.tags, audience.relationships);
+```
+
+### Segments and tags
+
+A segment is a saved group of customers picked by a rule. Customers join and leave it as they buy, subscribe and get tagged. A tag is a label you put on customers.
+
+#### Create a tag
+
+```typescript
+const { data: tag } = await checkoutpage.tags.create({ name: 'VIP', note: 'Top spenders' });
+```
+
+#### Create a segment
+
+The rule's root is one `all` group holding up to three groups: `any` (customers matching one of its conditions are in), `all` (of those, only customers matching every one) and `none` (leaves out customers matching any one).
+
+```typescript
+const rule = {
+  match: 'all' as const,
+  rules: [
+    {
+      match: 'any' as const,
+      rules: [{ type: 'relationship' as const, relationship: 'active_subscriber' as const }],
+    },
+    { match: 'none' as const, rules: [{ type: 'tag' as const, tag: tag.id }] },
+  ],
+};
+
+const { data: preview } = await checkoutpage.segments.preview({ rule });
+console.log(preview.customerCount);
+
+const { data: segment } = await checkoutpage.segments.create({
+  name: 'Subscribers, not VIP',
+  rule,
+});
+```
+
+#### List, update and archive
+
+```typescript
+const { data: segments } = await checkoutpage.segments.list();
+const { data: tags } = await checkoutpage.tags.list();
+
+await checkoutpage.segments.update(segment.id, { name: 'Regular subscribers' });
+await checkoutpage.segments.archive(segment.id);
+await checkoutpage.tags.delete(tag.id);
 ```
 
 ### Coupons
@@ -195,6 +305,45 @@ const previousPage = await checkoutpage.subscriptions.list({
   ending_before: nextPage.data[0].id,
 });
 ```
+
+#### Pause and resume a subscription
+
+Pausing skips a number of payments. They are not collected later, and the subscription resumes by itself on its normal renewal date.
+
+```typescript
+await checkoutpage.subscriptions.pause('6812fe6e9f39b6760576f01c', {
+  payments: 2,
+  sendCustomerEmail: true,
+});
+
+await checkoutpage.subscriptions.resume('6812fe6e9f39b6760576f01c');
+```
+
+#### Pause every subscription on a checkout page
+
+Pause the subscriptions of a checkout page (`pageId`) or a product (`productId`) at once, for a number of payments or between two dates. Preview it first: nothing changes until you create the pause.
+
+```typescript
+const pageId = '67fcbdac6a91c25ef2d3534a';
+
+const { data: preview } = await checkoutpage.subscriptionPauses.preview({
+  pageId,
+  startsOn: '2027-01-01',
+  resumeOn: '2027-03-01',
+});
+console.log(preview.pausable, preview.skipped);
+
+await checkoutpage.subscriptionPauses.create({
+  pageId,
+  startsOn: '2027-01-01',
+  resumeOn: '2027-03-01',
+  sendCustomerEmail: true,
+});
+
+const { data: latest } = await checkoutpage.subscriptionPauses.latest({ pageId });
+```
+
+A pause with a later `startsOn` is scheduled. Cancel it before it starts with `subscriptionPauses.cancelScheduled({ pageId })`. Resume early with `subscriptionPauses.resume({ pageId })`, and see what that would do with `subscriptionPauses.resumePreview({ pageId })`.
 
 ### Subscription Payments
 
@@ -569,6 +718,41 @@ still offered on a page is refused unless you pass `fromAllPages: true`.
 
 ```typescript
 await checkoutpage.products.delete(bump.id, { fromAllPages: true });
+```
+
+### Stores
+
+A store lists your products and events on one page. An account has one store.
+
+#### Create and publish a store
+
+```typescript
+const { data: store } = await checkoutpage.stores.create();
+
+await checkoutpage.stores.update(store.id, { status: 'published', signupEnabled: true });
+```
+
+#### Choose what it sells
+
+```typescript
+await checkoutpage.stores.products.create(store.id, { productIds: ['67fcbdac6a91c25ef2d3534b'] });
+await checkoutpage.stores.events.create(store.id, { eventIds: ['67fcbdac6a91c25ef2d3534c'] });
+
+const { data: products } = await checkoutpage.stores.products.list(store.id);
+```
+
+Store checkouts have their own fields (`stores.fields`) and order bumps (`stores.orderBumps`), with the same methods as a checkout page's.
+
+#### List sign-ups
+
+```typescript
+const { data: signups } = await checkoutpage.stores.signups.list(store.id, { status: 'confirmed' });
+```
+
+Filter payments, bookings and subscriptions to one store with `storeId`:
+
+```typescript
+const storeSales = await checkoutpage.payments.list({ storeId: store.id });
 ```
 
 ### Files

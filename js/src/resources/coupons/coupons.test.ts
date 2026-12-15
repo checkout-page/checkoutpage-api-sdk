@@ -708,4 +708,24 @@ describe('CouponResource', () => {
       });
     });
   });
+
+  describe('create with customerAccess', () => {
+    it('forwards customerAccess in the body', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue({ data: {} } as any);
+      const customerAccess = { who: 'logged_in' as const, anyOf: [], whenDenied: 'lock' as const };
+
+      await couponResource.create({
+        type: 'percent',
+        label: 'Members',
+        code: 'MEMBERS10',
+        percentOff: 10,
+        duration: 'once',
+        customerAccess,
+      });
+
+      expect(client.request).toHaveBeenCalledWith(
+        expect.objectContaining({ body: expect.objectContaining({ customerAccess }) })
+      );
+    });
+  });
 });

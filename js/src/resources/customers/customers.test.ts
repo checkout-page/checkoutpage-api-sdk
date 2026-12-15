@@ -487,4 +487,88 @@ describe('CustomerResource', () => {
       });
     });
   });
+
+  describe('create', () => {
+    it('POSTs every field sent', async () => {
+      const response = { data: { id: 'cus_123' } };
+      vi.spyOn(client, 'request').mockResolvedValue(response);
+      const params = {
+        name: 'Erik Lindqvist',
+        email: 'erik@example.com',
+        phone: '+46701234567',
+        companyName: 'Lindqvist AB',
+        billingEmail: 'billing@example.com',
+        tags: ['Members'],
+      };
+
+      const result = await customerResource.create(params);
+
+      expect(result).toBe(response);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: '/v1/customers/',
+        body: params,
+      });
+    });
+  });
+
+  describe('audience', () => {
+    it("GETs the customer's audience", async () => {
+      const response = { data: {} };
+      vi.spyOn(client, 'request').mockResolvedValue(response);
+
+      const result = await customerResource.audience('cus_123');
+
+      expect(result).toBe(response);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'GET',
+        path: '/v1/customers/cus_123/audience',
+      });
+    });
+
+    it('throws without a customer ID', async () => {
+      await expect(customerResource.audience('')).rejects.toThrow('Customer ID is required');
+    });
+  });
+
+  describe('tags', () => {
+    it("set PUTs the customer's full list of tag names", async () => {
+      const response = { data: {} };
+      vi.spyOn(client, 'request').mockResolvedValue(response);
+
+      const result = await customerResource.tags.set('cus_123', { tags: ['VIP', 'Members'] });
+
+      expect(result).toBe(response);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'PUT',
+        path: '/v1/customers/cus_123/tags',
+        body: { tags: ['VIP', 'Members'] },
+      });
+    });
+
+    it('set throws without a customer ID', async () => {
+      await expect(customerResource.tags.set('', { tags: [] })).rejects.toThrow(
+        'Customer ID is required'
+      );
+    });
+
+    it('bulk POSTs the customers and the tags to add and remove', async () => {
+      const response = { data: {} };
+      vi.spyOn(client, 'request').mockResolvedValue(response);
+      const params = {
+        customerIds: ['65f4a1c2e4a9f3d2b1c0a9e8'],
+        add: ['VIP'],
+        remove: ['65f4a1c2e4a9f3d2b1c0a9e9'],
+      };
+
+      const result = await customerResource.tags.bulk(params);
+
+      expect(result).toBe(response);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: '/v1/customers/tags',
+        body: params,
+      });
+    });
+  });
 });

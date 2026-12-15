@@ -38,6 +38,7 @@ npx ts-node get-customer.ts
 
 - `get-customer.ts` - Retrieve a customer by ID
 - `get-customers.ts` - List all customers
+- `segments-and-tags.ts` - Create a customer, tag them and build a segment
 
 ### Coupons
 
@@ -48,6 +49,7 @@ npx ts-node get-customer.ts
 
 - `get-payments.ts` - List all payments
 - `get-subscriptions.ts` - List all subscriptions
+- `pause-subscriptions.ts` - Preview and pause every subscription on a checkout page
 
 ### Pages
 

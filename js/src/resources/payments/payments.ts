@@ -40,6 +40,7 @@ export class PaymentResource {
       status: args.status,
       orderStatus: args.orderStatus,
       pageId: args.pageId,
+      storeId: args.storeId,
       customerId: args.customerId,
       orderId: args.orderId,
       couponCode: args.couponCode,
