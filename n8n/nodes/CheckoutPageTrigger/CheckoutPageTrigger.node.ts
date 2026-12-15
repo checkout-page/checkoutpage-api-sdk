@@ -45,6 +45,8 @@ export const WEBHOOK_EVENTS = [
   'subscription.scheduled',
   'subscription.trialing',
   'ticket.created',
+  'ticket.updated',
+  'ticket.canceled',
 ] as const;
 
 function eventLabel(event: string): string {

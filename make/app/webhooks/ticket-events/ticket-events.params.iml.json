@@ -5,11 +5,19 @@
     "label": "Events",
     "required": true,
     "multiple": true,
-    "default": ["ticket.created"],
+    "default": ["ticket.created", "ticket.updated", "ticket.canceled"],
     "options": [
       {
         "label": "Ticket created",
         "value": "ticket.created"
+      },
+      {
+        "label": "Ticket updated",
+        "value": "ticket.updated"
+      },
+      {
+        "label": "Ticket canceled",
+        "value": "ticket.canceled"
       }
     ]
   }

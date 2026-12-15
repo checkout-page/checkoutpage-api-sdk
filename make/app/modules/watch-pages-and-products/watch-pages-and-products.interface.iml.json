@@ -80,6 +80,11 @@
         "label": "Customize email confirmation"
       },
       {
+        "name": "embedLayoutType",
+        "type": "text",
+        "label": "Embed layout type"
+      },
+      {
         "name": "fields",
         "type": "array",
         "label": "Fields",
@@ -392,6 +397,11 @@
         "label": "Notify email"
       },
       {
+        "name": "popupLayoutType",
+        "type": "text",
+        "label": "Popup layout type"
+      },
+      {
         "name": "redirect",
         "type": "collection",
         "label": "Redirect",
@@ -596,6 +606,43 @@
             "name": "showStoreName",
             "type": "boolean",
             "label": "Show store name"
+          }
+        ]
+      },
+      {
+        "name": "coverProcessingFees",
+        "type": "array",
+        "label": "Cover processing fees",
+        "spec": [
+          {
+            "name": "amount",
+            "type": "number",
+            "label": "Amount"
+          },
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "label": "Enabled"
+          },
+          {
+            "name": "label",
+            "type": "text",
+            "label": "Label"
+          },
+          {
+            "name": "percentage",
+            "type": "number",
+            "label": "Percentage"
+          },
+          {
+            "name": "preselected",
+            "type": "boolean",
+            "label": "Preselected"
+          },
+          {
+            "name": "showAmount",
+            "type": "boolean",
+            "label": "Show amount"
           }
         ]
       },

@@ -107,9 +107,19 @@
         "label": "Booking ID"
       },
       {
+        "name": "cancelReason",
+        "type": "text",
+        "label": "Cancel reason"
+      },
+      {
         "name": "canceledAt",
         "type": "date",
         "label": "Canceled at"
+      },
+      {
+        "name": "canceledBy",
+        "type": "text",
+        "label": "Canceled by"
       },
       {
         "name": "checkInCode",

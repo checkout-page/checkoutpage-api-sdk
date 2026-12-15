@@ -662,6 +662,13 @@ export type InvoiceList =
 export type InvoiceResponse =
   operations['invoices/get']['responses'][200]['content']['application/json'];
 
+export type CreateInvoiceParams = NonNullable<
+  operations['invoices/create']['requestBody']
+>['content']['application/json'];
+
+export type CreateInvoiceResponse =
+  operations['invoices/create']['responses'][201]['content']['application/json'];
+
 export type InvoiceListArgs = operations['invoices/list']['parameters']['query'];
 
 export type InvoiceListParams = Omit<NonNullable<InvoiceListArgs>, 'limit' | 'livemode'> &

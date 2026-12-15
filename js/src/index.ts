@@ -203,6 +203,8 @@ export type {
   Invoice,
   InvoiceList,
   InvoiceListParams,
+  CreateInvoiceParams,
+  CreateInvoiceResponse,
   Webhook,
   WebhookList,
   WebhookListParams,

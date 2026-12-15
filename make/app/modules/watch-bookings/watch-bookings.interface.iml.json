@@ -266,6 +266,11 @@
         "label": "Canceled by api key name"
       },
       {
+        "name": "canceledByName",
+        "type": "text",
+        "label": "Canceled by name"
+      },
+      {
         "name": "canceledReason",
         "type": "text",
         "label": "Canceled reason"
@@ -321,6 +326,26 @@
         "name": "createdAt",
         "type": "date",
         "label": "Created at"
+      },
+      {
+        "name": "createdBy",
+        "type": "text",
+        "label": "Created by"
+      },
+      {
+        "name": "createdByApiKey",
+        "type": "text",
+        "label": "Created by api key"
+      },
+      {
+        "name": "createdByApiKeyName",
+        "type": "text",
+        "label": "Created by api key name"
+      },
+      {
+        "name": "createdByName",
+        "type": "text",
+        "label": "Created by name"
       },
       {
         "name": "currency",
@@ -532,6 +557,11 @@
         "label": "Event slug"
       },
       {
+        "name": "paidAt",
+        "type": "date",
+        "label": "Paid at"
+      },
+      {
         "name": "paymentError",
         "type": "text",
         "label": "Payment error"
@@ -631,6 +661,38 @@
         ]
       },
       {
+        "name": "processingFeeContribution",
+        "type": "collection",
+        "label": "Processing fee contribution",
+        "spec": [
+          {
+            "name": "amount",
+            "type": "number",
+            "label": "Amount"
+          },
+          {
+            "name": "fixedAmount",
+            "type": "number",
+            "label": "Fixed amount"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name"
+          },
+          {
+            "name": "percentage",
+            "type": "number",
+            "label": "Percentage"
+          },
+          {
+            "name": "percentageAmount",
+            "type": "number",
+            "label": "Percentage amount"
+          }
+        ]
+      },
+      {
         "name": "queryParameters",
         "type": "collection",
         "label": "Query parameters"
@@ -708,6 +770,11 @@
             "label": "Phone"
           }
         ]
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "label": "Source"
       },
       {
         "name": "status",

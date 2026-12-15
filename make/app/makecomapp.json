@@ -133,7 +133,7 @@
       },
       "watchTickets": {
         "label": "Watch tickets",
-        "description": "Triggers when a ticket is created for an event.",
+        "description": "Triggers when a ticket is created, updated or canceled.",
         "moduleType": "instant_trigger",
         "connection": "checkoutPage",
         "webhook": "ticketEvents",

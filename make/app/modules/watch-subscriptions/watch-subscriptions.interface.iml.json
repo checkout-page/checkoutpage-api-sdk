@@ -690,6 +690,48 @@
         ]
       },
       {
+        "name": "processingFeeContribution",
+        "type": "collection",
+        "label": "Processing fee contribution",
+        "spec": [
+          {
+            "name": "amount",
+            "type": "number",
+            "label": "Amount"
+          },
+          {
+            "name": "discountedRenewalAmount",
+            "type": "number",
+            "label": "Discounted renewal amount"
+          },
+          {
+            "name": "fixedAmount",
+            "type": "number",
+            "label": "Fixed amount"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name"
+          },
+          {
+            "name": "percentage",
+            "type": "number",
+            "label": "Percentage"
+          },
+          {
+            "name": "percentageAmount",
+            "type": "number",
+            "label": "Percentage amount"
+          },
+          {
+            "name": "renewalAmount",
+            "type": "number",
+            "label": "Renewal amount"
+          }
+        ]
+      },
+      {
         "name": "productId",
         "type": "text",
         "label": "Product ID"

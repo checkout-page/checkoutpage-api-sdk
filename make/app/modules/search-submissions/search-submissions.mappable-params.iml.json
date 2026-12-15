@@ -44,10 +44,6 @@
       {
         "label": "Canceled",
         "value": "canceled"
-      },
-      {
-        "label": "Archived",
-        "value": "archived"
       }
     ]
   },
