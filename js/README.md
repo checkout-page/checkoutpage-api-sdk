@@ -295,7 +295,7 @@ const active = await checkoutpage.submissions.list({ pageId: formId, orderStatus
 ```
 
 Without `orderStatus` the list returns every submission. Each one carries `orderStatus`
-(`active`, `canceled` or `archived`).
+(`active` or `canceled`).
 
 #### Cancel a submission
 
