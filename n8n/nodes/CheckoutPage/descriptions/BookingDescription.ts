@@ -71,6 +71,7 @@ export const bookingDescription: INodeProperties[] = [
     },
     livemodeOption,
     textOption('orderId', 'Order ID', 'Only return bookings with this order ID'),
+    textOption('storeId', 'Store ID', 'Only return bookings made in this store'),
     orderStatusOption,
     textOption(
       'search',

@@ -63,11 +63,34 @@ export const customerDescription: INodeProperties[] = [
   filtersField('customer', [
     createdAfterOption,
     createdBeforeOption,
+    {
+      displayName: 'Relationship',
+      name: 'relationship',
+      type: 'options',
+      default: 'customer',
+      options: [
+        { name: 'Active Subscriber', value: 'active_subscriber' },
+        { name: 'Customer', value: 'customer' },
+        { name: 'Event Attendee', value: 'event_attendee' },
+        { name: 'Event Booker', value: 'event_booker' },
+        { name: 'Form Respondent', value: 'form_respondent' },
+        { name: 'Former Subscriber', value: 'former_subscriber' },
+        { name: 'Paused Subscriber', value: 'paused_subscriber' },
+      ],
+      description:
+        'Only return customers in this built-in segment. Customer means anyone who bought something.',
+    },
     textOption(
       'search',
       'Search',
       'Case-insensitive search matched against the customer name and email'
     ),
+    textOption(
+      'segmentId',
+      'Segment ID',
+      'Only return customers in this segment right now. Archived segments work too.'
+    ),
+    textOption('tagId', 'Tag ID', 'Only return customers with this tag'),
   ]),
 
   {
