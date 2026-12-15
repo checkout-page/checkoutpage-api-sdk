@@ -32,6 +32,7 @@
   "productTitle": "text",
   "refunded": false,
   "sellerId": "65f4a1c2e4a9f3d2b1c0a9e8",
+  "storeId": "text",
   "stripeInvoiceId": "text",
   "stripeInvoicePdf": "text",
   "stripePaymentId": "text",

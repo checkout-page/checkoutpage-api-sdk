@@ -11,6 +11,12 @@
     "label": "Checkout page ID"
   },
   {
+    "name": "storeId",
+    "type": "text",
+    "label": "Store ID",
+    "help": "Only the subscriptions made in this store."
+  },
+  {
     "name": "customerId",
     "type": "select",
     "label": "Customer",

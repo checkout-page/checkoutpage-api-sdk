@@ -12,6 +12,8 @@
       "subscription.active",
       "subscription.completed",
       "subscription.canceled",
+      "subscription.paused",
+      "subscription.resumed",
       "subscription.expired",
       "subscription.abandoned"
     ],
@@ -39,6 +41,14 @@
       {
         "label": "Subscription canceled",
         "value": "subscription.canceled"
+      },
+      {
+        "label": "Subscription paused",
+        "value": "subscription.paused"
+      },
+      {
+        "label": "Subscription resumed",
+        "value": "subscription.resumed"
       },
       {
         "label": "Subscription expired",

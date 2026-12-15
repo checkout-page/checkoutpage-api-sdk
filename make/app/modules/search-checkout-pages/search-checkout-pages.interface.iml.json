@@ -5,6 +5,73 @@
     "label": "After payment action"
   },
   {
+    "name": "allowDynamicDescription",
+    "type": "boolean",
+    "label": "Allow dynamic description"
+  },
+  {
+    "name": "allowDynamicDiscountedFromPrice",
+    "type": "boolean",
+    "label": "Allow dynamic discounted from price"
+  },
+  {
+    "name": "allowDynamicLabel",
+    "type": "boolean",
+    "label": "Allow dynamic label"
+  },
+  {
+    "name": "allowDynamicPlanIterations",
+    "type": "boolean",
+    "label": "Allow dynamic plan iterations"
+  },
+  {
+    "name": "allowDynamicPreselectedPrice",
+    "type": "boolean",
+    "label": "Allow dynamic preselected price"
+  },
+  {
+    "name": "allowDynamicPrice",
+    "type": "boolean",
+    "label": "Allow dynamic price"
+  },
+  {
+    "name": "allowDynamicRedirectUrl",
+    "type": "boolean",
+    "label": "Allow dynamic redirect URL"
+  },
+  {
+    "name": "allowDynamicTitle",
+    "type": "boolean",
+    "label": "Allow dynamic title"
+  },
+  {
+    "name": "checkoutAbandonment",
+    "type": "collection",
+    "label": "Checkout abandonment",
+    "spec": [
+      {
+        "name": "disableEmails",
+        "type": "boolean",
+        "label": "Disable emails"
+      },
+      {
+        "name": "emailReminders",
+        "type": "collection",
+        "label": "Email reminders"
+      },
+      {
+        "name": "showStoreLogo",
+        "type": "boolean",
+        "label": "Show store logo"
+      },
+      {
+        "name": "showStoreName",
+        "type": "boolean",
+        "label": "Show store name"
+      }
+    ]
+  },
+  {
     "name": "closePopupOnClickOutside",
     "type": "boolean",
     "label": "Close popup on click outside"
@@ -40,6 +107,43 @@
     "label": "Confirmation email subject"
   },
   {
+    "name": "coverProcessingFees",
+    "type": "array",
+    "label": "Cover processing fees",
+    "spec": [
+      {
+        "name": "amount",
+        "type": "number",
+        "label": "Amount"
+      },
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "label": "Enabled"
+      },
+      {
+        "name": "label",
+        "type": "text",
+        "label": "Label"
+      },
+      {
+        "name": "percentage",
+        "type": "number",
+        "label": "Percentage"
+      },
+      {
+        "name": "preselected",
+        "type": "boolean",
+        "label": "Preselected"
+      },
+      {
+        "name": "showAmount",
+        "type": "boolean",
+        "label": "Show amount"
+      }
+    ]
+  },
+  {
     "name": "createdAt",
     "type": "date",
     "label": "Created at"
@@ -58,6 +162,51 @@
     "name": "embedLayoutType",
     "type": "text",
     "label": "Embed layout type"
+  },
+  {
+    "name": "fees",
+    "type": "array",
+    "label": "Fees",
+    "spec": [
+      {
+        "name": "amount",
+        "type": "number",
+        "label": "Amount"
+      },
+      {
+        "name": "applyToSpecificPaymentMethods",
+        "type": "boolean",
+        "label": "Apply to specific payment methods"
+      },
+      {
+        "name": "multiplyByQuantity",
+        "type": "boolean",
+        "label": "Multiply by quantity"
+      },
+      {
+        "name": "multiplyByTickets",
+        "type": "boolean",
+        "label": "Multiply by tickets"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "paymentMethods",
+        "type": "array",
+        "label": "Payment methods",
+        "spec": {
+          "type": "text"
+        }
+      },
+      {
+        "name": "percentage",
+        "type": "number",
+        "label": "Percentage"
+      }
+    ]
   },
   {
     "name": "fields",
@@ -357,316 +506,6 @@
     "label": "ID"
   },
   {
-    "name": "locale",
-    "type": "text",
-    "label": "Locale"
-  },
-  {
-    "name": "name",
-    "type": "text",
-    "label": "Name"
-  },
-  {
-    "name": "notifyEmail",
-    "type": "text",
-    "label": "Notify email"
-  },
-  {
-    "name": "popupLayoutType",
-    "type": "text",
-    "label": "Popup layout type"
-  },
-  {
-    "name": "redirect",
-    "type": "collection",
-    "label": "Redirect",
-    "spec": [
-      {
-        "name": "enabled",
-        "type": "boolean",
-        "label": "Enabled"
-      },
-      {
-        "name": "url",
-        "type": "text",
-        "label": "URL"
-      }
-    ]
-  },
-  {
-    "name": "redirectPageId",
-    "type": "text",
-    "label": "Redirect checkout page ID"
-  },
-  {
-    "name": "redirectUrl",
-    "type": "text",
-    "label": "Redirect URL"
-  },
-  {
-    "name": "redirectUrlInsideEmbed",
-    "type": "boolean",
-    "label": "Redirect URL inside embed"
-  },
-  {
-    "name": "redirectUrlPath",
-    "type": "array",
-    "label": "Redirect URL path",
-    "spec": [
-      {
-        "name": "identifier",
-        "type": "text",
-        "label": "Identifier"
-      },
-      {
-        "name": "key",
-        "type": "text",
-        "label": "Key"
-      }
-    ]
-  },
-  {
-    "name": "redirectUrlQuery",
-    "type": "array",
-    "label": "Redirect URL query",
-    "spec": [
-      {
-        "name": "identifier",
-        "type": "text",
-        "label": "Identifier"
-      },
-      {
-        "name": "key",
-        "type": "text",
-        "label": "Key"
-      },
-      {
-        "name": "parameter",
-        "type": "text",
-        "label": "Parameter"
-      }
-    ]
-  },
-  {
-    "name": "sellerId",
-    "type": "text",
-    "label": "Seller ID"
-  },
-  {
-    "name": "sendEmailConfirmation",
-    "type": "boolean",
-    "label": "Send email confirmation"
-  },
-  {
-    "name": "sendPaymentNotification",
-    "type": "boolean",
-    "label": "Send payment notification"
-  },
-  {
-    "name": "showFilesList",
-    "type": "boolean",
-    "label": "Show files list"
-  },
-  {
-    "name": "showViewDownloadsButton",
-    "type": "boolean",
-    "label": "Show view downloads button"
-  },
-  {
-    "name": "slug",
-    "type": "text",
-    "label": "Slug"
-  },
-  {
-    "name": "status",
-    "type": "text",
-    "label": "Status"
-  },
-  {
-    "name": "testmode",
-    "type": "boolean",
-    "label": "Testmode"
-  },
-  {
-    "name": "testmodeEnabledAt",
-    "type": "date",
-    "label": "Testmode enabled at"
-  },
-  {
-    "name": "themeId",
-    "type": "text",
-    "label": "Theme ID"
-  },
-  {
-    "name": "type",
-    "type": "text",
-    "label": "Type"
-  },
-  {
-    "name": "updatedAt",
-    "type": "date",
-    "label": "Updated at"
-  },
-  {
-    "name": "url",
-    "type": "text",
-    "label": "URL"
-  },
-  {
-    "name": "visitCount",
-    "type": "number",
-    "label": "Visit count"
-  },
-  {
-    "name": "allowDynamicDescription",
-    "type": "boolean",
-    "label": "Allow dynamic description"
-  },
-  {
-    "name": "allowDynamicDiscountedFromPrice",
-    "type": "boolean",
-    "label": "Allow dynamic discounted from price"
-  },
-  {
-    "name": "allowDynamicLabel",
-    "type": "boolean",
-    "label": "Allow dynamic label"
-  },
-  {
-    "name": "allowDynamicPlanIterations",
-    "type": "boolean",
-    "label": "Allow dynamic plan iterations"
-  },
-  {
-    "name": "allowDynamicPreselectedPrice",
-    "type": "boolean",
-    "label": "Allow dynamic preselected price"
-  },
-  {
-    "name": "allowDynamicPrice",
-    "type": "boolean",
-    "label": "Allow dynamic price"
-  },
-  {
-    "name": "allowDynamicRedirectUrl",
-    "type": "boolean",
-    "label": "Allow dynamic redirect URL"
-  },
-  {
-    "name": "allowDynamicTitle",
-    "type": "boolean",
-    "label": "Allow dynamic title"
-  },
-  {
-    "name": "checkoutAbandonment",
-    "type": "collection",
-    "label": "Checkout abandonment",
-    "spec": [
-      {
-        "name": "disableEmails",
-        "type": "boolean",
-        "label": "Disable emails"
-      },
-      {
-        "name": "emailReminders",
-        "type": "collection",
-        "label": "Email reminders"
-      },
-      {
-        "name": "showStoreLogo",
-        "type": "boolean",
-        "label": "Show store logo"
-      },
-      {
-        "name": "showStoreName",
-        "type": "boolean",
-        "label": "Show store name"
-      }
-    ]
-  },
-  {
-    "name": "coverProcessingFees",
-    "type": "array",
-    "label": "Cover processing fees",
-    "spec": [
-      {
-        "name": "amount",
-        "type": "number",
-        "label": "Amount"
-      },
-      {
-        "name": "enabled",
-        "type": "boolean",
-        "label": "Enabled"
-      },
-      {
-        "name": "label",
-        "type": "text",
-        "label": "Label"
-      },
-      {
-        "name": "percentage",
-        "type": "number",
-        "label": "Percentage"
-      },
-      {
-        "name": "preselected",
-        "type": "boolean",
-        "label": "Preselected"
-      },
-      {
-        "name": "showAmount",
-        "type": "boolean",
-        "label": "Show amount"
-      }
-    ]
-  },
-  {
-    "name": "fees",
-    "type": "array",
-    "label": "Fees",
-    "spec": [
-      {
-        "name": "amount",
-        "type": "number",
-        "label": "Amount"
-      },
-      {
-        "name": "applyToSpecificPaymentMethods",
-        "type": "boolean",
-        "label": "Apply to specific payment methods"
-      },
-      {
-        "name": "multiplyByQuantity",
-        "type": "boolean",
-        "label": "Multiply by quantity"
-      },
-      {
-        "name": "multiplyByTickets",
-        "type": "boolean",
-        "label": "Multiply by tickets"
-      },
-      {
-        "name": "name",
-        "type": "text",
-        "label": "Name"
-      },
-      {
-        "name": "paymentMethods",
-        "type": "array",
-        "label": "Payment methods",
-        "spec": {
-          "type": "text"
-        }
-      },
-      {
-        "name": "percentage",
-        "type": "number",
-        "label": "Percentage"
-      }
-    ]
-  },
-  {
     "name": "invoiceSettings",
     "type": "collection",
     "label": "Invoice settings",
@@ -716,6 +555,21 @@
         ]
       }
     ]
+  },
+  {
+    "name": "locale",
+    "type": "text",
+    "label": "Locale"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name"
+  },
+  {
+    "name": "notifyEmail",
+    "type": "text",
+    "label": "Notify email"
   },
   {
     "name": "paymentMethods",
@@ -820,6 +674,11 @@
     ]
   },
   {
+    "name": "popupLayoutType",
+    "type": "text",
+    "label": "Popup layout type"
+  },
+  {
     "name": "product",
     "type": "collection",
     "label": "Product",
@@ -843,6 +702,50 @@
         "name": "createdAt",
         "type": "text",
         "label": "Created at"
+      },
+      {
+        "name": "customerAccess",
+        "type": "collection",
+        "label": "Customer access",
+        "spec": [
+          {
+            "name": "anyOf",
+            "type": "array",
+            "label": "Any of",
+            "spec": [
+              {
+                "name": "segment",
+                "type": "text",
+                "label": "Segment"
+              },
+              {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+              },
+              {
+                "name": "tag",
+                "type": "text",
+                "label": "Tag"
+              },
+              {
+                "name": "relationship",
+                "type": "text",
+                "label": "Relationship"
+              }
+            ]
+          },
+          {
+            "name": "whenDenied",
+            "type": "text",
+            "label": "When denied"
+          },
+          {
+            "name": "who",
+            "type": "text",
+            "label": "Who"
+          }
+        ]
       },
       {
         "name": "defaultPriceId",
@@ -1098,6 +1001,50 @@
             "label": "Currency"
           },
           {
+            "name": "customerAccess",
+            "type": "collection",
+            "label": "Customer access",
+            "spec": [
+              {
+                "name": "anyOf",
+                "type": "array",
+                "label": "Any of",
+                "spec": [
+                  {
+                    "name": "segment",
+                    "type": "text",
+                    "label": "Segment"
+                  },
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "tag",
+                    "type": "text",
+                    "label": "Tag"
+                  },
+                  {
+                    "name": "relationship",
+                    "type": "text",
+                    "label": "Relationship"
+                  }
+                ]
+              },
+              {
+                "name": "whenDenied",
+                "type": "text",
+                "label": "When denied"
+              },
+              {
+                "name": "who",
+                "type": "text",
+                "label": "Who"
+              }
+            ]
+          },
+          {
             "name": "description",
             "type": "text",
             "label": "Description"
@@ -1266,11 +1213,6 @@
             "label": "Setup fee multiplies with quantity"
           }
         ]
-      },
-      {
-        "name": "role",
-        "type": "text",
-        "label": "Role"
       },
       {
         "name": "shortDescription",
@@ -1605,14 +1547,100 @@
     ]
   },
   {
+    "name": "redirect",
+    "type": "collection",
+    "label": "Redirect",
+    "spec": [
+      {
+        "name": "enabled",
+        "type": "boolean",
+        "label": "Enabled"
+      },
+      {
+        "name": "url",
+        "type": "text",
+        "label": "URL"
+      }
+    ]
+  },
+  {
+    "name": "redirectPageId",
+    "type": "text",
+    "label": "Redirect checkout page ID"
+  },
+  {
+    "name": "redirectUrl",
+    "type": "text",
+    "label": "Redirect URL"
+  },
+  {
+    "name": "redirectUrlInsideEmbed",
+    "type": "boolean",
+    "label": "Redirect URL inside embed"
+  },
+  {
+    "name": "redirectUrlPath",
+    "type": "array",
+    "label": "Redirect URL path",
+    "spec": [
+      {
+        "name": "identifier",
+        "type": "text",
+        "label": "Identifier"
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Key"
+      }
+    ]
+  },
+  {
+    "name": "redirectUrlQuery",
+    "type": "array",
+    "label": "Redirect URL query",
+    "spec": [
+      {
+        "name": "identifier",
+        "type": "text",
+        "label": "Identifier"
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Key"
+      },
+      {
+        "name": "parameter",
+        "type": "text",
+        "label": "Parameter"
+      }
+    ]
+  },
+  {
     "name": "savePaymentMethod",
     "type": "boolean",
     "label": "Save payment method"
   },
   {
+    "name": "sellerId",
+    "type": "text",
+    "label": "Seller ID"
+  },
+  {
     "name": "sendCanceledSubscriptionNotifications",
     "type": "boolean",
     "label": "Send canceled subscription notifications"
+  },
+  {
+    "name": "sendEmailConfirmation",
+    "type": "boolean",
+    "label": "Send email confirmation"
+  },
+  {
+    "name": "sendPaymentNotification",
+    "type": "boolean",
+    "label": "Send payment notification"
   },
   {
     "name": "sendRecurringPaymentFailedNotifications",
@@ -1635,6 +1663,26 @@
     "label": "Show coupon code field type"
   },
   {
+    "name": "showFilesList",
+    "type": "boolean",
+    "label": "Show files list"
+  },
+  {
+    "name": "showViewDownloadsButton",
+    "type": "boolean",
+    "label": "Show view downloads button"
+  },
+  {
+    "name": "slug",
+    "type": "text",
+    "label": "Slug"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
     "name": "tax",
     "type": "collection",
     "label": "Tax",
@@ -1650,5 +1698,40 @@
         "label": "Mode"
       }
     ]
+  },
+  {
+    "name": "testmode",
+    "type": "boolean",
+    "label": "Testmode"
+  },
+  {
+    "name": "testmodeEnabledAt",
+    "type": "date",
+    "label": "Testmode enabled at"
+  },
+  {
+    "name": "themeId",
+    "type": "text",
+    "label": "Theme ID"
+  },
+  {
+    "name": "type",
+    "type": "text",
+    "label": "Type"
+  },
+  {
+    "name": "updatedAt",
+    "type": "date",
+    "label": "Updated at"
+  },
+  {
+    "name": "url",
+    "type": "text",
+    "label": "URL"
+  },
+  {
+    "name": "visitCount",
+    "type": "number",
+    "label": "Visit count"
   }
 ]

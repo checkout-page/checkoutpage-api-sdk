@@ -3,6 +3,11 @@
   "calloutIcon": null,
   "calloutText": null,
   "createdAt": "2024-01-15T10:30:00.000Z",
+  "customerAccess": {
+    "anyOf": [],
+    "whenDenied": "hide",
+    "who": "anyone"
+  },
   "defaultPriceId": null,
   "description": null,
   "discounts": null,
@@ -19,7 +24,6 @@
   "media": null,
   "pricePicker": null,
   "prices": null,
-  "role": "product",
   "shortDescription": null,
   "sku": null,
   "stock": null,

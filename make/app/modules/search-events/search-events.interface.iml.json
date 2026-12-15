@@ -426,6 +426,50 @@
     "label": "Created at"
   },
   {
+    "name": "customerAccess",
+    "type": "collection",
+    "label": "Customer access",
+    "spec": [
+      {
+        "name": "anyOf",
+        "type": "array",
+        "label": "Any of",
+        "spec": [
+          {
+            "name": "segment",
+            "type": "text",
+            "label": "Segment"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "label": "Type"
+          },
+          {
+            "name": "tag",
+            "type": "text",
+            "label": "Tag"
+          },
+          {
+            "name": "relationship",
+            "type": "text",
+            "label": "Relationship"
+          }
+        ]
+      },
+      {
+        "name": "whenDenied",
+        "type": "text",
+        "label": "When denied"
+      },
+      {
+        "name": "who",
+        "type": "text",
+        "label": "Who"
+      }
+    ]
+  },
+  {
     "name": "customizeCheckoutConfirmation",
     "type": "boolean",
     "label": "Customize checkout confirmation"
@@ -469,38 +513,6 @@
             "name": "attendeeEmailsCheckbox",
             "type": "text",
             "label": "Attendee emails checkbox"
-          },
-          {
-            "name": "confirmationEmail",
-            "type": "collection",
-            "label": "Confirmation email",
-            "spec": [
-              {
-                "name": "customize",
-                "type": "boolean",
-                "label": "Customize"
-              },
-              {
-                "name": "message",
-                "type": "text",
-                "label": "Message"
-              },
-              {
-                "name": "showLogo",
-                "type": "boolean",
-                "label": "Show logo"
-              },
-              {
-                "name": "showStoreName",
-                "type": "boolean",
-                "label": "Show store name"
-              },
-              {
-                "name": "subject",
-                "type": "text",
-                "label": "Subject"
-              }
-            ]
           },
           {
             "name": "description",
@@ -1607,6 +1619,50 @@
             "name": "capacity",
             "type": "number",
             "label": "Capacity"
+          },
+          {
+            "name": "customerAccess",
+            "type": "collection",
+            "label": "Customer access",
+            "spec": [
+              {
+                "name": "anyOf",
+                "type": "array",
+                "label": "Any of",
+                "spec": [
+                  {
+                    "name": "segment",
+                    "type": "text",
+                    "label": "Segment"
+                  },
+                  {
+                    "name": "type",
+                    "type": "text",
+                    "label": "Type"
+                  },
+                  {
+                    "name": "tag",
+                    "type": "text",
+                    "label": "Tag"
+                  },
+                  {
+                    "name": "relationship",
+                    "type": "text",
+                    "label": "Relationship"
+                  }
+                ]
+              },
+              {
+                "name": "whenDenied",
+                "type": "text",
+                "label": "When denied"
+              },
+              {
+                "name": "who",
+                "type": "text",
+                "label": "Who"
+              }
+            ]
           },
           {
             "name": "description",

@@ -84,6 +84,12 @@
     "options": "rpc://listCheckoutPages"
   },
   {
+    "name": "storeId",
+    "type": "text",
+    "label": "Store ID",
+    "help": "Only the sales made in this store."
+  },
+  {
     "name": "customerId",
     "type": "select",
     "label": "Customer",

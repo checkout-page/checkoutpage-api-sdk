@@ -5,7 +5,10 @@
     "limit": "100",
     "search": "{{parameters.search}}",
     "createdAfter": "{{toQueryDate(parameters.createdAfter)}}",
-    "createdBefore": "{{toQueryDate(parameters.createdBefore)}}"
+    "createdBefore": "{{toQueryDate(parameters.createdBefore)}}",
+    "segmentId": "{{parameters.segmentId}}",
+    "tagId": "{{parameters.tagId}}",
+    "relationship": "{{parameters.relationship}}"
   },
   "response": {
     "iterate": "{{body.data}}",

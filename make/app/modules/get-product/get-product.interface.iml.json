@@ -20,6 +20,50 @@
     "label": "Created at"
   },
   {
+    "name": "customerAccess",
+    "type": "collection",
+    "label": "Customer access",
+    "spec": [
+      {
+        "name": "anyOf",
+        "type": "array",
+        "label": "Any of",
+        "spec": [
+          {
+            "name": "segment",
+            "type": "text",
+            "label": "Segment"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "label": "Type"
+          },
+          {
+            "name": "tag",
+            "type": "text",
+            "label": "Tag"
+          },
+          {
+            "name": "relationship",
+            "type": "text",
+            "label": "Relationship"
+          }
+        ]
+      },
+      {
+        "name": "whenDenied",
+        "type": "text",
+        "label": "When denied"
+      },
+      {
+        "name": "who",
+        "type": "text",
+        "label": "Who"
+      }
+    ]
+  },
+  {
     "name": "defaultPriceId",
     "type": "text",
     "label": "Default price ID"
@@ -273,6 +317,50 @@
         "label": "Currency"
       },
       {
+        "name": "customerAccess",
+        "type": "collection",
+        "label": "Customer access",
+        "spec": [
+          {
+            "name": "anyOf",
+            "type": "array",
+            "label": "Any of",
+            "spec": [
+              {
+                "name": "segment",
+                "type": "text",
+                "label": "Segment"
+              },
+              {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+              },
+              {
+                "name": "tag",
+                "type": "text",
+                "label": "Tag"
+              },
+              {
+                "name": "relationship",
+                "type": "text",
+                "label": "Relationship"
+              }
+            ]
+          },
+          {
+            "name": "whenDenied",
+            "type": "text",
+            "label": "When denied"
+          },
+          {
+            "name": "who",
+            "type": "text",
+            "label": "Who"
+          }
+        ]
+      },
+      {
         "name": "description",
         "type": "text",
         "label": "Description"
@@ -441,11 +529,6 @@
         "label": "Setup fee multiplies with quantity"
       }
     ]
-  },
-  {
-    "name": "role",
-    "type": "text",
-    "label": "Role"
   },
   {
     "name": "shortDescription",

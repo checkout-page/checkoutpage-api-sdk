@@ -100,15 +100,15 @@ Each Watch module starts a scenario as soon as something happens in your account
 one, Make asks you to create a webhook and choose its events. Every event the module covers is
 selected by default:
 
-| Trigger                           | Events                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------ |
-| Watch payments                    | Payment created, paid, abandoned, canceled                                                 |
-| Watch bookings                    | Booking created, paid, abandoned, canceled                                                 |
-| Watch tickets                     | Ticket created, updated or canceled                                                        |
-| Watch subscriptions               | Subscription created, trialing, scheduled, active, completed, canceled, expired, abandoned |
-| Watch submissions                 | Submission created, updated, canceled                                                      |
-| Watch customers                   | Customer created, updated                                                                  |
-| Watch checkout pages and products | Checkout page created, updated, product created, updated                                   |
+| Trigger                           | Events                                                                                                      |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Watch payments                    | Payment created, paid, abandoned, canceled                                                                  |
+| Watch bookings                    | Booking created, paid, abandoned, canceled                                                                  |
+| Watch tickets                     | Ticket created, updated or canceled                                                                         |
+| Watch subscriptions               | Subscription created, trialing, scheduled, active, completed, canceled, paused, resumed, expired, abandoned |
+| Watch submissions                 | Submission created, updated, canceled                                                                       |
+| Watch customers                   | Customer created, updated                                                                                   |
+| Watch checkout pages and products | Checkout page created, updated, product created, updated                                                    |
 
 When you save the webhook, Make adds it to your Checkout Page account, named after your
 scenario, for example "Make: New bookings to Google Sheets". When you delete the webhook in

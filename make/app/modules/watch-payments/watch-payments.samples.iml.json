@@ -75,6 +75,7 @@
     "sku": null,
     "source": null,
     "status": "created",
+    "storeId": "text",
     "stripeChargeId": null,
     "stripePaymentIntentId": null,
     "stripeTaxCalculationId": null,

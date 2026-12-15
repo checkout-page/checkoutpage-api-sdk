@@ -9,6 +9,7 @@
     "status": "{{parameters.status}}",
     "orderStatus": "{{parameters.orderStatus}}",
     "pageId": "{{parameters.pageId}}",
+    "storeId": "{{parameters.storeId}}",
     "customerId": "{{parameters.customerId}}",
     "orderId": "{{parameters.orderId}}",
     "couponCode": "{{parameters.couponCode}}",

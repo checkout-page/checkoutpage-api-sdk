@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { responseDataSchema, schemaPropertyNames } from '../scripts/spec-schema';
 import { loadApp } from './app';
 import { conformance, requestShape } from './conformance';
-import { findOperation, queryParameters } from './spec';
+import { findOperation, isDeprecatedQueryParameter, queryParameters } from './spec';
 
 const app = loadApp();
 const searches = app.byType('module').filter((m) => m.meta.moduleType === 'search');
@@ -71,7 +71,9 @@ describe('search modules', () => {
     (_id, m: any) => {
       const c = m.code.communication;
       const op = findOperation('GET', requestShape(c).path)!;
-      const filters = queryParameters(op).filter((p) => !NOT_MAPPABLE.includes(p.name));
+      const filters = queryParameters(op).filter(
+        (p) => !NOT_MAPPABLE.includes(p.name) && !isDeprecatedQueryParameter(op, p.name)
+      );
       const params = m.code.mappableParams as any[];
       expect(params.map((p) => p.name)).toEqual([...filters.map((p) => p.name), 'limit']);
       expect(Object.keys(c.qs)).toEqual(['limit', ...filters.map((p) => p.name)]);

@@ -3,7 +3,6 @@
   "method": "GET",
   "qs": {
     "limit": "100",
-    "role": "{{parameters.role}}",
     "search": "{{parameters.search}}"
   },
   "response": {
