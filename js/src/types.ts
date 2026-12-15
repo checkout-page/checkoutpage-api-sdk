@@ -853,7 +853,7 @@ export type SegmentListArgs = operations['segments/list']['parameters']['query']
 
 export type SegmentListParams = Omit<NonNullable<SegmentListArgs>, 'limit' | 'archived'> & {
   limit?: number;
-  /** `true` lists only archived segments. Left out: only active ones. */
+  /** `true` lists only archived segments, `false` only active ones. Left out: both. */
   archived?: boolean;
 };
 

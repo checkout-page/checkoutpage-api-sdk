@@ -32,7 +32,7 @@ export class SegmentResource {
 
   /**
    * List segments, newest first, with how many customers match each one now.
-   * Archived segments are left out unless `archived` is `true`.
+   * Active and archived segments are both listed unless you set `archived`.
    *
    * @example
    * const { data, has_more } = await client.segments.list({ limit: 20 });

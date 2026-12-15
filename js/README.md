@@ -182,6 +182,8 @@ const { data: segment } = await checkoutpage.segments.create({
 
 #### List, update and archive
 
+Archiving a segment or deleting a tag removes it from anything limited to it. If it was that item's only condition, any logged-in customer can then buy it.
+
 ```typescript
 const { data: segments } = await checkoutpage.segments.list();
 const { data: tags } = await checkoutpage.tags.list();
@@ -308,7 +310,7 @@ const previousPage = await checkoutpage.subscriptions.list({
 
 #### Pause and resume a subscription
 
-Pausing skips a number of payments. They are not collected later, and the subscription resumes by itself on its normal renewal date.
+Pausing skips a number of payments. They are not collected later. The subscription resumes by itself on its normal renewal date.
 
 ```typescript
 await checkoutpage.subscriptions.pause('6812fe6e9f39b6760576f01c', {
@@ -343,7 +345,7 @@ await checkoutpage.subscriptionPauses.create({
 const { data: latest } = await checkoutpage.subscriptionPauses.latest({ pageId });
 ```
 
-A pause with a later `startsOn` is scheduled. Cancel it before it starts with `subscriptionPauses.cancelScheduled({ pageId })`. Resume early with `subscriptionPauses.resume({ pageId })`, and see what that would do with `subscriptionPauses.resumePreview({ pageId })`.
+A pause with a later `startsOn` is scheduled. Cancel it before it starts with `subscriptionPauses.cancelScheduled({ pageId })`. Resume early with `subscriptionPauses.resume({ pageId })`. See what that would do with `subscriptionPauses.resumePreview({ pageId })`.
 
 ### Subscription Payments
 
