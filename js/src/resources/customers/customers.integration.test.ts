@@ -7,6 +7,7 @@ import {
 } from '../../index';
 import type { CustomerMetadataEntry } from '../../types';
 import { loadIntegrationConfig } from '../../test-helpers/integration-config';
+import { uniqueSuffix } from '../../test-helpers/test-lib';
 
 describe('CustomerResource Integration Tests', () => {
   let client: CheckoutPageClient;
@@ -475,6 +476,23 @@ describe('CustomerResource Integration Tests', () => {
       });
 
       expect(after.metadata).toEqual([]);
+    });
+
+    it('stores metadata sent on create, in order', async () => {
+      const metadata = [
+        { key: 'crm_id', value: 'C-10482' },
+        { key: 'plan', value: 'gold' },
+      ];
+
+      const { data: created } = await client.customers.create({
+        name: 'SDK Metadata',
+        email: `sdk-metadata-${uniqueSuffix()}@example.com`,
+        metadata,
+      });
+
+      expect(created.metadata).toEqual(metadata);
+      const { data: fetched } = await client.customers.get(created.id);
+      expect(fetched.metadata).toEqual(metadata);
     });
 
     it('rejects a repeated key with ValidationError', async () => {
