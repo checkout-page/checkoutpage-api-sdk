@@ -35,6 +35,7 @@ Checkout Page support gave you another URL.
 | Watch bookings                    | Triggers when an event booking is created, paid, abandoned or canceled.                         |
 | Watch tickets                     | Triggers when a ticket is created, updated or canceled.                                         |
 | Watch subscriptions               | Triggers when a subscription is created or changes status.                                      |
+| Watch subscription payments       | Triggers when a subscription payment is paid or fails.                                          |
 | Watch submissions                 | Triggers when a form submission is created, updated or canceled.                                |
 | Watch customers                   | Triggers when a customer is created or updated.                                                 |
 | Watch checkout pages and products | Triggers when a checkout page or product is created or updated.                                 |
@@ -106,6 +107,7 @@ selected by default:
 | Watch bookings                    | Booking created, paid, abandoned, canceled                                                                  |
 | Watch tickets                     | Ticket created, updated, canceled                                                                           |
 | Watch subscriptions               | Subscription created, trialing, scheduled, active, completed, canceled, paused, resumed, expired, abandoned |
+| Watch subscription payments       | Subscription payment paid, failed                                                                           |
 | Watch submissions                 | Submission created, updated, canceled                                                                       |
 | Watch customers                   | Customer created, updated                                                                                   |
 | Watch checkout pages and products | Checkout page created, updated, product created, updated                                                    |
@@ -117,6 +119,8 @@ dashboard.
 
 Each bundle has the event, its ID and time, and the record, such as the payment. Payment,
 booking and subscription events also have a **Recovery URL** for abandoned checkouts.
+A failed subscription payment also has an **Attempt count** and a **Next payment attempt at**
+time, which is empty when there are no more retries.
 
 Things to know:
 

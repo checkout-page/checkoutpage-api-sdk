@@ -46,6 +46,8 @@ export const WEBHOOK_EVENTS = [
   'subscription.resumed',
   'subscription.scheduled',
   'subscription.trialing',
+  'subscription_payment.failed',
+  'subscription_payment.paid',
   'ticket.created',
   'ticket.updated',
   'ticket.canceled',

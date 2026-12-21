@@ -146311,7 +146311,9 @@
                 "subscription.canceled",
                 "subscription.paused",
                 "subscription.resumed",
-                "subscription.expired"
+                "subscription.expired",
+                "subscription_payment.paid",
+                "subscription_payment.failed"
               ],
               "type": "string"
             }
@@ -146352,7 +146354,7 @@
                           "events": {
                             "description": "Events this endpoint receives.",
                             "items": {
-                              "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                              "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                               "enum": [
                                 "webhook.test",
                                 "customer.created",
@@ -146384,7 +146386,9 @@
                                 "subscription.canceled",
                                 "subscription.paused",
                                 "subscription.resumed",
-                                "subscription.expired"
+                                "subscription.expired",
+                                "subscription_payment.paid",
+                                "subscription_payment.failed"
                               ],
                               "type": "string"
                             },
@@ -146603,7 +146607,7 @@
                       "subscription.created"
                     ],
                     "items": {
-                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired.",
+                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
                       "enum": [
                         "customer.created",
                         "customer.updated",
@@ -146634,7 +146638,9 @@
                         "subscription.canceled",
                         "subscription.paused",
                         "subscription.resumed",
-                        "subscription.expired"
+                        "subscription.expired",
+                        "subscription_payment.paid",
+                        "subscription_payment.failed"
                       ],
                       "type": "string"
                     },
@@ -146705,7 +146711,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -146737,7 +146743,9 @@
                               "subscription.canceled",
                               "subscription.paused",
                               "subscription.resumed",
-                              "subscription.expired"
+                              "subscription.expired",
+                              "subscription_payment.paid",
+                              "subscription_payment.failed"
                             ],
                             "type": "string"
                           },
@@ -146985,7 +146993,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147017,7 +147025,9 @@
                               "subscription.canceled",
                               "subscription.paused",
                               "subscription.resumed",
-                              "subscription.expired"
+                              "subscription.expired",
+                              "subscription_payment.paid",
+                              "subscription_payment.failed"
                             ],
                             "type": "string"
                           },
@@ -147264,7 +147274,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147296,7 +147306,9 @@
                               "subscription.canceled",
                               "subscription.paused",
                               "subscription.resumed",
-                              "subscription.expired"
+                              "subscription.expired",
+                              "subscription_payment.paid",
+                              "subscription_payment.failed"
                             ],
                             "type": "string"
                           },
@@ -147533,7 +147545,7 @@
                       "subscription.created"
                     ],
                     "items": {
-                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired.",
+                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
                       "enum": [
                         "customer.created",
                         "customer.updated",
@@ -147564,7 +147576,9 @@
                         "subscription.canceled",
                         "subscription.paused",
                         "subscription.resumed",
-                        "subscription.expired"
+                        "subscription.expired",
+                        "subscription_payment.paid",
+                        "subscription_payment.failed"
                       ],
                       "type": "string"
                     },
@@ -147633,7 +147647,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147665,7 +147679,9 @@
                               "subscription.canceled",
                               "subscription.paused",
                               "subscription.resumed",
-                              "subscription.expired"
+                              "subscription.expired",
+                              "subscription_payment.paid",
+                              "subscription_payment.failed"
                             ],
                             "type": "string"
                           },
@@ -155661,6 +155677,169 @@
           }
         },
         "summary": "subscription.paused"
+      }
+    },
+    "/webhook/subscription_payment_failed_webhook": {
+      "post": {
+        "description": "Triggered each time a subscription payment fails, including every retry Stripe makes. `attemptCount` says which attempt failed. `nextPaymentAttemptAt` says when Stripe tries again. A card declined during checkout triggers it too, with `billingReason` set to `subscription_create`. A payment that later succeeds triggers `subscription_payment.paid`. Not sent for test mode subscriptions.",
+        "operationId": "webhooks/subscription_payment.failed",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "attemptCount": {
+                        "description": "How many times Stripe has tried to take this payment, counting this attempt.",
+                        "example": 1,
+                        "type": "integer"
+                      },
+                      "nextPaymentAttemptAt": {
+                        "description": "When Stripe tries to take the payment again. `null` when it will not try again.",
+                        "format": "date-time",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "subscriptionPayment": {
+                        "$ref": "#/components/schemas/SubscriptionPaymentDetail"
+                      }
+                    },
+                    "required": [
+                      "subscriptionPayment",
+                      "attemptCount",
+                      "nextPaymentAttemptAt"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "subscription_payment.failed"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "subscription_payment.failed"
+      }
+    },
+    "/webhook/subscription_payment_paid_webhook": {
+      "post": {
+        "description": "Triggered when a subscription payment is paid: the first payment and every renewal after it. `billingReason` says why it was billed, for example `subscription_create` for the first payment or `subscription_cycle` for a renewal. A $0 invoice, such as the start of a free trial or one fully covered by a coupon, triggers it with an `amount` of 0. Not sent for test mode subscriptions.",
+        "operationId": "webhooks/subscription_payment.paid",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "subscriptionPayment": {
+                        "$ref": "#/components/schemas/SubscriptionPaymentDetail"
+                      }
+                    },
+                    "required": [
+                      "subscriptionPayment"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "subscription_payment.paid"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "subscription_payment.paid"
       }
     },
     "/webhook/subscription_resumed_webhook": {

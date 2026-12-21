@@ -66725,7 +66725,7 @@
                 },
                 {
                   "description": {
-                    "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                    "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                     "type": "text/plain"
                   },
                   "disabled": true,
@@ -66807,7 +66807,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -66890,7 +66890,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -66973,7 +66973,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -67056,7 +67056,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -67139,7 +67139,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -67222,7 +67222,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
