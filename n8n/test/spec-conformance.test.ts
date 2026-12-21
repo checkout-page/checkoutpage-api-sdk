@@ -776,6 +776,9 @@ describe('spec conformance: the node only sends what the seller API spec accepts
         },
         "PATCH /v1/customers/:customerId": {
           "body": [
+            "metadata",
+            "metadata[].key",
+            "metadata[].value",
             "shipping.name",
             "shipping.phone",
           ],

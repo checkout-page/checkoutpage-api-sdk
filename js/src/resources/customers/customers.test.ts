@@ -475,6 +475,34 @@ describe('CustomerResource', () => {
       });
     });
 
+    it('sends metadata changes per key, with null deleting a key', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue(mockResponse);
+      const metadata = [
+        { key: 'crm_id', value: 'C-2' },
+        { key: 'legacy_id', value: null },
+      ];
+
+      await customerResource.update(customerId, { metadata });
+
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'PATCH',
+        path: `/v1/customers/${customerId}`,
+        body: { metadata },
+      });
+    });
+
+    it('sends metadata: null to delete every key', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue(mockResponse);
+
+      await customerResource.update(customerId, { metadata: null });
+
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'PATCH',
+        path: `/v1/customers/${customerId}`,
+        body: { metadata: null },
+      });
+    });
+
     it('sends an empty body when no fields are provided', async () => {
       vi.spyOn(client, 'request').mockResolvedValue(mockResponse);
 
@@ -499,6 +527,7 @@ describe('CustomerResource', () => {
         companyName: 'Lindqvist AB',
         billingEmail: 'billing@example.com',
         tags: ['Members'],
+        metadata: [{ key: 'crm_id', value: 'C-10482' }],
       };
 
       const result = await customerResource.create(params);

@@ -105,6 +105,7 @@ export type {
   CancelSubmissionResponse,
   Address,
   Shipping,
+  CustomerMetadataEntry,
   Coupon,
   CouponList,
   CouponRule,

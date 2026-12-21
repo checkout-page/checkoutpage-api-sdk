@@ -5,6 +5,7 @@ import {
   NotFoundError,
   ValidationError,
 } from '../../index';
+import type { CustomerMetadataEntry } from '../../types';
 import { loadIntegrationConfig } from '../../test-helpers/integration-config';
 
 describe('CustomerResource Integration Tests', () => {
@@ -418,6 +419,79 @@ describe('CustomerResource Integration Tests', () => {
       await expect(client.customers.update('not-a-valid-id', { name: 'X' })).rejects.toThrow(
         ValidationError
       );
+    });
+  });
+
+  describe('metadata', () => {
+    let initialMetadata: CustomerMetadataEntry[] = [];
+
+    beforeAll(async () => {
+      ({
+        data: { metadata: initialMetadata },
+      } = await client.customers.get(config.testCustomerId));
+    });
+
+    afterEach(async () => {
+      await client.customers.update(config.testCustomerId, { metadata: null });
+      if (initialMetadata.length) {
+        await client.customers.update(config.testCustomerId, { metadata: initialMetadata });
+      }
+    });
+
+    it('adds, overwrites and deletes keys, leaving the others as they are', async () => {
+      await client.customers.update(config.testCustomerId, { metadata: null });
+      await client.customers.update(config.testCustomerId, {
+        metadata: [
+          { key: 'crm_id', value: 'C-1' },
+          { key: 'plan', value: 'gold' },
+          { key: 'source', value: 'import' },
+        ],
+      });
+
+      const { data: after } = await client.customers.update(config.testCustomerId, {
+        metadata: [
+          { key: 'crm_id', value: 'C-2' },
+          { key: 'plan', value: null },
+          { key: 'region', value: 'EMEA' },
+        ],
+      });
+
+      expect(after.metadata).toEqual([
+        { key: 'crm_id', value: 'C-2' },
+        { key: 'source', value: 'import' },
+        { key: 'region', value: 'EMEA' },
+      ]);
+      const { data: fetched } = await client.customers.get(config.testCustomerId);
+      expect(fetched.metadata).toEqual(after.metadata);
+    });
+
+    it('deletes every key with metadata: null', async () => {
+      await client.customers.update(config.testCustomerId, {
+        metadata: [{ key: 'crm_id', value: 'C-1' }],
+      });
+
+      const { data: after } = await client.customers.update(config.testCustomerId, {
+        metadata: null,
+      });
+
+      expect(after.metadata).toEqual([]);
+    });
+
+    it('rejects a repeated key with ValidationError', async () => {
+      await expect(
+        client.customers.update(config.testCustomerId, {
+          metadata: [
+            { key: 'crm_id', value: 'C-1' },
+            { key: 'crm_id', value: 'C-2' },
+          ],
+        })
+      ).rejects.toThrow(ValidationError);
+    });
+
+    it('returns metadata on every customer in a list', async () => {
+      const { data } = await client.customers.list({ limit: 5 });
+
+      for (const customer of data) expect(Array.isArray(customer.metadata)).toBe(true);
     });
   });
 });

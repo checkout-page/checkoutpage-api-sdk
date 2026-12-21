@@ -47,6 +47,7 @@ export type CustomerListParams = Omit<NonNullable<CustomerListArgs>, 'limit'> & 
 
 export type Address = NonNullable<Customer['data']['address']>;
 export type Shipping = NonNullable<Customer['data']['shipping']>;
+export type CustomerMetadataEntry = Customer['data']['metadata'][number];
 
 export type UpdateCustomerParams = NonNullable<
   operations['customers/update']['requestBody']

@@ -4085,6 +4085,41 @@
             "format": "email",
             "type": "string"
           },
+          "metadata": {
+            "description": "Key-value pairs to store on the customer, such as an ID from another system. Up to 50 entries.",
+            "example": [
+              {
+                "key": "crm_id",
+                "value": "C-10482"
+              }
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "description": "Metadata key, up to 50 characters. Keys are case-sensitive.",
+                  "example": "crm_id",
+                  "maxLength": 50,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Metadata value, up to 500 characters.",
+                  "example": "C-10482",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "value"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "type": "array"
+          },
           "name": {
             "description": "The customer full name.",
             "example": "Grace Kim",
@@ -8015,6 +8050,13 @@
           "id": {
             "type": "string"
           },
+          "metadata": {
+            "description": "Key-value pairs stored on the customer, in the order they were added. Empty when there are none.",
+            "items": {
+              "$ref": "#/components/schemas/CustomerMetadataEntry"
+            },
+            "type": "array"
+          },
           "name": {
             "type": "string"
           },
@@ -8099,6 +8141,7 @@
           "email",
           "sellerId",
           "tags",
+          "metadata",
           "createdAt",
           "updatedAt"
         ],
@@ -8184,6 +8227,25 @@
       "CustomerId": {
         "example": "6812fe6e9f39b6760576f01c",
         "type": "string"
+      },
+      "CustomerMetadataEntry": {
+        "properties": {
+          "key": {
+            "description": "Metadata key.",
+            "example": "crm_id",
+            "type": "string"
+          },
+          "value": {
+            "description": "Metadata value.",
+            "example": "C-10482",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "type": "object"
       },
       "DownloadFileResponse": {
         "properties": {
@@ -117323,7 +117385,7 @@
         ]
       },
       "patch": {
-        "description": "Updates the editable details of a customer. Only the fields you supply are changed; omitted fields are left as-is. The `address` and `shipping` subdocuments follow patch semantics — supply only the sub-fields you want to change, and the rest are preserved. Send `null` for any optional field (or for a whole subdocument) to clear it. The primary `email` field cannot be cleared. Requests with an empty body are rejected.",
+        "description": "Updates the editable details of a customer. Only the fields you supply are changed; omitted fields are left as-is. The `address` and `shipping` subdocuments follow patch semantics: supply only the sub-fields you want to change. The rest are preserved. Send `null` for any optional field (or for a whole subdocument) to clear it. The primary `email` field cannot be cleared. `metadata` takes one entry per key to change: a value adds or overwrites the key, `null` deletes it, and keys you leave out are untouched. Send `metadata: null` to delete every key. Requests with an empty body are rejected.",
         "operationId": "customers/update",
         "parameters": [
           {
@@ -117390,6 +117452,52 @@
                     "description": "Primary customer email address. Trimmed and lowercased before storage. Cannot be cleared via this endpoint.",
                     "format": "email",
                     "type": "string"
+                  },
+                  "metadata": {
+                    "description": "Changes to the customer's metadata, one entry per key. A value adds the key or overwrites it, `null` deletes it. Keys you leave out are not changed. Send `null` instead of a list to delete every key. A customer holds at most 50 entries.",
+                    "example": [
+                      {
+                        "key": "crm_id",
+                        "value": "C-10482"
+                      },
+                      {
+                        "key": "legacy_id",
+                        "value": null
+                      }
+                    ],
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "key": {
+                          "description": "Metadata key, up to 50 characters. Keys are case-sensitive.",
+                          "example": "crm_id",
+                          "maxLength": 50,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "value": {
+                          "description": "Metadata value, up to 500 characters. Send `null` to delete the key.",
+                          "example": "C-10482",
+                          "maxLength": 500,
+                          "minLength": 1,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 50,
+                    "minItems": 1,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
                   },
                   "name": {
                     "description": "Customer full name. Send `null` to clear.",
@@ -117551,6 +117659,21 @@
               }
             },
             "description": "Customer not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "The customer changed while this update was being saved. Try again.",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "The customer changed during the update"
           },
           "429": {
             "content": {

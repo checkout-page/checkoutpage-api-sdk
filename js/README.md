@@ -106,6 +106,7 @@ const { data: customer } = await checkoutpage.customers.create({
   name: 'Erik Lindqvist',
   email: 'erik@example.com',
   tags: ['Members'],
+  metadata: [{ key: 'crm_id', value: 'C-10482' }],
 });
 ```
 
@@ -115,6 +116,17 @@ When a customer changes their email, update it here so their records stay on one
 
 ```typescript
 await checkoutpage.customers.update(customer.id, { email: 'erik.lindqvist@example.com' });
+```
+
+Metadata holds your own key-value pairs, such as an ID from another system. A customer holds up to 50. Send one entry per key to change: a value adds or overwrites the key, `null` deletes it, and keys you leave out stay as they are. Send `metadata: null` to delete every key.
+
+```typescript
+await checkoutpage.customers.update(customer.id, {
+  metadata: [
+    { key: 'crm_id', value: 'C-10483' },
+    { key: 'legacy_id', value: null },
+  ],
+});
 ```
 
 #### Tag customers
