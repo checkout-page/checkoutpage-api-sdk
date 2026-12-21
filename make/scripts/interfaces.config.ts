@@ -32,6 +32,7 @@ const EVENT: Labels = { pageId: 'Event ID', pageSlug: 'Event slug' };
 const FORM: Labels = { pageId: 'Form ID', pageSlug: 'Form slug' };
 const UPSELL: Labels = { upsellPageId: 'Upsell checkout page ID' };
 const REDIRECT: Labels = { redirectPageId: 'Redirect checkout page ID' };
+const SELLING_PAGE: Labels = { ...REDIRECT, oneClickPayments: 'One-click payments' };
 const PAGE_EXCLUDE = ['themeOverrides', 'formLayout', 'funnelSteps', 'trackingCodes', 'images'];
 
 const under = (key: string, values: Record<string, string>): Labels =>
@@ -98,7 +99,7 @@ export const targets: Target[] = [
     path: '/v1/checkout-pages/',
     items: true,
     exclude: PAGE_EXCLUDE.map((name) => `checkoutPage.${name}`),
-    labels: under('checkoutPage', REDIRECT),
+    labels: under('checkoutPage', SELLING_PAGE),
     wrap: {
       event: true,
       data: [
@@ -115,8 +116,11 @@ export const targets: Target[] = [
   search('searchSubscriptionPayments', '/v1/subscription-payments/', { labels: CHECKOUT_PAGE }),
   search('searchSubmissions', '/v1/submissions/', { labels: FORM }),
   search('searchCustomers', '/v1/customers/'),
-  search('searchCheckoutPages', '/v1/checkout-pages/', { exclude: PAGE_EXCLUDE, labels: REDIRECT }),
-  search('searchEvents', '/v1/events/', { exclude: PAGE_EXCLUDE, labels: REDIRECT }),
+  search('searchCheckoutPages', '/v1/checkout-pages/', {
+    exclude: PAGE_EXCLUDE,
+    labels: SELLING_PAGE,
+  }),
+  search('searchEvents', '/v1/events/', { exclude: PAGE_EXCLUDE, labels: SELLING_PAGE }),
   search('searchForms', '/v1/forms/', { exclude: PAGE_EXCLUDE, labels: REDIRECT }),
   search('searchProducts', '/v1/products/'),
   search('searchCoupons', '/v1/coupons/', {
@@ -135,8 +139,11 @@ export const targets: Target[] = [
   get('getSubmission', '/v1/submissions/:submissionId', { labels: FORM }),
   get('getInvoice', '/v1/invoices/:id'),
   get('getCustomer', '/v1/customers/:customerId'),
-  get('getCheckoutPage', '/v1/checkout-pages/:pageId', { exclude: PAGE_EXCLUDE, labels: REDIRECT }),
-  get('getEvent', '/v1/events/:pageId', { exclude: PAGE_EXCLUDE, labels: REDIRECT }),
+  get('getCheckoutPage', '/v1/checkout-pages/:pageId', {
+    exclude: PAGE_EXCLUDE,
+    labels: SELLING_PAGE,
+  }),
+  get('getEvent', '/v1/events/:pageId', { exclude: PAGE_EXCLUDE, labels: SELLING_PAGE }),
   get('getForm', '/v1/forms/:pageId', { exclude: PAGE_EXCLUDE, labels: REDIRECT }),
   get('getProduct', '/v1/products/:productId'),
   {

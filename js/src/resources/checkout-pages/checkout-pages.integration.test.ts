@@ -916,6 +916,7 @@ describe('CheckoutPagesResource integration tests', () => {
         images: [],
         locale: 'en-US',
         name: 'T023_is_empty_per_updated_description',
+        oneClickPayments: false,
         paymentMethods: {
           stripe: {
             agpay: {
@@ -1035,6 +1036,7 @@ describe('CheckoutPagesResource integration tests', () => {
       ['sendEmailConfirmation', { sendEmailConfirmation: true }, true],
       ['googleIndex', { googleIndex: false }, false],
       ['savePaymentMethod', { savePaymentMethod: true }, true],
+      ['oneClickPayments', { oneClickPayments: true }, true],
       ['showCouponCodeField', { showCouponCodeField: true }, true],
       [
         'showCouponCodeFieldType',
@@ -3996,6 +3998,7 @@ describe('CheckoutPagesResource integration tests', () => {
       ['allowDynamicRedirectUrl', { allowDynamicRedirectUrl: true }, true],
       ['allowDynamicPlanIterations', { allowDynamicPlanIterations: true }, true],
       ['savePaymentMethod', { savePaymentMethod: true }, true],
+      ['oneClickPayments', { oneClickPayments: true }, true],
       ['closePopupOnClickOutside', { closePopupOnClickOutside: true }, true],
       ['sendPaymentNotification', { sendPaymentNotification: false }, false],
       [

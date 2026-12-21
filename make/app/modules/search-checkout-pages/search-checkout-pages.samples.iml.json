@@ -35,6 +35,7 @@
   "locale": null,
   "name": null,
   "notifyEmail": null,
+  "oneClickPayments": null,
   "paymentMethods": null,
   "paymentOptions": null,
   "popupLayoutType": "center",

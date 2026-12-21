@@ -2440,6 +2440,13 @@
               "null"
             ]
           },
+          "oneClickPayments": {
+            "description": "Whether verified customers can pay with the card they saved with you, in one click. Turning it on also saves cards on one-time payments.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "paymentMethods": {
             "description": "Payment method configuration for this page.",
             "examples": [
@@ -3683,6 +3690,14 @@
             "example": "owner@example.com,owner2@example.com",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "oneClickPayments": {
+            "description": "Whether verified customers can pay with the card they saved with you, in one click. Turning it on also saves cards on one-time payments. Defaults to false when omitted.",
+            "example": false,
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -4946,6 +4961,14 @@
             "example": "owner@example.com,owner2@example.com",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "oneClickPayments": {
+            "description": "Whether verified customers can pay with the card they saved with you, in one click. Turning it on also saves cards on one-time payments. Defaults to false when omitted.",
+            "example": false,
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -9116,6 +9139,13 @@
             "description": "Email addresses to send notifications to.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "oneClickPayments": {
+            "description": "Whether verified customers can pay with the card they saved with you, in one click. Turning it on also saves cards on one-time payments.",
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -19778,6 +19808,13 @@
                   "null"
                 ]
               },
+              "oneClickPayments": {
+                "description": "Whether verified customers can pay for the store's products with the card they saved with you, in one click. Turning it on also saves cards on one-time payments.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "paymentMethods": {
                 "description": "Payment methods offered in the store.",
                 "examples": [
@@ -22723,6 +22760,14 @@
                   "null"
                 ]
               },
+              "oneClickPayments": {
+                "description": "Whether verified customers can pay for the store's products with the card they saved with you, in one click. Turning it on also saves cards on one-time payments.",
+                "example": false,
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "paymentMethods": {
                 "$ref": "#/components/schemas/PagePaymentMethodsInput"
               },
@@ -25557,6 +25602,33 @@
               },
               "onSaleSoonText": {
                 "description": "Label for upcoming sale status. Default: \"On sale soon\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsExpiresText": {
+                "description": "Text before the saved card expiry date. Default: \"Expires\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsSavedText": {
+                "description": "Tag on the saved card. Default: \"Saved\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsTitleText": {
+                "description": "Heading above the saved card a verified customer can use. Default: \"Pay with your saved card\".",
                 "maxLength": 500,
                 "pattern": "^[^<>]*$",
                 "type": [
@@ -32585,6 +32657,185 @@
                           }
                         ],
                         "description": "Padding of manual payment options."
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "oneClickPayments": {
+                "additionalProperties": false,
+                "properties": {
+                  "indicator": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "styles": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "shape": {
+                            "description": "Shape of the saved card check mark (dot, tick or star).",
+                            "enum": [
+                              "dot",
+                              "tick",
+                              "star",
+                              null
+                            ],
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "selectedStyles": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "backgroundColor": {
+                        "additionalProperties": false,
+                        "description": "Background color of the saved card while it is chosen.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "borderColor": {
+                        "additionalProperties": false,
+                        "description": "Border color of the saved card while it is chosen.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "styles": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "backgroundColor": {
+                        "additionalProperties": false,
+                        "description": "Background color of the saved card.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "borderColor": {
+                        "additionalProperties": false,
+                        "description": "Border color of the saved card.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "color": {
+                        "additionalProperties": false,
+                        "description": "Text color of the saved card.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "description": "Whether the heading above the saved card is visible.",
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "styles": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "color": {
+                            "additionalProperties": false,
+                            "description": "Text color of the heading above the saved card.",
+                            "properties": {
+                              "dark": {
+                                "$ref": "#/components/schemas/ThemeColorValue"
+                              },
+                              "light": {
+                                "$ref": "#/components/schemas/ThemeColorValue"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     },
                     "type": [
@@ -54523,6 +54774,33 @@
                   "null"
                 ]
               },
+              "oneClickPaymentsExpiresText": {
+                "description": "Text before the saved card expiry date. Default: \"Expires\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsSavedText": {
+                "description": "Tag on the saved card. Default: \"Saved\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsTitleText": {
+                "description": "Heading above the saved card a verified customer can use. Default: \"Pay with your saved card\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "orPayWithCardText": {
                 "description": "Label for alternative card payment option. Default: \"Or pay with card\".",
                 "maxLength": 500,
@@ -61544,6 +61822,185 @@
                           }
                         ],
                         "description": "Padding of manual payment options."
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "oneClickPayments": {
+                "additionalProperties": false,
+                "properties": {
+                  "indicator": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "styles": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "shape": {
+                            "description": "Shape of the saved card check mark (dot, tick or star).",
+                            "enum": [
+                              "dot",
+                              "tick",
+                              "star",
+                              null
+                            ],
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "selectedStyles": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "backgroundColor": {
+                        "additionalProperties": false,
+                        "description": "Background color of the saved card while it is chosen.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "borderColor": {
+                        "additionalProperties": false,
+                        "description": "Border color of the saved card while it is chosen.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "styles": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "backgroundColor": {
+                        "additionalProperties": false,
+                        "description": "Background color of the saved card.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "borderColor": {
+                        "additionalProperties": false,
+                        "description": "Border color of the saved card.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "color": {
+                        "additionalProperties": false,
+                        "description": "Text color of the saved card.",
+                        "properties": {
+                          "dark": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          },
+                          "light": {
+                            "$ref": "#/components/schemas/ThemeColorValue"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "description": "Whether the heading above the saved card is visible.",
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "styles": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "color": {
+                            "additionalProperties": false,
+                            "description": "Text color of the heading above the saved card.",
+                            "properties": {
+                              "dark": {
+                                "$ref": "#/components/schemas/ThemeColorValue"
+                              },
+                              "light": {
+                                "$ref": "#/components/schemas/ThemeColorValue"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     },
                     "type": [
@@ -93082,6 +93539,33 @@
                   "null"
                 ]
               },
+              "oneClickPaymentsExpiresText": {
+                "description": "Text before the saved card expiry date. Default: \"Expires\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsSavedText": {
+                "description": "Tag on the saved card. Default: \"Saved\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsTitleText": {
+                "description": "Heading above the saved card a verified customer can use. Default: \"Pay with your saved card\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "orPayWithCardText": {
                 "description": "Label for alternative card payment option. Default: \"Or pay with card\".",
                 "maxLength": 500,
@@ -102562,6 +103046,33 @@
                   "null"
                 ]
               },
+              "oneClickPaymentsExpiresText": {
+                "description": "Text before the saved card expiry date. Default: \"Expires\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsSavedText": {
+                "description": "Tag on the saved card. Default: \"Saved\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "oneClickPaymentsTitleText": {
+                "description": "Heading above the saved card a verified customer can use. Default: \"Pay with your saved card\".",
+                "maxLength": 500,
+                "pattern": "^[^<>]*$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "orPayWithCardText": {
                 "description": "Label for alternative card payment option. Default: \"Or pay with card\".",
                 "maxLength": 500,
@@ -106502,6 +107013,14 @@
               "null"
             ]
           },
+          "oneClickPayments": {
+            "description": "Whether verified customers can pay with the card they saved with you, in one click. Turning it on also saves cards on one-time payments. Defaults to false when omitted.",
+            "example": false,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "paymentMethods": {
             "$ref": "#/components/schemas/PagePaymentMethodsInput"
           },
@@ -107647,6 +108166,14 @@
             "example": "owner@example.com,owner2@example.com",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "oneClickPayments": {
+            "description": "Whether verified customers can pay with the card they saved with you, in one click. Turning it on also saves cards on one-time payments. Defaults to false when omitted.",
+            "example": false,
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -118504,6 +119031,7 @@
                       "images": [],
                       "locale": "en-US",
                       "name": "Spring gala",
+                      "oneClickPayments": false,
                       "paymentMethods": {
                         "stripe": {
                           "agpay": {
@@ -119021,6 +119549,7 @@
                     "images": [],
                     "locale": "en-US",
                     "name": "Spring gala",
+                    "oneClickPayments": false,
                     "paymentMethods": {
                       "stripe": {
                         "agpay": {
@@ -119638,6 +120167,7 @@
                     "images": [],
                     "locale": "en-US",
                     "name": "Spring gala",
+                    "oneClickPayments": false,
                     "paymentMethods": {
                       "stripe": {
                         "agpay": {
@@ -120128,6 +120658,7 @@
                     "images": [],
                     "locale": "en-US",
                     "name": "Spring gala",
+                    "oneClickPayments": false,
                     "paymentMethods": {
                       "stripe": {
                         "agpay": {

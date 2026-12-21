@@ -572,6 +572,11 @@
     "label": "Notify email"
   },
   {
+    "name": "oneClickPayments",
+    "type": "boolean",
+    "label": "One-click payments"
+  },
+  {
     "name": "paymentMethods",
     "type": "collection",
     "label": "Payment methods",
