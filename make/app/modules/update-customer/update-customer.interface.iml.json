@@ -62,6 +62,23 @@
     "label": "ID"
   },
   {
+    "name": "metadata",
+    "type": "array",
+    "label": "Metadata",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Key"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
     "name": "name",
     "type": "text",
     "label": "Name"

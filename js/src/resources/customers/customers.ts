@@ -126,6 +126,19 @@ export class CustomerResource {
     });
   }
 
+  /**
+   * Change a customer's details. Only the fields you send change. `metadata` takes one
+   * entry per key to change: a value adds or overwrites the key, `null` deletes it. Send
+   * `metadata: null` to delete every key.
+   *
+   * @example
+   * await client.customers.update(customerId, {
+   *   metadata: [
+   *     { key: 'crm_id', value: 'C-10482' },
+   *     { key: 'legacy_id', value: null },
+   *   ],
+   * });
+   */
   async update(
     customerId: string,
     params: UpdateCustomerParams,
@@ -156,6 +169,9 @@ export class CustomerResource {
     }
     if (params.shipping !== undefined) {
       body.shipping = params.shipping;
+    }
+    if (params.metadata !== undefined) {
+      body.metadata = params.metadata;
     }
 
     return this.client.request<UpdateCustomerResponse>({
