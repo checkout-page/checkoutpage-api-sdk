@@ -67,6 +67,18 @@
           "update": "webhooks/subscription-events/subscription-events.update.iml.json"
         }
       },
+      "subscriptionPaymentEvents": {
+        "label": "Subscription payment events",
+        "webhookType": "web",
+        "connection": "checkoutPage",
+        "codeFiles": {
+          "communication": "webhooks/subscription-payment-events/subscription-payment-events.communication.iml.json",
+          "params": "webhooks/subscription-payment-events/subscription-payment-events.params.iml.json",
+          "attach": "webhooks/subscription-payment-events/subscription-payment-events.attach.iml.json",
+          "detach": "webhooks/subscription-payment-events/subscription-payment-events.detach.iml.json",
+          "update": "webhooks/subscription-payment-events/subscription-payment-events.update.iml.json"
+        }
+      },
       "submissionEvents": {
         "label": "Submission events",
         "webhookType": "web",
@@ -155,6 +167,19 @@
           "staticParams": "modules/watch-subscriptions/watch-subscriptions.static-params.iml.json",
           "interface": "modules/watch-subscriptions/watch-subscriptions.interface.iml.json",
           "samples": "modules/watch-subscriptions/watch-subscriptions.samples.iml.json"
+        }
+      },
+      "watchSubscriptionPayments": {
+        "label": "Watch subscription payments",
+        "description": "Triggers when a subscription payment is paid or fails.",
+        "moduleType": "instant_trigger",
+        "connection": "checkoutPage",
+        "webhook": "subscriptionPaymentEvents",
+        "codeFiles": {
+          "communication": "modules/watch-subscription-payments/watch-subscription-payments.communication.iml.json",
+          "staticParams": "modules/watch-subscription-payments/watch-subscription-payments.static-params.iml.json",
+          "interface": "modules/watch-subscription-payments/watch-subscription-payments.interface.iml.json",
+          "samples": "modules/watch-subscription-payments/watch-subscription-payments.samples.iml.json"
         }
       },
       "watchSubmissions": {

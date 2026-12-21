@@ -291,6 +291,14 @@ export function toMakeSample(schema: Schema, opts: { exclude?: string[] } = {}):
 
 const snakeCase = (name: string) => name.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 
+function webhookSchema(name: string): Schema {
+  const webhook = at(
+    `#/webhooks/~1webhook~1${name}/post/requestBody/content/application~1json/schema`
+  );
+  if (!webhook) throw new Error(`No spec webhook ${name}`);
+  return resolveSchema(webhook);
+}
+
 function targetSchema(target: Target): Schema {
   if (!target.wrap) return responseDataSchema(target.method, target.path, { items: target.items });
   const { key, recoveryUrl } = target.wrap;
@@ -304,15 +312,26 @@ function targetSchema(target: Target): Schema {
       responseDataSchema(source.method, source.path, { items: source.items }),
     ])
   );
+  const webhooks = (target.wrap.webhooks ?? []).map(webhookSchema);
+  const extra = Object.fromEntries(
+    webhooks.flatMap((webhook) =>
+      Object.entries(resolveSchema(webhook.properties?.data).properties ?? {}).filter(
+        ([name]) => !(name in data)
+      )
+    )
+  );
+  const eventExample =
+    deref(webhooks[0]?.properties?.event).enum?.[0] ?? `${snakeCase(sources[0].key)}.created`;
   return {
     type: 'object',
     required: ['event', 'eventId', 'timestamp', 'sellerId', ...Object.keys(data)],
     properties: {
-      event: { type: 'string', example: `${snakeCase(sources[0].key)}.created` },
+      event: { type: 'string', example: eventExample },
       eventId: { type: 'string' },
       timestamp: { type: 'string', format: 'date-time' },
       sellerId: { type: 'string' },
       ...data,
+      ...extra,
       ...(recoveryUrl ? { recoveryUrl: { type: ['string', 'null'], format: 'uri' } } : {}),
     },
   };

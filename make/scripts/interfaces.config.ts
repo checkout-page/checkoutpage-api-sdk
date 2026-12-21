@@ -14,7 +14,15 @@ export interface Target {
   items: boolean;
   exclude?: string[];
   labels?: Record<string, string>;
-  wrap?: { event: true; key?: string; recoveryUrl?: boolean; data?: DataSource[] };
+  wrap?: {
+    event: true;
+    key?: string;
+    recoveryUrl?: boolean;
+    data?: DataSource[];
+    // Spec webhook names; their extra `data` fields join the bundle, and the first one's event
+    // is the sample's.
+    webhooks?: string[];
+  };
 }
 
 type Labels = Record<string, string>;
@@ -70,6 +78,18 @@ export const targets: Target[] = [
     recoveryUrl: true,
     labels: { ...CHECKOUT_PAGE, ...UPSELL },
   }),
+  {
+    module: 'watchSubscriptionPayments',
+    method: 'GET',
+    path: '/v1/subscription-payments/:subscriptionPaymentId',
+    items: false,
+    labels: under('subscriptionPayment', CHECKOUT_PAGE),
+    wrap: {
+      event: true,
+      key: 'subscriptionPayment',
+      webhooks: ['subscription_payment_paid_webhook', 'subscription_payment_failed_webhook'],
+    },
+  },
   trigger('watchSubmissions', '/v1/submissions/', 'submission', { labels: FORM }),
   trigger('watchCustomers', '/v1/customers/', 'customer'),
   {

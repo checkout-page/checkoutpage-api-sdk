@@ -1,0 +1,14 @@
+[
+  {
+    "name": "events",
+    "type": "select",
+    "label": "Events",
+    "required": true,
+    "multiple": true,
+    "default": ["subscription_payment.paid", "subscription_payment.failed"],
+    "options": [
+      { "label": "Subscription payment paid", "value": "subscription_payment.paid" },
+      { "label": "Subscription payment failed", "value": "subscription_payment.failed" }
+    ]
+  }
+]
