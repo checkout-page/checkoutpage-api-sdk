@@ -413,6 +413,7 @@ describe('EventsResource integration tests', () => {
           },
         ],
         savePaymentMethod: true,
+        oneClickPayments: true,
         paymentMethods: {
           stripe: {
             card: { enabled: true },
@@ -602,6 +603,7 @@ describe('EventsResource integration tests', () => {
       expect(data.funnelSteps?.[0]?.type).toBe('checkout');
       expect(data.funnelSteps?.[1]?.type).toBe('confirmation');
       expect(data.savePaymentMethod).toBe(true);
+      expect(data.oneClickPayments).toBe(true);
       expect(data.paymentMethods?.stripe?.card?.enabled).toBe(true);
       expect(data.paymentMethods?.stripe?.agpay?.mode).toBe('express');
       expect(data.paymentMethods?.stripe?.multiple?.enabled).toBe(true);
@@ -1105,6 +1107,7 @@ describe('EventsResource integration tests', () => {
           },
         ],
         savePaymentMethod: true,
+        oneClickPayments: true,
         paymentMethods: {
           stripe: {
             card: { enabled: true },
@@ -1201,6 +1204,7 @@ describe('EventsResource integration tests', () => {
         | undefined;
       expect(confirmationStep?.config?.action).toBe('redirect');
       expect(result.data.savePaymentMethod).toBe(true);
+      expect(result.data.oneClickPayments).toBe(true);
       expect(result.data.paymentMethods?.stripe?.agpay?.mode).toBe('express');
       expect(result.data.paymentOptions).toHaveLength(4);
       expect(result.data.paymentOptions?.[0]).toMatchObject({
