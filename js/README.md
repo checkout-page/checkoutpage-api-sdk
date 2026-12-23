@@ -997,6 +997,46 @@ const { data: deleted } = await checkoutpage.webhooks.delete(webhook.id);
 
 Deliveries stop immediately and the endpoint no longer appears in `list()`.
 
+### Customer login on your server
+
+When customers log in on your own site, your server signs a customer token for each one. These
+helpers need no API key: the token is signed with your store's signing secret, created under
+**Access > Verification methods** in the dashboard. Keep the secret on your server.
+
+```typescript
+import {
+  signCustomerToken,
+  createCustomerSession,
+  verifyCustomerSession,
+  endCustomerSession,
+} from '@checkoutpage/sdk';
+
+// A token for a checkout link (`customer_token`) or for `auth.loginWithToken()` in @checkoutpage/js
+const token = await signCustomerToken({
+  storeId: process.env.CHECKOUT_PAGE_STORE_ID,
+  keyId: process.env.CHECKOUT_PAGE_KEY_ID,
+  signingSecret: process.env.CHECKOUT_PAGE_SIGNING_SECRET,
+  customer: { id: user.id, email: user.email, name: user.name },
+});
+
+// Or swap it for a session on your server, and hand that to init({ store, session }) in the browser
+const { session, maxAge } = await createCustomerSession({ store: 'westside-run-club', token });
+
+// Who a session belongs to and what they have access to, or null once it has ended
+const access = await verifyCustomerSession({ session });
+if (access?.checkouts['membership']?.includes('active_subscriber')) {
+  // show the members area
+}
+
+// When the customer logs out of your site
+await endCustomerSession({ session });
+```
+
+Each token works once and lasts up to 15 minutes, so sign a new one for each link or page you
+render. `createCustomerSession` throws `CustomerTokenRefusedError` when a token is refused; its
+`code` says why (`expired`, `replayed`, `bad_signature`, `wrong_seller` and others). The helpers
+use Web Crypto and `fetch`, so they also run on edge runtimes.
+
 ### Test mode
 
 Switch a checkout page, event or form into test mode with `testmode: true`. While it is on, every

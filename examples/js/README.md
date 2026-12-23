@@ -39,6 +39,7 @@ npx ts-node get-customer.ts
 - `get-customer.ts` - Retrieve a customer by ID
 - `get-customers.ts` - List all customers
 - `segments-and-tags.ts` - Create a customer, tag them and build a segment
+- `customer-login.ts` - Sign a customer token, swap it for a session and check the session
 
 ### Coupons
 
