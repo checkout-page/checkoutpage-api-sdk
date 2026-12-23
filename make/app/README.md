@@ -1,6 +1,6 @@
 # Checkout Page
 
-Use Checkout Page in your Make scenarios. Start a scenario when something happens to a payment, booking, ticket, subscription, submission or customer. Search for and get your payments, bookings, customers, checkout pages, events, forms and more. Create a booking, create a coupon or update a customer. For anything else, use Make an API call.
+Use Checkout Page in your Make scenarios. Start a scenario when something happens to a payment, booking, ticket, subscription, submission, customer or data table record. Search for and get your payments, bookings, customers, checkout pages, events, forms and more. Create a booking, create a coupon or update a customer. For anything else, use Make an API call.
 
 ## Connect
 

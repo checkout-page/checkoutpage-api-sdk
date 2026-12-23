@@ -8511,7 +8511,7 @@
           "response": [
             {
               "_postman_previewlanguage": "json",
-              "body": "{\n  \"data\": [\n    {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"billingEmail\": \"string\",\n      \"companyName\": \"string\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"email\": \"string\",\n      \"id\": \"string\",\n      \"metadata\": [\n        {\n          \"key\": \"crm_id\",\n          \"value\": \"C-10482\"\n        }\n      ],\n      \"name\": \"string\",\n      \"phone\": \"string\",\n      \"sellerId\": \"string\",\n      \"shipping\": {\n        \"address\": {\n          \"city\": \"string\",\n          \"country\": \"string\",\n          \"line1\": \"string\",\n          \"line2\": \"string\",\n          \"postalCode\": \"string\",\n          \"state\": \"string\"\n        },\n        \"name\": \"string\",\n        \"phone\": \"string\"\n      },\n      \"stripeCustomerId\": \"string\",\n      \"tags\": [\n        {\n          \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n          \"name\": \"string\"\n        }\n      ],\n      \"taxId\": \"string\",\n      \"taxIdType\": \"string\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"has_more\": false,\n  \"total\": 0\n}",
+              "body": "{\n  \"data\": [\n    {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"avatarUrl\": \"string\",\n      \"billingEmail\": \"string\",\n      \"companyName\": \"string\",\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"email\": \"string\",\n      \"id\": \"string\",\n      \"metadata\": [\n        {\n          \"key\": \"crm_id\",\n          \"value\": \"C-10482\"\n        }\n      ],\n      \"name\": \"string\",\n      \"phone\": \"string\",\n      \"sellerId\": \"string\",\n      \"shipping\": {\n        \"address\": {\n          \"city\": \"string\",\n          \"country\": \"string\",\n          \"line1\": \"string\",\n          \"line2\": \"string\",\n          \"postalCode\": \"string\",\n          \"state\": \"string\"\n        },\n        \"name\": \"string\",\n        \"phone\": \"string\"\n      },\n      \"stripeCustomerId\": \"string\",\n      \"tags\": [\n        {\n          \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n          \"name\": \"string\"\n        }\n      ],\n      \"taxId\": \"string\",\n      \"taxIdType\": \"string\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"has_more\": false,\n  \"total\": 0\n}",
               "code": 200,
               "cookie": [],
               "header": [
@@ -9390,7 +9390,7 @@
           "response": [
             {
               "_postman_previewlanguage": "json",
-              "body": "{\n  \"data\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"billingEmail\": \"string\",\n    \"companyName\": \"string\",\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"email\": \"string\",\n    \"id\": \"string\",\n    \"metadata\": [\n      {\n        \"key\": \"crm_id\",\n        \"value\": \"C-10482\"\n      }\n    ],\n    \"name\": \"string\",\n    \"phone\": \"string\",\n    \"sellerId\": \"string\",\n    \"shipping\": {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"name\": \"string\",\n      \"phone\": \"string\"\n    },\n    \"stripeCustomerId\": \"string\",\n    \"tags\": [\n      {\n        \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n        \"name\": \"string\"\n      }\n    ],\n    \"taxId\": \"string\",\n    \"taxIdType\": \"string\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"avatarUrl\": \"string\",\n    \"billingEmail\": \"string\",\n    \"companyName\": \"string\",\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"email\": \"string\",\n    \"id\": \"string\",\n    \"metadata\": [\n      {\n        \"key\": \"crm_id\",\n        \"value\": \"C-10482\"\n      }\n    ],\n    \"name\": \"string\",\n    \"phone\": \"string\",\n    \"sellerId\": \"string\",\n    \"shipping\": {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"name\": \"string\",\n      \"phone\": \"string\"\n    },\n    \"stripeCustomerId\": \"string\",\n    \"tags\": [\n      {\n        \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n        \"name\": \"string\"\n      }\n    ],\n    \"taxId\": \"string\",\n    \"taxIdType\": \"string\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
               "code": 201,
               "cookie": [],
               "header": [
@@ -9718,7 +9718,7 @@
           "response": [
             {
               "_postman_previewlanguage": "json",
-              "body": "{\n  \"data\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"billingEmail\": \"string\",\n    \"companyName\": \"string\",\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"email\": \"string\",\n    \"id\": \"string\",\n    \"metadata\": [\n      {\n        \"key\": \"crm_id\",\n        \"value\": \"C-10482\"\n      }\n    ],\n    \"name\": \"string\",\n    \"phone\": \"string\",\n    \"sellerId\": \"string\",\n    \"shipping\": {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"name\": \"string\",\n      \"phone\": \"string\"\n    },\n    \"stripeCustomerId\": \"string\",\n    \"tags\": [\n      {\n        \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n        \"name\": \"string\"\n      }\n    ],\n    \"taxId\": \"string\",\n    \"taxIdType\": \"string\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"avatarUrl\": \"string\",\n    \"billingEmail\": \"string\",\n    \"companyName\": \"string\",\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"email\": \"string\",\n    \"id\": \"string\",\n    \"metadata\": [\n      {\n        \"key\": \"crm_id\",\n        \"value\": \"C-10482\"\n      }\n    ],\n    \"name\": \"string\",\n    \"phone\": \"string\",\n    \"sellerId\": \"string\",\n    \"shipping\": {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"name\": \"string\",\n      \"phone\": \"string\"\n    },\n    \"stripeCustomerId\": \"string\",\n    \"tags\": [\n      {\n        \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n        \"name\": \"string\"\n      }\n    ],\n    \"taxId\": \"string\",\n    \"taxIdType\": \"string\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
               "code": 200,
               "cookie": [],
               "header": [
@@ -10055,7 +10055,7 @@
               "raw": "{\n  \"address\": {\n    \"city\": \"string\",\n    \"country\": \"string\",\n    \"line1\": \"string\",\n    \"line2\": \"string\",\n    \"postalCode\": \"string\",\n    \"state\": \"string\"\n  },\n  \"billingEmail\": \"customer@example.com\",\n  \"companyName\": \"string\",\n  \"email\": \"customer@example.com\",\n  \"metadata\": [\n    {\n      \"key\": \"crm_id\",\n      \"value\": \"C-10482\"\n    },\n    {\n      \"key\": \"legacy_id\",\n      \"value\": null\n    }\n  ],\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"shipping\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"name\": \"string\",\n    \"phone\": \"string\"\n  }\n}"
             },
             "description": {
-              "content": "Updates the editable details of a customer. Only the fields you supply are changed; omitted fields are left as-is. The `address` and `shipping` subdocuments follow patch semantics: supply only the sub-fields you want to change. The rest are preserved. Send `null` for any optional field (or for a whole subdocument) to clear it. The primary `email` field cannot be cleared. `metadata` takes one entry per key to change: a value adds or overwrites the key, `null` deletes it, and keys you leave out are untouched. Send `metadata: null` to delete every key. Requests with an empty body are rejected.",
+              "content": "Updates the editable details of a customer. Only the fields you supply are changed; omitted fields are left as-is. The `address` and `shipping` subdocuments follow patch semantics: supply only the sub-fields you want to change. The rest are preserved. Send `null` for any optional field (or for a whole subdocument) to clear it. The primary `email` field cannot be cleared. `metadata` takes one entry per key to change: a value adds or overwrites the key, `null` deletes it, and keys you leave out are untouched. Send `metadata: null` to delete every key. Keys starting with `profile.` are the customer's profile fields: the customer can see and change them through the JavaScript SDK. Requests with an empty body are rejected.",
               "type": "text/markdown"
             },
             "header": [
@@ -10095,7 +10095,7 @@
           "response": [
             {
               "_postman_previewlanguage": "json",
-              "body": "{\n  \"data\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"billingEmail\": \"string\",\n    \"companyName\": \"string\",\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"email\": \"string\",\n    \"id\": \"string\",\n    \"metadata\": [\n      {\n        \"key\": \"crm_id\",\n        \"value\": \"C-10482\"\n      }\n    ],\n    \"name\": \"string\",\n    \"phone\": \"string\",\n    \"sellerId\": \"string\",\n    \"shipping\": {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"name\": \"string\",\n      \"phone\": \"string\"\n    },\n    \"stripeCustomerId\": \"string\",\n    \"tags\": [\n      {\n        \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n        \"name\": \"string\"\n      }\n    ],\n    \"taxId\": \"string\",\n    \"taxIdType\": \"string\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"address\": {\n      \"city\": \"string\",\n      \"country\": \"string\",\n      \"line1\": \"string\",\n      \"line2\": \"string\",\n      \"postalCode\": \"string\",\n      \"state\": \"string\"\n    },\n    \"avatarUrl\": \"string\",\n    \"billingEmail\": \"string\",\n    \"companyName\": \"string\",\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"email\": \"string\",\n    \"id\": \"string\",\n    \"metadata\": [\n      {\n        \"key\": \"crm_id\",\n        \"value\": \"C-10482\"\n      }\n    ],\n    \"name\": \"string\",\n    \"phone\": \"string\",\n    \"sellerId\": \"string\",\n    \"shipping\": {\n      \"address\": {\n        \"city\": \"string\",\n        \"country\": \"string\",\n        \"line1\": \"string\",\n        \"line2\": \"string\",\n        \"postalCode\": \"string\",\n        \"state\": \"string\"\n      },\n      \"name\": \"string\",\n      \"phone\": \"string\"\n    },\n    \"stripeCustomerId\": \"string\",\n    \"tags\": [\n      {\n        \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n        \"name\": \"string\"\n      }\n    ],\n    \"taxId\": \"string\",\n    \"taxIdType\": \"string\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
               "code": 200,
               "cookie": [],
               "header": [
@@ -11614,6 +11614,3471 @@
         }
       ],
       "name": "Customers"
+    },
+    {
+      "id": "3a77deed-275a-56ac-b12d-6e240d570749",
+      "item": [
+        {
+          "id": "6c71e024-e555-5148-bbb8-6bf9af6525c3",
+          "name": "List all data tables",
+          "request": {
+            "description": {
+              "content": "Returns your data tables, newest first, with their fields, access rules and record counts. Customers write records into these tables from your site. Archived tables are left out.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ""
+              ],
+              "query": [
+                {
+                  "description": {
+                    "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "description": {
+                    "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "starting_after",
+                  "value": "507f1f77bcf86cd799439011"
+                },
+                {
+                  "description": {
+                    "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "ending_before",
+                  "value": "507f1f77bcf86cd799439012"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/data-tables/",
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"access\": {\n        \"create\": \"members\",\n        \"delete\": \"owner\",\n        \"read\": \"public\",\n        \"update\": \"owner\"\n      },\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"fields\": [\n        {\n          \"key\": \"title\",\n          \"name\": \"Title\",\n          \"required\": false,\n          \"table\": \"posts\",\n          \"type\": \"text\"\n        }\n      ],\n      \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n      \"key\": \"posts\",\n      \"name\": \"Posts\",\n      \"recordCount\": 0,\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"has_more\": false,\n  \"total\": 0\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "09dd8fc4-5557-5539-8e4a-64f7bfc166a2",
+              "name": "Data tables retrieved successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/",
+                  "variable": []
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"must be a valid email address\",\n      \"param\": \"email\"\n    }\n  ],\n  \"message\": \"Bad request - Invalid body: Field 'email' must be a valid email address\",\n  \"status\": \"error\",\n  \"type\": \"ValidationError\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "3e1c8621-cd1f-5df6-884d-7e302de12ea2",
+              "name": "Bad request - Invalid request parameters",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/",
+                  "variable": []
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "61f382b2-f4ba-5b08-ab7b-7bcb290780ca",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/",
+                  "variable": []
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "30ac19e5-6957-5508-9e39-74798b5b07a6",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/",
+                  "variable": []
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "f3d77d65-338a-5adf-a047-4e7de7e21783",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/",
+                  "variable": []
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "4dfc3fef-fcd4-5c43-809f-db5614de6186",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/",
+                  "variable": []
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        },
+        {
+          "id": "14f30bae-cd12-5279-a5c6-0dca2e63940c",
+          "name": "Retrieve a data table",
+          "request": {
+            "description": {
+              "content": "Retrieves a data table by its ID or its key, with its fields and the access rules that decide what customers see from your site.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ":tableId"
+              ],
+              "query": [],
+              "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+              "variable": [
+                {
+                  "description": {
+                    "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                    "type": "text/markdown"
+                  },
+                  "key": "tableId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"access\": {\n      \"create\": \"members\",\n      \"delete\": \"owner\",\n      \"read\": \"public\",\n      \"update\": \"owner\"\n    },\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"fields\": [\n      {\n        \"key\": \"title\",\n        \"name\": \"Title\",\n        \"required\": false,\n        \"table\": \"posts\",\n        \"type\": \"text\"\n      }\n    ],\n    \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"key\": \"posts\",\n    \"name\": \"Posts\",\n    \"recordCount\": 0,\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "c3d8e4dd-d218-58d4-a0ce-e903a57018b1",
+              "name": "Data table retrieved successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"must be a valid email address\",\n      \"param\": \"email\"\n    }\n  ],\n  \"message\": \"Bad request - Invalid body: Field 'email' must be a valid email address\",\n  \"status\": \"error\",\n  \"type\": \"ValidationError\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "3238f26a-d30d-518c-a231-5642e9a02a3a",
+              "name": "Bad request - Invalid request parameters",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "78591621-f573-53e5-b54c-02bacea5d2c0",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "787afaaf-a0de-5ce9-a7bb-0fff863ef8c3",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Table not found\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "9feb94a4-2fa6-52d7-bf6e-e923b953a077",
+              "name": "No live data table in your account has this ID or key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "960fe593-ba1b-5128-9e23-b77d25bb4086",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "98779d45-9831-510b-8b55-5a8acbbb00bb",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        },
+        {
+          "id": "8b12c7e4-a14f-52a2-911f-9256c378ef29",
+          "name": "List records",
+          "request": {
+            "description": {
+              "content": "Returns the records of a data table, newest first. You see every record whatever the table's access rules say. Filter by the customer who owns them or by when they were created.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ":tableId",
+                "records"
+              ],
+              "query": [
+                {
+                  "description": {
+                    "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "description": {
+                    "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "starting_after",
+                  "value": "507f1f77bcf86cd799439011"
+                },
+                {
+                  "description": {
+                    "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "ending_before",
+                  "value": "507f1f77bcf86cd799439012"
+                },
+                {
+                  "description": {
+                    "content": "Only the records this customer owns.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "customerId",
+                  "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                },
+                {
+                  "description": {
+                    "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "createdAfter",
+                  "value": "2026-01-01T00:00:00.000Z"
+                },
+                {
+                  "description": {
+                    "content": "Only records created before this time. ISO 8601 in UTC.",
+                    "type": "text/plain"
+                  },
+                  "disabled": true,
+                  "key": "createdBefore",
+                  "value": "2026-01-01T00:00:00.000Z"
+                }
+              ],
+              "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+              "variable": [
+                {
+                  "description": {
+                    "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                    "type": "text/markdown"
+                  },
+                  "key": "tableId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": [\n    {\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n      \"customerEmail\": \"jane@example.com\",\n      \"customerId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n      \"data\": {\n        \"likes\": 3,\n        \"published\": true,\n        \"title\": \"Hello world\"\n      },\n      \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n      \"tableId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n      \"tableKey\": \"posts\",\n      \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"has_more\": false,\n  \"total\": 0\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "b9f3e8c7-895f-5e5d-8c4a-8b36de45d608",
+              "name": "Records retrieved successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"must be a valid email address\",\n      \"param\": \"email\"\n    }\n  ],\n  \"message\": \"Bad request - Invalid body: Field 'email' must be a valid email address\",\n  \"status\": \"error\",\n  \"type\": \"ValidationError\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "27b44bda-9cc2-5063-9073-f72d3adf5abf",
+              "name": "Bad request - Invalid request parameters",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "80bedef0-984a-5b26-a8a6-792e441fa417",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "784f257b-1c70-5a76-83fa-c1c656a79662",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Table not found\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "b1369c78-e019-5a9b-a540-3a3374f48f58",
+              "name": "No live data table in your account has this ID or key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "d0f60b8b-1b46-5ef8-916f-6a7c58d84bb1",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "5a55748f-cd9b-532f-b413-04ccc4c7f8c6",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [
+                    {
+                      "description": {
+                        "content": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "starting_after",
+                      "value": "507f1f77bcf86cd799439011"
+                    },
+                    {
+                      "description": {
+                        "content": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "ending_before",
+                      "value": "507f1f77bcf86cd799439012"
+                    },
+                    {
+                      "description": {
+                        "content": "Only the records this customer owns.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "customerId",
+                      "value": "65f4a1c2e4a9f3d2b1c0a9e8"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdAfter",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    },
+                    {
+                      "description": {
+                        "content": "Only records created before this time. ISO 8601 in UTC.",
+                        "type": "text/plain"
+                      },
+                      "disabled": true,
+                      "key": "createdBefore",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        },
+        {
+          "id": "6c7f75a6-3483-58f2-b024-9b340598e0bd",
+          "name": "Create a record",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"customerId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n  \"data\": {\n    \"likes\": 3,\n    \"title\": \"Hello world\"\n  }\n}"
+            },
+            "description": {
+              "content": "Adds a record to a data table, whatever the table lets customers do. Values follow the same rules as a customer's write from your site. Give a customer to make them the owner. A table holds up to 50,000 records, counting those with no customer.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ":tableId",
+                "records"
+              ],
+              "query": [],
+              "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+              "variable": [
+                {
+                  "description": {
+                    "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                    "type": "text/markdown"
+                  },
+                  "key": "tableId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"customerEmail\": \"jane@example.com\",\n    \"customerId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"data\": {\n      \"likes\": 3,\n      \"published\": true,\n      \"title\": \"Hello world\"\n    },\n    \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"tableId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"tableKey\": \"posts\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "d84e7d51-b5be-5c1e-8d13-fc71df189477",
+              "name": "Record created successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Created"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"fields\": [\n    \"title\"\n  ],\n  \"message\": \"Title is required\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "2bd22728-1f0b-54ec-a1df-75474692eaf9",
+              "name": "Bad request - A value does not fit its field, no customer in your account has the `customerId`, or the request is invalid. `fields` names the field a value error is about.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "695126bc-62a2-5e11-a88a-576e82e57522",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "65465ed8-af5a-5baa-b05d-6dafc60cd2c2",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Table not found\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "b67a61e6-6ed7-5492-91e5-1d9fad8c90a5",
+              "name": "No live data table in your account has this ID or key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"This table holds the most records it can (50,000).\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 422,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "6a3ee92b-d073-5248-907e-29adfae6bbd3",
+              "name": "The customer owns 1,000 records in the table, or the table holds 50,000 records.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "d13117db-88b2-5140-8f68-7b85ff98e0f4",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "c00b40bd-b575-5182-aef8-7586d4f746ff",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        },
+        {
+          "id": "531fc8ac-4def-5abe-a472-f5c5edfb3847",
+          "name": "Retrieve a record",
+          "request": {
+            "description": {
+              "content": "Retrieves one record of a data table, whatever the table's access rules say.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ":tableId",
+                "records",
+                ":recordId"
+              ],
+              "query": [],
+              "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+              "variable": [
+                {
+                  "description": {
+                    "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                    "type": "text/markdown"
+                  },
+                  "key": "tableId",
+                  "value": ""
+                },
+                {
+                  "description": {
+                    "content": "The record ID, as returned by list or create.",
+                    "type": "text/markdown"
+                  },
+                  "key": "recordId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"customerEmail\": \"jane@example.com\",\n    \"customerId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"data\": {\n      \"likes\": 3,\n      \"published\": true,\n      \"title\": \"Hello world\"\n    },\n    \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"tableId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"tableKey\": \"posts\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "bd5efbfc-df74-59a7-bcd6-73b8ba27c371",
+              "name": "Record retrieved successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"must be a valid email address\",\n      \"param\": \"email\"\n    }\n  ],\n  \"message\": \"Bad request - Invalid body: Field 'email' must be a valid email address\",\n  \"status\": \"error\",\n  \"type\": \"ValidationError\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "b9d484a6-11c7-5eb7-822a-e4433af9fe17",
+              "name": "Bad request - Invalid request parameters",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "318388d0-4297-5358-a8bf-70cd4d2ffbec",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "0ff0d0e3-a5fd-5db7-86da-ebf9ccbc13dd",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Record not found\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "2aa3c735-e4f3-590f-b050-572b473a4173",
+              "name": "No live data table in your account has this ID or key, or the table has no record with this ID",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "91f3f1e9-fdbd-5447-8bb2-088f7c90a709",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "aa18f145-bf45-5191-85b8-296eefc73b10",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        },
+        {
+          "id": "8e8b6c93-a2db-5f92-8c61-13ba4b5bb369",
+          "name": "Update a record",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"data\": {\n    \"likes\": 4,\n    \"summary\": null\n  }\n}"
+            },
+            "description": {
+              "content": "Changes the fields you send and keeps the rest, whatever the table lets customers do. `null` clears a field. Values follow the same rules as a customer's change from your site.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ":tableId",
+                "records",
+                ":recordId"
+              ],
+              "query": [],
+              "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+              "variable": [
+                {
+                  "description": {
+                    "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                    "type": "text/markdown"
+                  },
+                  "key": "tableId",
+                  "value": ""
+                },
+                {
+                  "description": {
+                    "content": "The record ID, as returned by list or create.",
+                    "type": "text/markdown"
+                  },
+                  "key": "recordId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"createdAt\": \"2026-01-01T00:00:00.000Z\",\n    \"customerEmail\": \"jane@example.com\",\n    \"customerId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"data\": {\n      \"likes\": 3,\n      \"published\": true,\n      \"title\": \"Hello world\"\n    },\n    \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"tableId\": \"65f4a1c2e4a9f3d2b1c0a9e8\",\n    \"tableKey\": \"posts\",\n    \"updatedAt\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "a009148c-e851-5158-a5b4-ab8c7b3850a5",
+              "name": "Record updated successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"fields\": [\n    \"title\"\n  ],\n  \"message\": \"Title is required\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "9f5cf2d2-e725-51e5-96ce-2287d25c68a5",
+              "name": "Bad request - A value does not fit its field, or the request is invalid. `fields` names the field a value error is about.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "d2915718-431d-568b-972c-0f683e5391e0",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "4e2fcc0d-c8cb-5249-9a38-62f0da9d909a",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Record not found\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "23dfb100-d463-5753-8508-d436d1c20797",
+              "name": "No live data table in your account has this ID or key, or the table has no record with this ID",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "43fdf85f-8516-5568-a642-2b35a3a61cb9",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "ac058d99-ac5b-5c27-a8cf-424d5ee9cce5",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        },
+        {
+          "id": "3731574b-6f0d-58a2-a57e-28210c5ec3e5",
+          "name": "Delete a record",
+          "request": {
+            "description": {
+              "content": "Deletes one record of a data table for good, whatever the table lets customers do.",
+              "type": "text/markdown"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "DELETE",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "data-tables",
+                ":tableId",
+                "records",
+                ":recordId"
+              ],
+              "query": [],
+              "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+              "variable": [
+                {
+                  "description": {
+                    "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                    "type": "text/markdown"
+                  },
+                  "key": "tableId",
+                  "value": ""
+                },
+                {
+                  "description": {
+                    "content": "The record ID, as returned by list or create.",
+                    "type": "text/markdown"
+                  },
+                  "key": "recordId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"data\": {\n    \"deleted\": true,\n    \"id\": \"65f4a1c2e4a9f3d2b1c0a9e8\"\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "68b11919-e1ab-54ef-b854-1977cdfd4fb4",
+              "name": "Record deleted successfully",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"must be a valid email address\",\n      \"param\": \"email\"\n    }\n  ],\n  \"message\": \"Bad request - Invalid body: Field 'email' must be a valid email address\",\n  \"status\": \"error\",\n  \"type\": \"ValidationError\"\n}",
+              "code": 400,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "ece3aa34-b113-5c7b-b63e-dcf8bb77fcf7",
+              "name": "Bad request - Invalid request parameters",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Missing or invalid API key\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 401,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "724766f4-0271-524e-b0ee-01d737284ddd",
+              "name": "Unauthorized - Missing or invalid API key",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Insufficient permissions requires: BOOKINGS_WRITE\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 403,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "0f34d551-6369-5d4b-b22e-bd291696b60b",
+              "name": "Forbidden - Insufficient permissions or validation error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Record not found\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 404,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "482b0115-1a8f-51ba-8ee9-e6f6e9c15925",
+              "name": "No live data table in your account has this ID or key, or the table has no record with this ID",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"API key rate limit exceeded. Please try again later.\"\n}",
+              "code": 429,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "9ce0a77f-dca4-5027-9f96-91fb68e80222",
+              "name": "Rate Limit Exceeded - Please try again later.",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Too Many Requests"
+            },
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Internal server error\",\n  \"status\": \"error\",\n  \"type\": \"error\"\n}",
+              "code": 500,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "id": "b2a76d9c-87f1-5eed-a603-064165fd66fe",
+              "name": "Internal server error",
+              "originalRequest": {
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data-tables",
+                    ":tableId",
+                    "records",
+                    ":recordId"
+                  ],
+                  "query": [],
+                  "raw": "{{baseUrl}}/v1/data-tables/:tableId/records/:recordId",
+                  "variable": [
+                    {
+                      "description": {
+                        "content": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+                        "type": "text/markdown"
+                      },
+                      "key": "tableId",
+                      "value": ""
+                    },
+                    {
+                      "description": {
+                        "content": "The record ID, as returned by list or create.",
+                        "type": "text/markdown"
+                      },
+                      "key": "recordId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error"
+            }
+          ]
+        }
+      ],
+      "name": "Data Tables"
     },
     {
       "id": "060cf93b-b9b5-5afd-9e40-466116927493",
@@ -66725,7 +70190,7 @@
                 },
                 {
                   "description": {
-                    "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                    "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                     "type": "text/plain"
                   },
                   "disabled": true,
@@ -66807,7 +70272,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -66890,7 +70355,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -66973,7 +70438,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -67056,7 +70521,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -67139,7 +70604,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,
@@ -67222,7 +70687,7 @@
                     },
                     {
                       "description": {
-                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
+                        "content": "Only return webhooks subscribed to this event, for example `payment.paid`. (This can only be one of customer.created,customer.updated,payment.abandoned,payment.created,payment.paid,payment.canceled,booking.abandoned,booking.created,booking.paid,booking.canceled,ticket.created,ticket.canceled,ticket.updated,submission.created,submission.updated,submission.canceled,checkout_page.created,checkout_page.updated,product.created,product.updated,data_record.created,data_record.updated,data_record.deleted,subscription.abandoned,subscription.created,subscription.trialing,subscription.scheduled,subscription.active,subscription.completed,subscription.canceled,subscription.paused,subscription.resumed,subscription.expired,subscription_payment.paid,subscription_payment.failed)",
                         "type": "text/plain"
                       },
                       "disabled": true,

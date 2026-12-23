@@ -34,6 +34,10 @@
     "modules": ["watchCustomers", "updateCustomer", "searchCustomers", "getCustomer"]
   },
   {
+    "label": "Data tables",
+    "modules": ["watchDataRecords"]
+  },
+  {
     "label": "Checkout pages, events and forms",
     "modules": [
       "watchPagesAndProducts",

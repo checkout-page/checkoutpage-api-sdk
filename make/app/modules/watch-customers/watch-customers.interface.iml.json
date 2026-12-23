@@ -62,6 +62,11 @@
         ]
       },
       {
+        "name": "avatarUrl",
+        "type": "text",
+        "label": "Avatar URL"
+      },
+      {
         "name": "billingEmail",
         "type": "text",
         "label": "Billing email"

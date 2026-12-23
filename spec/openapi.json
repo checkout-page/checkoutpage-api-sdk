@@ -4101,7 +4101,7 @@
             "type": "string"
           },
           "metadata": {
-            "description": "Key-value pairs to store on the customer, such as an ID from another system. Up to 50 entries.",
+            "description": "Key-value pairs to store on the customer, such as an ID from another system. Up to 50 entries. Keys starting with `profile.` are the customer's profile fields: the customer can see and change them through the JavaScript SDK.",
             "example": [
               {
                 "key": "crm_id",
@@ -4205,6 +4205,31 @@
         "required": [
           "email",
           "name"
+        ],
+        "type": "object"
+      },
+      "CreateDataRecordRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "customerId": {
+            "description": "The customer who owns the record. Leave it out to add a record with no customer. A customer can own up to 1,000 records in a table.",
+            "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": {},
+            "description": "Values by field key, checked against the table's fields. Dates take an ISO 8601 string, a `reference` field a record ID and a `references` field a list of record IDs. A record can hold up to 10,000 bytes. Every required field needs a value.",
+            "example": {
+              "likes": 3,
+              "title": "Hello world"
+            },
+            "properties": {},
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
         ],
         "type": "object"
       },
@@ -8057,6 +8082,13 @@
             },
             "type": "object"
           },
+          "avatarUrl": {
+            "description": "URL of the customer's profile photo, a 512 px square WebP image. The customer sets it on your site. It can't be set through the API. `null` when they have none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "billingEmail": {
             "type": "string"
           },
@@ -8165,6 +8197,7 @@
           "sellerId",
           "tags",
           "metadata",
+          "avatarUrl",
           "createdAt",
           "updatedAt"
         ],
@@ -8267,6 +8300,222 @@
         "required": [
           "key",
           "value"
+        ],
+        "type": "object"
+      },
+      "DataRecord": {
+        "description": "A record in one of your data tables. Customers write records from your site, where the table's access rules decide what they see.",
+        "properties": {
+          "createdAt": {
+            "description": "When the record was created.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "customerEmail": {
+            "description": "The owner's current email address. Null when the record has no customer, or when its customer was deleted.",
+            "example": "jane@example.com",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customerId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UniqueIdentifier"
+              },
+              {
+                "description": "The customer who owns the record. Null for a record you added without a customer. Customers can read such a record only when the table's read rule is `public` or `members`. No customer can change or delete it. After the customer is deleted it still names them, though that customer no longer exists.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            ]
+          },
+          "data": {
+            "additionalProperties": {},
+            "description": "The record's values by field key. A field with no value is left out. Dates are ISO 8601 strings. A `reference` field holds a record ID, a `references` field a list of them. A stored value that no longer fits its field's type is sent as null.",
+            "example": {
+              "likes": 3,
+              "published": true,
+              "title": "Hello world"
+            },
+            "properties": {},
+            "type": "object"
+          },
+          "id": {
+            "description": "The record ID.",
+            "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string"
+          },
+          "tableId": {
+            "description": "The ID of the table the record is in.",
+            "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string"
+          },
+          "tableKey": {
+            "description": "The key of the table the record is in.",
+            "example": "posts",
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "When the record was last changed.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tableId",
+          "tableKey",
+          "customerId",
+          "customerEmail",
+          "data",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "DataTable": {
+        "description": "A table of records your customers write from your site with the Checkout Page SDK. You create and edit tables in the dashboard.",
+        "properties": {
+          "access": {
+            "description": "What customers can do with the records from your site. These rules decide what customers see. Your API key can read and change every record whatever they say.",
+            "properties": {
+              "create": {
+                "description": "Who can add records: `members` (any logged-in customer) or `none`.",
+                "enum": [
+                  "members",
+                  "none"
+                ],
+                "type": "string"
+              },
+              "delete": {
+                "description": "Who can delete a record: `owner` (the customer who owns it) or `none`.",
+                "enum": [
+                  "owner",
+                  "none"
+                ],
+                "type": "string"
+              },
+              "read": {
+                "description": "Which records customers can read: `public` (anyone, logged in or not), `members` (any logged-in customer), `owner` (only the customer who owns the record) or `none`.",
+                "enum": [
+                  "public",
+                  "members",
+                  "owner",
+                  "none"
+                ],
+                "type": "string"
+              },
+              "update": {
+                "description": "Who can change a record: `owner` (the customer who owns it) or `none`.",
+                "enum": [
+                  "owner",
+                  "none"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "create",
+              "read",
+              "update",
+              "delete"
+            ],
+            "type": "object"
+          },
+          "createdAt": {
+            "description": "When the table was created.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "fields": {
+            "description": "The table's fields, in order. Each record's `data` holds a value per field key.",
+            "items": {
+              "properties": {
+                "key": {
+                  "description": "The field key. A record's `data` holds the field's value under this key.",
+                  "example": "title",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "The field name shown in the dashboard.",
+                  "example": "Title",
+                  "type": "string"
+                },
+                "required": {
+                  "description": "Whether every record needs a value for this field.",
+                  "type": "boolean"
+                },
+                "table": {
+                  "description": "Only on `reference` and `references` fields: the key of the table whose records the field points to.",
+                  "example": "posts",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "The kind of value the field holds: `text`, `number`, `boolean`, `date` (an ISO 8601 date), `email`, `url`, `reference` (the ID of one record) or `references` (a list of record IDs).",
+                  "enum": [
+                    "text",
+                    "number",
+                    "boolean",
+                    "date",
+                    "email",
+                    "url",
+                    "reference",
+                    "references"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "name",
+                "type",
+                "required"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "The table ID.",
+            "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+            "type": "string"
+          },
+          "key": {
+            "description": "The table key, unique among your live tables. Your site uses it to read and write records with the Checkout Page SDK.",
+            "example": "posts",
+            "type": "string"
+          },
+          "name": {
+            "description": "The table name shown in the dashboard.",
+            "example": "Posts",
+            "type": "string"
+          },
+          "recordCount": {
+            "description": "How many records the table holds.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "updatedAt": {
+            "description": "When the table was last changed.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "name",
+          "fields",
+          "access",
+          "recordCount",
+          "createdAt",
+          "updatedAt"
         ],
         "type": "object"
       },
@@ -107413,6 +107662,25 @@
         },
         "type": "object"
       },
+      "UpdateDataRecordRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "additionalProperties": {},
+            "description": "Values by field key, checked against the table's fields. Dates take an ISO 8601 string, a `reference` field a record ID and a `references` field a list of record IDs. A record can hold up to 10,000 bytes. Only the fields you send change. `null` clears a field. A `references` field also takes `{ \"connect\": [...], \"disconnect\": [...] }` to add or remove IDs.",
+            "example": {
+              "likes": 4,
+              "summary": null
+            },
+            "properties": {},
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
       "UpdateEventPageInput": {
         "properties": {
           "afterPaymentAction": {
@@ -117912,7 +118180,7 @@
         ]
       },
       "patch": {
-        "description": "Updates the editable details of a customer. Only the fields you supply are changed; omitted fields are left as-is. The `address` and `shipping` subdocuments follow patch semantics: supply only the sub-fields you want to change. The rest are preserved. Send `null` for any optional field (or for a whole subdocument) to clear it. The primary `email` field cannot be cleared. `metadata` takes one entry per key to change: a value adds or overwrites the key, `null` deletes it, and keys you leave out are untouched. Send `metadata: null` to delete every key. Requests with an empty body are rejected.",
+        "description": "Updates the editable details of a customer. Only the fields you supply are changed; omitted fields are left as-is. The `address` and `shipping` subdocuments follow patch semantics: supply only the sub-fields you want to change. The rest are preserved. Send `null` for any optional field (or for a whole subdocument) to clear it. The primary `email` field cannot be cleared. `metadata` takes one entry per key to change: a value adds or overwrites the key, `null` deletes it, and keys you leave out are untouched. Send `metadata: null` to delete every key. Keys starting with `profile.` are the customer's profile fields: the customer can see and change them through the JavaScript SDK. Requests with an empty body are rejected.",
         "operationId": "customers/update",
         "parameters": [
           {
@@ -117981,7 +118249,7 @@
                     "type": "string"
                   },
                   "metadata": {
-                    "description": "Changes to the customer's metadata, one entry per key. A value adds the key or overwrites it, `null` deletes it. Keys you leave out are not changed. Send `null` instead of a list to delete every key. A customer holds at most 50 entries.",
+                    "description": "Changes to the customer's metadata, one entry per key. A value adds the key or overwrites it, `null` deletes it. Keys you leave out are not changed. Send `null` instead of a list to delete every key. A customer holds at most 50 entries. Keys starting with `profile.` are the customer's profile fields: the customer can see and change them through the JavaScript SDK.",
                     "example": [
                       {
                         "key": "crm_id",
@@ -118788,6 +119056,1185 @@
         "summary": "Add or remove tags on many customers",
         "tags": [
           "Customers"
+        ]
+      }
+    },
+    "/v1/data-tables/": {
+      "get": {
+        "description": "Returns your data tables, newest first, with their fields, access rules and record counts. Customers write records into these tables from your site. Archived tables are left out.",
+        "operationId": "data-tables/list",
+        "parameters": [
+          {
+            "description": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "description": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+              "example": 20,
+              "type": "string"
+            }
+          },
+          {
+            "description": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+            "in": "query",
+            "name": "starting_after",
+            "required": false,
+            "schema": {
+              "description": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+              "example": "507f1f77bcf86cd799439011",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+            "in": "query",
+            "name": "ending_before",
+            "required": false,
+            "schema": {
+              "description": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+              "example": "507f1f77bcf86cd799439012",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/DataTable"
+                      },
+                      "type": "array"
+                    },
+                    "has_more": {
+                      "description": "Whether more records exist beyond the current page.",
+                      "type": "boolean"
+                    },
+                    "total": {
+                      "description": "Total number of records matching the query across all pages.",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "total",
+                    "has_more"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Data tables retrieved successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "message": "must be a valid email address",
+                      "param": "email"
+                    }
+                  ],
+                  "message": "Bad request - Invalid body: Field 'email' must be a valid email address",
+                  "status": "error",
+                  "type": "ValidationError"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - Invalid request parameters"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "List all data tables",
+        "tags": [
+          "Data Tables"
+        ]
+      }
+    },
+    "/v1/data-tables/:tableId": {
+      "get": {
+        "description": "Retrieves a data table by its ID or its key, with its fields and the access rules that decide what customers see from your site.",
+        "operationId": "data-tables/get",
+        "parameters": [
+          {
+            "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+            "in": "path",
+            "name": "tableId",
+            "required": true,
+            "schema": {
+              "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+              "example": "posts",
+              "pattern": "^(?:[0-9a-fA-F]{24}|[a-z][a-z0-9_-]{0,39})$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DataTable"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Data table retrieved successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "message": "must be a valid email address",
+                      "param": "email"
+                    }
+                  ],
+                  "message": "Bad request - Invalid body: Field 'email' must be a valid email address",
+                  "status": "error",
+                  "type": "ValidationError"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - Invalid request parameters"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Table not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "No live data table in your account has this ID or key"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Retrieve a data table",
+        "tags": [
+          "Data Tables"
+        ]
+      }
+    },
+    "/v1/data-tables/:tableId/records": {
+      "get": {
+        "description": "Returns the records of a data table, newest first. You see every record whatever the table's access rules say. Filter by the customer who owns them or by when they were created.",
+        "operationId": "data-tables/records/list",
+        "parameters": [
+          {
+            "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+            "in": "path",
+            "name": "tableId",
+            "required": true,
+            "schema": {
+              "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+              "example": "posts",
+              "pattern": "^(?:[0-9a-fA-F]{24}|[a-z][a-z0-9_-]{0,39})$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "description": "The number of results per page. Minimum value is 1 and maximum is 100. Defaults to 20.",
+              "example": 20,
+              "type": "string"
+            }
+          },
+          {
+            "description": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+            "in": "query",
+            "name": "starting_after",
+            "required": false,
+            "schema": {
+              "description": "A cursor value specifying the id of a resource to start before. Retrieves items that appear after this cursor in the list. Cannot be used together with `ending_before`.",
+              "example": "507f1f77bcf86cd799439011",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+            "in": "query",
+            "name": "ending_before",
+            "required": false,
+            "schema": {
+              "description": "A cursor value specifying the id of a resource to end after. Retrieves items that appear before this cursor in the list. Cannot be used together with `starting_after`.",
+              "example": "507f1f77bcf86cd799439012",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only the records this customer owns.",
+            "in": "query",
+            "name": "customerId",
+            "required": false,
+            "schema": {
+              "description": "Only the records this customer owns.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+            "in": "query",
+            "name": "createdAfter",
+            "required": false,
+            "schema": {
+              "description": "Only records created after this time. ISO 8601 in UTC, for example `2026-01-01T00:00:00Z`.",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only records created before this time. ISO 8601 in UTC.",
+            "in": "query",
+            "name": "createdBefore",
+            "required": false,
+            "schema": {
+              "description": "Only records created before this time. ISO 8601 in UTC.",
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/DataRecord"
+                      },
+                      "type": "array"
+                    },
+                    "has_more": {
+                      "description": "Whether more records exist beyond the current page.",
+                      "type": "boolean"
+                    },
+                    "total": {
+                      "description": "Total number of records matching the query across all pages.",
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "total",
+                    "has_more"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Records retrieved successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "message": "must be a valid email address",
+                      "param": "email"
+                    }
+                  ],
+                  "message": "Bad request - Invalid body: Field 'email' must be a valid email address",
+                  "status": "error",
+                  "type": "ValidationError"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - Invalid request parameters"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Table not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "No live data table in your account has this ID or key"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "List records",
+        "tags": [
+          "Data Tables"
+        ]
+      },
+      "post": {
+        "description": "Adds a record to a data table, whatever the table lets customers do. Values follow the same rules as a customer's write from your site. Give a customer to make them the owner. A table holds up to 50,000 records, counting those with no customer.",
+        "operationId": "data-tables/records/create",
+        "parameters": [
+          {
+            "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+            "in": "path",
+            "name": "tableId",
+            "required": true,
+            "schema": {
+              "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+              "example": "posts",
+              "pattern": "^(?:[0-9a-fA-F]{24}|[a-z][a-z0-9_-]{0,39})$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDataRecordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DataRecord"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Record created successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "fields": [
+                    "title"
+                  ],
+                  "message": "Title is required",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - A value does not fit its field, no customer in your account has the `customerId`, or the request is invalid. `fields` names the field a value error is about."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Table not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "No live data table in your account has this ID or key"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "This table holds the most records it can (50,000).",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "The customer owns 1,000 records in the table, or the table holds 50,000 records."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Create a record",
+        "tags": [
+          "Data Tables"
+        ]
+      }
+    },
+    "/v1/data-tables/:tableId/records/:recordId": {
+      "delete": {
+        "description": "Deletes one record of a data table for good, whatever the table lets customers do.",
+        "operationId": "data-tables/records/delete",
+        "parameters": [
+          {
+            "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+            "in": "path",
+            "name": "tableId",
+            "required": true,
+            "schema": {
+              "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+              "example": "posts",
+              "pattern": "^(?:[0-9a-fA-F]{24}|[a-z][a-z0-9_-]{0,39})$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The record ID, as returned by list or create.",
+            "in": "path",
+            "name": "recordId",
+            "required": true,
+            "schema": {
+              "description": "The record ID, as returned by list or create.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "deleted": {
+                          "enum": [
+                            true
+                          ],
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "description": "The ID of the deleted record.",
+                          "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                          "pattern": "^[0-9a-fA-F]{24}$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "deleted"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Record deleted successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "message": "must be a valid email address",
+                      "param": "email"
+                    }
+                  ],
+                  "message": "Bad request - Invalid body: Field 'email' must be a valid email address",
+                  "status": "error",
+                  "type": "ValidationError"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - Invalid request parameters"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Record not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "No live data table in your account has this ID or key, or the table has no record with this ID"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Delete a record",
+        "tags": [
+          "Data Tables"
+        ]
+      },
+      "get": {
+        "description": "Retrieves one record of a data table, whatever the table's access rules say.",
+        "operationId": "data-tables/records/get",
+        "parameters": [
+          {
+            "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+            "in": "path",
+            "name": "tableId",
+            "required": true,
+            "schema": {
+              "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+              "example": "posts",
+              "pattern": "^(?:[0-9a-fA-F]{24}|[a-z][a-z0-9_-]{0,39})$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The record ID, as returned by list or create.",
+            "in": "path",
+            "name": "recordId",
+            "required": true,
+            "schema": {
+              "description": "The record ID, as returned by list or create.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DataRecord"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Record retrieved successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "message": "must be a valid email address",
+                      "param": "email"
+                    }
+                  ],
+                  "message": "Bad request - Invalid body: Field 'email' must be a valid email address",
+                  "status": "error",
+                  "type": "ValidationError"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - Invalid request parameters"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Record not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "No live data table in your account has this ID or key, or the table has no record with this ID"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Retrieve a record",
+        "tags": [
+          "Data Tables"
+        ]
+      },
+      "patch": {
+        "description": "Changes the fields you send and keeps the rest, whatever the table lets customers do. `null` clears a field. Values follow the same rules as a customer's change from your site.",
+        "operationId": "data-tables/records/update",
+        "parameters": [
+          {
+            "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+            "in": "path",
+            "name": "tableId",
+            "required": true,
+            "schema": {
+              "description": "The table ID, or the table key such as `posts`. Archived tables are not found.",
+              "example": "posts",
+              "pattern": "^(?:[0-9a-fA-F]{24}|[a-z][a-z0-9_-]{0,39})$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The record ID, as returned by list or create.",
+            "in": "path",
+            "name": "recordId",
+            "required": true,
+            "schema": {
+              "description": "The record ID, as returned by list or create.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDataRecordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/DataRecord"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Record updated successfully"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "fields": [
+                    "title"
+                  ],
+                  "message": "Title is required",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - A value does not fit its field, or the request is invalid. `fields` names the field a value error is about."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Record not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "No live data table in your account has this ID or key, or the table has no record with this ID"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Update a record",
+        "tags": [
+          "Data Tables"
         ]
       }
     },
@@ -146833,6 +148280,9 @@
                 "checkout_page.updated",
                 "product.created",
                 "product.updated",
+                "data_record.created",
+                "data_record.updated",
+                "data_record.deleted",
                 "subscription.abandoned",
                 "subscription.created",
                 "subscription.trialing",
@@ -146885,7 +148335,7 @@
                           "events": {
                             "description": "Events this endpoint receives.",
                             "items": {
-                              "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                              "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                               "enum": [
                                 "webhook.test",
                                 "customer.created",
@@ -146908,6 +148358,9 @@
                                 "checkout_page.updated",
                                 "product.created",
                                 "product.updated",
+                                "data_record.created",
+                                "data_record.updated",
+                                "data_record.deleted",
                                 "subscription.abandoned",
                                 "subscription.created",
                                 "subscription.trialing",
@@ -147138,7 +148591,7 @@
                       "subscription.created"
                     ],
                     "items": {
-                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
+                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
                       "enum": [
                         "customer.created",
                         "customer.updated",
@@ -147160,6 +148613,9 @@
                         "checkout_page.updated",
                         "product.created",
                         "product.updated",
+                        "data_record.created",
+                        "data_record.updated",
+                        "data_record.deleted",
                         "subscription.abandoned",
                         "subscription.created",
                         "subscription.trialing",
@@ -147242,7 +148698,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147265,6 +148721,9 @@
                               "checkout_page.updated",
                               "product.created",
                               "product.updated",
+                              "data_record.created",
+                              "data_record.updated",
+                              "data_record.deleted",
                               "subscription.abandoned",
                               "subscription.created",
                               "subscription.trialing",
@@ -147524,7 +148983,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147547,6 +149006,9 @@
                               "checkout_page.updated",
                               "product.created",
                               "product.updated",
+                              "data_record.created",
+                              "data_record.updated",
+                              "data_record.deleted",
                               "subscription.abandoned",
                               "subscription.created",
                               "subscription.trialing",
@@ -147805,7 +149267,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147828,6 +149290,9 @@
                               "checkout_page.updated",
                               "product.created",
                               "product.updated",
+                              "data_record.created",
+                              "data_record.updated",
+                              "data_record.deleted",
                               "subscription.abandoned",
                               "subscription.created",
                               "subscription.trialing",
@@ -148076,7 +149541,7 @@
                       "subscription.created"
                     ],
                     "items": {
-                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
+                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
                       "enum": [
                         "customer.created",
                         "customer.updated",
@@ -148098,6 +149563,9 @@
                         "checkout_page.updated",
                         "product.created",
                         "product.updated",
+                        "data_record.created",
+                        "data_record.updated",
+                        "data_record.deleted",
                         "subscription.abandoned",
                         "subscription.created",
                         "subscription.trialing",
@@ -148178,7 +149646,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, data_record.created, data_record.updated, data_record.deleted, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -148201,6 +149669,9 @@
                               "checkout_page.updated",
                               "product.created",
                               "product.updated",
+                              "data_record.created",
+                              "data_record.updated",
+                              "data_record.deleted",
                               "subscription.abandoned",
                               "subscription.created",
                               "subscription.trialing",
@@ -149214,6 +150685,228 @@
           }
         },
         "summary": "customer.updated"
+      }
+    },
+    "/webhook/data_record_created_webhook": {
+      "post": {
+        "description": "Triggered when a record is added to one of your data tables, by a customer from your site or through the API",
+        "operationId": "webhooks/data_record.created",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "dataRecord": {
+                        "$ref": "#/components/schemas/DataRecord"
+                      }
+                    },
+                    "required": [
+                      "dataRecord"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "data_record.created"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "data_record.created"
+      }
+    },
+    "/webhook/data_record_deleted_webhook": {
+      "post": {
+        "description": "Triggered when a record is deleted from one of your data tables, by a customer from your site, in the dashboard or through the API. The payload holds the record as it was.",
+        "operationId": "webhooks/data_record.deleted",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "dataRecord": {
+                        "$ref": "#/components/schemas/DataRecord"
+                      }
+                    },
+                    "required": [
+                      "dataRecord"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "data_record.deleted"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "data_record.deleted"
+      }
+    },
+    "/webhook/data_record_updated_webhook": {
+      "post": {
+        "description": "Triggered when a record in one of your data tables is changed, by a customer from your site, in the dashboard or through the API",
+        "operationId": "webhooks/data_record.updated",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "dataRecord": {
+                        "$ref": "#/components/schemas/DataRecord"
+                      }
+                    },
+                    "required": [
+                      "dataRecord"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "data_record.updated"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "data_record.updated"
       }
     },
     "/webhook/payment_abandoned_webhook": {

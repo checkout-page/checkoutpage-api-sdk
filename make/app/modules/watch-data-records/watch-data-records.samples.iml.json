@@ -1,0 +1,20 @@
+{
+  "event": "data_record.created",
+  "eventId": "text",
+  "timestamp": "2026-01-01T12:00:00.000Z",
+  "sellerId": "text",
+  "dataRecord": {
+    "createdAt": "2026-01-01T12:00:00.000Z",
+    "customerEmail": "jane@example.com",
+    "customerId": "65f4a1c2e4a9f3d2b1c0a9e8",
+    "data": {
+      "likes": 3,
+      "published": true,
+      "title": "Hello world"
+    },
+    "id": "65f4a1c2e4a9f3d2b1c0a9e8",
+    "tableId": "65f4a1c2e4a9f3d2b1c0a9e8",
+    "tableKey": "posts",
+    "updatedAt": "2026-01-01T12:00:00.000Z"
+  }
+}

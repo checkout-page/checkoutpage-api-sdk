@@ -38,6 +38,7 @@ Checkout Page support gave you another URL.
 | Watch subscription payments       | Triggers when a subscription payment is paid or fails.                                          |
 | Watch submissions                 | Triggers when a form submission is created, updated or canceled.                                |
 | Watch customers                   | Triggers when a customer is created or updated.                                                 |
+| Watch data records                | Triggers when a record in a data table is created, updated or deleted.                          |
 | Watch checkout pages and products | Triggers when a checkout page or product is created or updated.                                 |
 | Create a booking                  | Adds an attendee to an event, recorded as complimentary or to be paid by invoice or on arrival. |
 | Create a coupon                   | Creates a coupon for checkout pages and events.                                                 |
@@ -110,6 +111,7 @@ selected by default:
 | Watch subscription payments       | Subscription payment paid, failed                                                                           |
 | Watch submissions                 | Submission created, updated, canceled                                                                       |
 | Watch customers                   | Customer created, updated                                                                                   |
+| Watch data records                | Data record created, updated, deleted                                                                       |
 | Watch checkout pages and products | Checkout page created, updated, product created, updated                                                    |
 
 When you save the webhook, Make adds it to your Checkout Page account, named after your

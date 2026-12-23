@@ -103,6 +103,18 @@
           "update": "webhooks/customer-events/customer-events.update.iml.json"
         }
       },
+      "dataRecordEvents": {
+        "label": "Data record events",
+        "webhookType": "web",
+        "connection": "checkoutPage",
+        "codeFiles": {
+          "communication": "webhooks/data-record-events/data-record-events.communication.iml.json",
+          "params": "webhooks/data-record-events/data-record-events.params.iml.json",
+          "attach": "webhooks/data-record-events/data-record-events.attach.iml.json",
+          "detach": "webhooks/data-record-events/data-record-events.detach.iml.json",
+          "update": "webhooks/data-record-events/data-record-events.update.iml.json"
+        }
+      },
       "catalogEvents": {
         "label": "Checkout page and product events",
         "webhookType": "web",
@@ -206,6 +218,19 @@
           "staticParams": "modules/watch-customers/watch-customers.static-params.iml.json",
           "interface": "modules/watch-customers/watch-customers.interface.iml.json",
           "samples": "modules/watch-customers/watch-customers.samples.iml.json"
+        }
+      },
+      "watchDataRecords": {
+        "label": "Watch data records",
+        "description": "Triggers when a record in a data table is created, updated or deleted.",
+        "moduleType": "instant_trigger",
+        "connection": "checkoutPage",
+        "webhook": "dataRecordEvents",
+        "codeFiles": {
+          "communication": "modules/watch-data-records/watch-data-records.communication.iml.json",
+          "staticParams": "modules/watch-data-records/watch-data-records.static-params.iml.json",
+          "interface": "modules/watch-data-records/watch-data-records.interface.iml.json",
+          "samples": "modules/watch-data-records/watch-data-records.samples.iml.json"
         }
       },
       "watchPagesAndProducts": {
