@@ -63,13 +63,22 @@ const base64Url = (bytes: Uint8Array): string => {
 const encodeJson = (value: unknown): string =>
   base64Url(new TextEncoder().encode(JSON.stringify(value)));
 
-// Web Crypto keeps this working in Node, Deno, Bun and edge runtimes. Node 18 has it only on node:crypto.
+// Web Crypto keeps this working in Node, Deno, Bun and edge runtimes. Node 18 has it only on node:crypto,
+// named through a variable so bundlers for Workers or browsers don't try to resolve a Node built-in.
+const NODE_CRYPTO = 'node:crypto';
+
 async function webCrypto(): Promise<NodeWebCrypto.Crypto> {
   const global = (globalThis as { crypto?: NodeWebCrypto.Crypto }).crypto;
   if (global?.subtle) return global;
-  const { webcrypto } = await import('node:crypto');
+  const { webcrypto } = (await import(
+    /* webpackIgnore: true */ /* @vite-ignore */ NODE_CRYPTO
+  )) as { webcrypto: NodeWebCrypto.Crypto };
   return webcrypto;
 }
+
+const MAX_CLAIM_LENGTH = 200;
+const MAX_EMAIL_LENGTH = 254;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Signs a customer token for a customer logged in on your site: pass it to a checkout as
@@ -94,6 +103,17 @@ export async function signCustomerToken(options: CustomerTokenOptions): Promise<
     String(customer.id) === ''
   ) {
     throw new ValidationError('customer.id and customer.email are required.');
+  }
+  if (
+    String(customer.id).length > MAX_CLAIM_LENGTH ||
+    (customer.name ?? '').length > MAX_CLAIM_LENGTH
+  ) {
+    throw new ValidationError(
+      `customer.id and customer.name can be up to ${MAX_CLAIM_LENGTH} characters.`
+    );
+  }
+  if (customer.email.length > MAX_EMAIL_LENGTH || !EMAIL.test(customer.email)) {
+    throw new ValidationError('customer.email must be an email address.');
   }
 
   const crypto = await webCrypto();
@@ -228,5 +248,7 @@ export async function endCustomerSession(
       body: JSON.stringify({ session: options.session }),
     }
   );
+  // A malformed session is refused as a bad request; like an unknown one, there is nothing to end.
+  if (response.status === 400) return;
   if (!response.ok) throw errorFor(response, await readBody(response));
 }

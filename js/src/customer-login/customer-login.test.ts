@@ -86,6 +86,38 @@ describe('signCustomerToken', () => {
       signCustomerToken({ ...options, customer: { id: 1, email: '' } })
     ).rejects.toBeInstanceOf(ValidationError);
   });
+
+  it('refuses claims Checkout Page would refuse, before signing', async () => {
+    const long = 'x'.repeat(201);
+    for (const customer of [
+      { id: long, email: 'a@example.com' },
+      { id: 1, email: 'a@example.com', name: long },
+      { id: 1, email: 'not-an-email' },
+      { id: 1, email: `${'a'.repeat(250)}@example.com` },
+    ]) {
+      await expect(signCustomerToken({ ...options, customer })).rejects.toBeInstanceOf(
+        ValidationError
+      );
+    }
+  });
+
+  it('signs with node:crypto where there is no global Web Crypto', async () => {
+    vi.stubGlobal('crypto', undefined);
+    try {
+      const token = await signCustomerToken(options);
+      expect(token.split('.')).toHaveLength(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('bundling', () => {
+  it('names no Node built-in a bundler would try to resolve', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const source = await readFile(new URL('./customer-login.ts', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/import\(\s*['"]/);
+  });
 });
 
 describe('createCustomerSession', () => {
@@ -186,6 +218,13 @@ describe('endCustomerSession', () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(String(url)).toBe('https://api.checkoutpage.com/api/v1/checkout/customer-session/end');
     expect(JSON.parse(init.body)).toEqual({ session: 'sess' });
+  });
+
+  it('treats a malformed session as already ended', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(400, { message: 'Bad request' }));
+    await expect(
+      endCustomerSession({ session: 'short', fetch: fetchMock })
+    ).resolves.toBeUndefined();
   });
 
   it('throws when the API fails', async () => {
