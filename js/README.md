@@ -83,6 +83,8 @@ const account = await checkoutpage.accounts.update({ displayName: 'Riverside Run
 const customer = await checkoutpage.customers.get('6812fe6e9f39b6760576f01c');
 ```
 
+`avatarUrl` is the profile photo the customer set on your site, or `null` when they have none. It can't be set through the API.
+
 #### List customers
 
 ```typescript
@@ -768,6 +770,47 @@ Filter payments, bookings and subscriptions to one store with `storeId`:
 ```typescript
 const storeSales = await checkoutpage.payments.list({ storeId: store.id });
 ```
+
+### Data tables
+
+Data tables hold records your customers write from your site. You create tables and set who can read or change their records in the dashboard. Your API key reads and changes every record, whatever those rules say. Every method takes the table ID or its key.
+
+#### List tables
+
+```typescript
+const { data: tables } = await checkoutpage.dataTables.list();
+const { data: posts } = await checkoutpage.dataTables.get('posts');
+
+console.log(posts.fields, posts.access, posts.recordCount);
+```
+
+#### List records
+
+Newest first. Filter by the customer who owns them or by when they were created.
+
+```typescript
+const { data: records, has_more } = await checkoutpage.dataTables.records.list('posts', {
+  customerId: '65f4a1c2e4a9f3d2b1c0a9e8',
+  createdAfter: '2026-01-01T00:00:00Z',
+  limit: 50,
+});
+```
+
+#### Add, change and delete records
+
+`data` holds a value per field key. Give a `customerId` to make that customer the owner. An update changes only the fields you send. `null` clears a field.
+
+```typescript
+const { data: record } = await checkoutpage.dataTables.records.create('posts', {
+  customerId: '65f4a1c2e4a9f3d2b1c0a9e8',
+  data: { title: 'Hello world', likes: 3 },
+});
+
+await checkoutpage.dataTables.records.update('posts', record.id, { data: { likes: 4 } });
+await checkoutpage.dataTables.records.delete('posts', record.id);
+```
+
+Subscribe a webhook to `data_record.created`, `data_record.updated` and `data_record.deleted` to hear about changes made from your site, in the dashboard or through the API. The payload carries the record under `data.dataRecord`.
 
 ### Files
 

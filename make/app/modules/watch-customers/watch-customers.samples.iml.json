@@ -12,6 +12,7 @@
       "postalCode": "text",
       "state": "text"
     },
+    "avatarUrl": "text",
     "billingEmail": "text",
     "companyName": "text",
     "createdAt": "2026-01-01T12:00:00.000Z",

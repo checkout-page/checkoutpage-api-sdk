@@ -1058,5 +1058,54 @@ export type StoreSignupListParams = Omit<NonNullable<StoreSignupListArgs>, 'limi
   limit?: number;
 };
 
+// Data tables
+export type DataTableList =
+  operations['data-tables/list']['responses'][200]['content']['application/json'];
+
+/** A table of records your customers write from your site. Tables are edited in the dashboard. */
+export type DataTable = DataTableList['data'][number];
+
+export type DataTableListArgs = operations['data-tables/list']['parameters']['query'];
+
+export type DataTableListParams = Omit<NonNullable<DataTableListArgs>, 'limit'> & {
+  limit?: number;
+};
+
+export type DataTableResponse =
+  operations['data-tables/get']['responses'][200]['content']['application/json'];
+
+// Data table records
+export type DataRecordList =
+  operations['data-tables/records/list']['responses'][200]['content']['application/json'];
+
+/** A record in one of your data tables. */
+export type DataRecord = DataRecordList['data'][number];
+
+export type DataRecordListArgs = operations['data-tables/records/list']['parameters']['query'];
+
+export type DataRecordListParams = Omit<NonNullable<DataRecordListArgs>, 'limit'> & {
+  limit?: number;
+};
+
+export type DataRecordResponse =
+  operations['data-tables/records/get']['responses'][200]['content']['application/json'];
+
+export type CreateDataRecordParams = NonNullable<
+  operations['data-tables/records/create']['requestBody']
+>['content']['application/json'];
+
+export type CreateDataRecordResponse =
+  operations['data-tables/records/create']['responses'][201]['content']['application/json'];
+
+export type UpdateDataRecordParams = NonNullable<
+  operations['data-tables/records/update']['requestBody']
+>['content']['application/json'];
+
+export type UpdateDataRecordResponse =
+  operations['data-tables/records/update']['responses'][200]['content']['application/json'];
+
+export type DeleteDataRecordResponse =
+  operations['data-tables/records/delete']['responses'][200]['content']['application/json'];
+
 // Re-export the generated types for advanced usage
 export type { components, operations, paths } from './generated/schema';

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "events",
+    "type": "select",
+    "label": "Events",
+    "required": true,
+    "multiple": true,
+    "default": ["data_record.created", "data_record.updated", "data_record.deleted"],
+    "options": [
+      { "label": "Data record created", "value": "data_record.created" },
+      { "label": "Data record updated", "value": "data_record.updated" },
+      { "label": "Data record deleted", "value": "data_record.deleted" }
+    ]
+  }
+]

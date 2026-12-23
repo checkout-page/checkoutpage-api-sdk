@@ -21,6 +21,7 @@ import { SegmentResource } from './resources/segments/segments';
 import { TagResource } from './resources/tags/tags';
 import { StoresResource } from './resources/stores/stores';
 import { SubscriptionPauseResource } from './resources/subscription-pauses/subscription-pauses';
+import { DataTablesResource } from './resources/data-tables/data-tables';
 
 export class CheckoutPageClient {
   public readonly accounts: AccountResource;
@@ -45,6 +46,7 @@ export class CheckoutPageClient {
   public readonly tags: TagResource;
   public readonly stores: StoresResource;
   public readonly subscriptionPauses: SubscriptionPauseResource;
+  public readonly dataTables: DataTablesResource;
   private readonly client: CheckoutPageApiClient;
 
   constructor(options: CheckoutPageApiClientOptions) {
@@ -71,6 +73,7 @@ export class CheckoutPageClient {
     this.tags = new TagResource(this.client);
     this.stores = new StoresResource(this.client);
     this.subscriptionPauses = new SubscriptionPauseResource(this.client);
+    this.dataTables = new DataTablesResource(this.client);
   }
 }
 
@@ -92,6 +95,10 @@ export type {
   StoreProductsResource,
   StoreSignupsResource,
 } from './resources/stores/stores';
+export type {
+  DataTablesResource,
+  DataTableRecordsResource,
+} from './resources/data-tables/data-tables';
 export type {
   ReadOptions,
   Account,
@@ -330,6 +337,19 @@ export type {
   StoreSignup,
   StoreSignupList,
   StoreSignupListParams,
+  DataTable,
+  DataTableList,
+  DataTableListParams,
+  DataTableResponse,
+  DataRecord,
+  DataRecordList,
+  DataRecordListParams,
+  DataRecordResponse,
+  CreateDataRecordParams,
+  CreateDataRecordResponse,
+  UpdateDataRecordParams,
+  UpdateDataRecordResponse,
+  DeleteDataRecordResponse,
 } from './types';
 export {
   CheckoutPageError,

@@ -93,6 +93,7 @@ export const targets: Target[] = [
   },
   trigger('watchSubmissions', '/v1/submissions/', 'submission', { labels: FORM }),
   trigger('watchCustomers', '/v1/customers/', 'customer'),
+  trigger('watchDataRecords', '/v1/data-tables/:tableId/records', 'dataRecord'),
   {
     module: 'watchPagesAndProducts',
     method: 'GET',

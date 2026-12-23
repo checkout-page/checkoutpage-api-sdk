@@ -70,6 +70,10 @@ npx ts-node get-customer.ts
 
 - `get-bookings.ts` - List all bookings
 
+### Data tables
+
+- `data-tables.ts` - List data tables, then add, change and delete a record
+
 ### Webhooks
 
 - `webhooks.ts` - Create, list, get, update, and delete webhook endpoints
