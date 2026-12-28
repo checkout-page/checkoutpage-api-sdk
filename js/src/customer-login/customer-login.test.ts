@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
-import { AuthenticationError, RateLimitError, ValidationError } from '../errors';
+import { APIError, AuthenticationError, RateLimitError, ValidationError } from '../errors';
 import {
   CustomerTokenRefusedError,
   createCustomerSession,
@@ -173,6 +173,7 @@ describe('createCustomerSession', () => {
 
 describe('verifyCustomerSession', () => {
   const access = {
+    sellerId: '6b1e5751de0c1ab5e5a1d0c1',
     email: 'runner@example.com',
     name: 'Rae Runner',
     relationshipKeys: ['active_subscriber'],
@@ -181,30 +182,72 @@ describe('verifyCustomerSession', () => {
     checkouts: { membership: ['active_subscriber'] },
   };
 
-  it('returns the customer and their access for a live session', async () => {
+  it('returns the customer and their access for a live session at the store', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { data: access }));
-    expect(await verifyCustomerSession({ session: 'sess', fetch: fetchMock })).toEqual(access);
+    expect(
+      await verifyCustomerSession({ store: 'westside', session: 'sess', fetch: fetchMock })
+    ).toEqual(access);
 
     const [url, init] = fetchMock.mock.calls[0];
     expect(String(url)).toBe(
-      'https://api.checkoutpage.com/api/v1/checkout/customer-session/access'
+      'https://api.checkoutpage.com/api/v1/checkout/customer-session/access?seller=westside'
     );
     expect(init.headers.Authorization).toBe('Bearer sess');
   });
 
-  it('returns null for an expired or revoked session, and for none', async () => {
+  it('encodes the store in the query', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { data: access }));
+    await verifyCustomerSession({ store: 'a&test=true', session: 'sess', fetch: fetchMock });
+    const url = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(url.searchParams.get('seller')).toBe('a&test=true');
+    expect(url.searchParams.get('test')).toBeNull();
+  });
+
+  it('requires the store, even with no session', async () => {
+    const fetchMock = vi.fn();
+    for (const store of [undefined, '', '   ']) {
+      await expect(
+        verifyCustomerSession({ store, session: 'sess', fetch: fetchMock } as never)
+      ).rejects.toBeInstanceOf(ValidationError);
+    }
+    await expect(
+      verifyCustomerSession({ session: '', fetch: fetchMock } as never)
+    ).rejects.toBeInstanceOf(ValidationError);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('returns null for an expired, revoked or other store session, and for none', async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValue(jsonResponse(401, { message: 'Sign in to continue' }));
-    expect(await verifyCustomerSession({ session: 'old', fetch: fetchMock })).toBeNull();
-    expect(await verifyCustomerSession({ session: '', fetch: fetchMock })).toBeNull();
+    expect(
+      await verifyCustomerSession({ store: 'westside', session: 'old', fetch: fetchMock })
+    ).toBeNull();
+    expect(
+      await verifyCustomerSession({ store: 'westside', session: '', fetch: fetchMock })
+    ).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses an answer without the store it was checked against', async () => {
+    const { sellerId: _sellerId, ...withoutSeller } = access;
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { data: withoutSeller }));
+    await expect(
+      verifyCustomerSession({ store: 'westside', session: 'sess', fetch: fetchMock })
+    ).rejects.toBeInstanceOf(APIError);
   });
 
   it('asks for test-mode access when told to', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { data: access }));
-    await verifyCustomerSession({ session: 'sess', test: true, fetch: fetchMock });
-    expect(new URL(String(fetchMock.mock.calls[0][0])).searchParams.get('test')).toBe('true');
+    await verifyCustomerSession({
+      store: 'westside',
+      session: 'sess',
+      test: true,
+      fetch: fetchMock,
+    });
+    const url = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(url.searchParams.get('test')).toBe('true');
+    expect(url.searchParams.get('seller')).toBe('westside');
   });
 });
 

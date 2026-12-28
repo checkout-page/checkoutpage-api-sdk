@@ -11,7 +11,10 @@ const DEFAULT_BASE_URL = 'https://api.checkoutpage.com';
 const MAX_TOKEN_SECONDS = 15 * 60;
 
 export interface CustomerTokenOptions {
-  /** Your store ID, the `id` from `GET /v1/account`. */
+  /**
+   * Your store ID, the `id` from `GET /v1/account`. It must be the ID, not the store name, because it
+   * becomes the token's audience. The session helpers' `store` takes either.
+   */
   storeId: string;
   /** The signing secret's key ID, such as `csk_4f0c9a...`. */
   keyId: string;
@@ -33,6 +36,8 @@ export interface CustomerSession {
 }
 
 export interface CustomerSessionAccess {
+  /** The ID of the store the session belongs to. */
+  sellerId: string;
   email: string;
   name: string | null;
   relationshipKeys: string[];
@@ -78,7 +83,9 @@ async function webCrypto(): Promise<NodeWebCrypto.Crypto> {
 
 const MAX_CLAIM_LENGTH = 200;
 const MAX_EMAIL_LENGTH = 254;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// zod v4's z.email() pattern, which the API checks the claim with: a looser one signs tokens it refuses.
+const EMAIL =
+  /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
 
 /**
  * Signs a customer token for a customer logged in on your site: pass it to a checkout as
@@ -174,12 +181,17 @@ function errorFor(response: Response, body: Record<string, unknown>): Error {
   }
 }
 
+interface StoreOption {
+  /** Your store ID or store name. */
+  store: string;
+}
+
 /**
  * Swaps a customer token for a customer session, the one `@checkoutpage/js` keeps in the browser.
  * Hand it to `init({ store, session })` so a server-rendered page has the customer from its first paint.
  */
 export async function createCustomerSession(
-  options: SessionRequestOptions & { store: string; token: string }
+  options: SessionRequestOptions & StoreOption & { token: string }
 ): Promise<CustomerSession> {
   const doFetch = options.fetch ?? fetch;
   const response = await doFetch(
@@ -205,19 +217,25 @@ export async function createCustomerSession(
 }
 
 /**
- * Checks a customer session on your server and returns who it belongs to and their access at the
- * store, or null when it is expired, revoked or not a session. Pass `test: true` to count
- * test-mode purchases, as a test checkout does.
+ * Checks a customer session on your server and returns who it belongs to and their access at your
+ * store, or null when it is expired, revoked, not a session or a session for another store. Pass
+ * `test: true` to count test-mode purchases, as a test checkout does.
  */
 export async function verifyCustomerSession(
-  options: SessionRequestOptions & { session: string; test?: boolean }
+  options: SessionRequestOptions & StoreOption & { session: string; test?: boolean }
 ): Promise<CustomerSessionAccess | null> {
+  // Anyone can mint a session for a store of their own with any email, so a session proves nothing
+  // until the API has checked it belongs to this store.
+  if (typeof options.store !== 'string' || !options.store.trim()) {
+    throw new ValidationError('store is required.');
+  }
   if (!options.session) return null;
   const doFetch = options.fetch ?? fetch;
   const url = new URL(
     '/api/v1/checkout/customer-session/access',
     options.baseUrl ?? DEFAULT_BASE_URL
   );
+  url.searchParams.set('seller', options.store);
   if (options.test) url.searchParams.set('test', 'true');
   const response = await doFetch(url, {
     headers: { Authorization: `Bearer ${options.session}`, Accept: 'application/json' },
@@ -226,7 +244,8 @@ export async function verifyCustomerSession(
   const body = await readBody(response);
   if (!response.ok) throw errorFor(response, body);
   const data = body.data as CustomerSessionAccess | undefined;
-  if (!data || typeof data.email !== 'string')
+  // An API without sellerId predates the store check and would answer for any store's session.
+  if (!data || typeof data.email !== 'string' || typeof data.sellerId !== 'string')
     throw new APIError('Unexpected response', response.status, body);
   return data;
 }

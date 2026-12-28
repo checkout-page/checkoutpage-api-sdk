@@ -22,7 +22,10 @@ async function main() {
     }),
   });
 
-  const access = await verifyCustomerSession({ session });
+  const access = await verifyCustomerSession({
+    store: process.env.CHECKOUT_PAGE_STORE_ID || 'YOUR_STORE_ID',
+    session,
+  });
   console.log(access ? `Logged in as ${access.email}` : 'Session ended');
 }
 

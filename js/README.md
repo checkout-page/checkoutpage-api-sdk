@@ -1022,8 +1022,8 @@ const token = await signCustomerToken({
 // Or swap it for a session on your server, and hand that to init({ store, session }) in the browser
 const { session, maxAge } = await createCustomerSession({ store: 'westside-run-club', token });
 
-// Who a session belongs to and what they have access to, or null once it has ended
-const access = await verifyCustomerSession({ session });
+// Who a session belongs to and what they have access to at your store, or null once it has ended
+const access = await verifyCustomerSession({ store: 'westside-run-club', session });
 if (access?.checkouts['membership']?.includes('active_subscriber')) {
   // show the members area
 }
@@ -1036,6 +1036,11 @@ Each token works once and lasts up to 15 minutes, so sign a new one for each lin
 render. `createCustomerSession` throws `CustomerTokenRefusedError` when a token is refused; its
 `code` says why (`expired`, `replayed`, `bad_signature`, `wrong_seller` and others). The helpers
 use Web Crypto and `fetch`, so they also run on edge runtimes.
+
+`store` in `createCustomerSession` and `verifyCustomerSession` takes your store ID or store name.
+`verifyCustomerSession` needs it because anyone can create a session for a store of their own:
+it returns null for a session from any other store. `signCustomerToken` takes `storeId`, which
+must be the ID (the `id` from `GET /v1/account`) because it is signed into the token.
 
 ### Test mode
 
