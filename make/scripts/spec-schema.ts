@@ -321,7 +321,9 @@ function targetSchema(target: Target): Schema {
     )
   );
   const eventExample =
-    deref(webhooks[0]?.properties?.event).enum?.[0] ?? `${snakeCase(sources[0].key)}.created`;
+    target.wrap.sampleEvent ??
+    deref(webhooks[0]?.properties?.event).enum?.[0] ??
+    `${snakeCase(sources[0].key)}.created`;
   return {
     type: 'object',
     required: ['event', 'eventId', 'timestamp', 'sellerId', ...Object.keys(data)],

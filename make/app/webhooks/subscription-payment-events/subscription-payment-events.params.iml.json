@@ -5,10 +5,24 @@
     "label": "Events",
     "required": true,
     "multiple": true,
-    "default": ["subscription_payment.paid", "subscription_payment.failed"],
+    "default": [
+      "subscription_payment.paid",
+      "subscription_payment.failed",
+      "subscription_payment.refunded"
+    ],
     "options": [
-      { "label": "Subscription payment paid", "value": "subscription_payment.paid" },
-      { "label": "Subscription payment failed", "value": "subscription_payment.failed" }
+      {
+        "label": "Subscription payment paid",
+        "value": "subscription_payment.paid"
+      },
+      {
+        "label": "Subscription payment failed",
+        "value": "subscription_payment.failed"
+      },
+      {
+        "label": "Subscription payment refunded",
+        "value": "subscription_payment.refunded"
+      }
     ]
   }
 ]

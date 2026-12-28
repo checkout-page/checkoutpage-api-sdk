@@ -1202,6 +1202,43 @@
     ]
   },
   {
+    "name": "refund",
+    "type": "collection",
+    "label": "Refund",
+    "spec": [
+      {
+        "name": "amount",
+        "type": "number",
+        "label": "Amount"
+      },
+      {
+        "name": "createdAt",
+        "type": "date",
+        "label": "Created at"
+      },
+      {
+        "name": "currency",
+        "type": "text",
+        "label": "Currency"
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "label": "Note"
+      },
+      {
+        "name": "reason",
+        "type": "text",
+        "label": "Reason"
+      }
+    ]
+  },
+  {
     "name": "recoveryUrl",
     "type": "url",
     "label": "Recovery URL"

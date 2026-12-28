@@ -5,7 +5,13 @@
     "label": "Events",
     "required": true,
     "multiple": true,
-    "default": ["payment.created", "payment.paid", "payment.abandoned", "payment.canceled"],
+    "default": [
+      "payment.created",
+      "payment.paid",
+      "payment.abandoned",
+      "payment.canceled",
+      "payment.refunded"
+    ],
     "options": [
       {
         "label": "Payment created",
@@ -22,6 +28,10 @@
       {
         "label": "Payment canceled",
         "value": "payment.canceled"
+      },
+      {
+        "label": "Payment refunded",
+        "value": "payment.refunded"
       }
     ]
   }
