@@ -195,6 +195,12 @@ describe('verifyCustomerSession', () => {
     expect(init.headers.Authorization).toBe('Bearer sess');
   });
 
+  it('sends the store without the whitespace an env var can carry', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { data: access }));
+    await verifyCustomerSession({ store: ' westside\n', session: 'sess', fetch: fetchMock });
+    expect(new URL(String(fetchMock.mock.calls[0][0])).searchParams.get('seller')).toBe('westside');
+  });
+
   it('encodes the store in the query', async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(200, { data: access }));
     await verifyCustomerSession({ store: 'a&test=true', session: 'sess', fetch: fetchMock });

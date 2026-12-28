@@ -235,7 +235,7 @@ export async function verifyCustomerSession(
     '/api/v1/checkout/customer-session/access',
     options.baseUrl ?? DEFAULT_BASE_URL
   );
-  url.searchParams.set('seller', options.store);
+  url.searchParams.set('seller', options.store.trim());
   if (options.test) url.searchParams.set('test', 'true');
   const response = await doFetch(url, {
     headers: { Authorization: `Bearer ${options.session}`, Accept: 'application/json' },
