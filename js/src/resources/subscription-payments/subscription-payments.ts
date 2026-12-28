@@ -4,6 +4,9 @@ import type {
   SubscriptionPaymentListParams,
   SubscriptionPaymentResponse,
   ReadOptions,
+  RefundOptions,
+  RefundParams,
+  RefundSubscriptionPaymentResponse,
 } from '../../types';
 
 export class SubscriptionPaymentResource {
@@ -59,6 +62,40 @@ export class SubscriptionPaymentResource {
       method: 'GET',
       query,
       path: '/v1/subscription-payments/',
+    });
+  }
+
+  /**
+   * Refund one subscription payment in full or in part through Stripe. Leave out `amount` to
+   * refund everything still refundable, or refund again to refund the rest in parts. A refund
+   * cannot be undone. The subscription keeps running: it is not canceled or paused. Fires the
+   * `subscription_payment.refunded` webhook.
+   *
+   * Throws a `ValidationError` when nothing is left to refund, the amount is more than what is
+   * left or the payment was never taken. Throws a `ConflictError` while another refund of the
+   * payment is running.
+   *
+   * @example
+   * const { data: payment } = await client.subscriptionPayments.refund(
+   *   subscriptionPaymentId,
+   *   { amount: 1000, reason: 'duplicate' },
+   *   { idempotencyKey: crypto.randomUUID() }
+   * );
+   */
+  async refund(
+    subscriptionPaymentId: string,
+    params: RefundParams,
+    options: RefundOptions = {}
+  ): Promise<RefundSubscriptionPaymentResponse> {
+    if (!subscriptionPaymentId) {
+      throw new Error('Subscription payment ID is required');
+    }
+
+    return this.client.request<RefundSubscriptionPaymentResponse>({
+      method: 'POST',
+      path: `/v1/subscription-payments/${encodeURIComponent(subscriptionPaymentId)}/refund`,
+      body: params,
+      headers: { 'Idempotency-Key': options.idempotencyKey },
     });
   }
 }

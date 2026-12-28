@@ -6,6 +6,8 @@ import type {
   CancelPaymentResponse,
   PaymentList,
   PaymentResponse,
+  RefundParams,
+  RefundPaymentResponse,
 } from '../../types';
 
 const PAYMENT_ID_1 = '6812fe6e9f39b6760576f01c';
@@ -574,6 +576,70 @@ describe('PaymentResource', () => {
       expect(spy).not.toHaveBeenCalled();
     });
   });
+
+  describe('refund', () => {
+    const REFUNDED_PAYMENT: RefundPaymentResponse = {
+      data: {
+        ...BASE_PAYMENT,
+        status: 'partial_refund',
+        amountRefunded: 1500,
+        lastRefundReason: 'requested_by_customer',
+        lastRefundReasonNote: 'Arrived damaged',
+      },
+    };
+
+    it('POSTs the params as the body with the idempotency key and returns the raw response', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue(REFUNDED_PAYMENT);
+
+      const params: RefundParams = {
+        amount: 1500,
+        reason: 'requested_by_customer',
+        note: 'Arrived damaged',
+        sendEmail: true,
+      };
+      const result = await paymentResource.refund(PAYMENT_ID_1, params, {
+        idempotencyKey: 'refund-1',
+      });
+
+      expect(result).toEqual(REFUNDED_PAYMENT);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: `/v1/payments/${PAYMENT_ID_1}/refund`,
+        body: params,
+        headers: { 'Idempotency-Key': 'refund-1' },
+      });
+    });
+
+    it('sends no idempotency key when none is given', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue(REFUNDED_PAYMENT);
+
+      await paymentResource.refund(PAYMENT_ID_1, { reason: 'duplicate' });
+
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: `/v1/payments/${PAYMENT_ID_1}/refund`,
+        body: { reason: 'duplicate' },
+        headers: { 'Idempotency-Key': undefined },
+      });
+    });
+
+    it('encodes the id in the path', async () => {
+      vi.spyOn(client, 'request').mockResolvedValue(REFUNDED_PAYMENT);
+
+      await paymentResource.refund('a/b?c', { reason: 'duplicate' });
+
+      expect(vi.mocked(client.request).mock.calls[0][0].path).toBe('/v1/payments/a%2Fb%3Fc/refund');
+    });
+
+    it('throws for a missing payment id without calling the API', async () => {
+      const spy = vi.spyOn(client, 'request');
+
+      await expect(paymentResource.refund('', { reason: 'duplicate' })).rejects.toThrow(
+        'Payment ID is required'
+      );
+      expect(spy).not.toHaveBeenCalled();
+    });
+  });
 });
 
 describe('PaymentResource livemode on the wire', () => {
@@ -613,5 +679,46 @@ describe('PaymentResource livemode on the wire', () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe('https://api.example.com/v1/payments/');
     expect(fetchMock.mock.calls[1][0]).toBe(`https://api.example.com/v1/payments/${PAYMENT_ID_1}`);
+  });
+});
+
+describe('PaymentResource refund on the wire', () => {
+  let fetchMock: ReturnType<typeof vi.fn>;
+  let paymentResource: PaymentResource;
+
+  beforeEach(() => {
+    fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'application/json' },
+      json: async () => ({ data: BASE_PAYMENT }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    paymentResource = new PaymentResource(
+      new CheckoutPageApiClient({ apiKey: 'k', baseUrl: 'https://api.example.com' })
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('sends the idempotency key as the Idempotency-Key header', async () => {
+    await paymentResource.refund(PAYMENT_ID_1, { reason: 'duplicate' }, { idempotencyKey: 'k-1' });
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(`https://api.example.com/v1/payments/${PAYMENT_ID_1}/refund`);
+    expect(init.headers).toMatchObject({
+      Authorization: 'Bearer k',
+      'Content-Type': 'application/json',
+      'Idempotency-Key': 'k-1',
+    });
+    expect(JSON.parse(init.body)).toEqual({ reason: 'duplicate' });
+  });
+
+  it('sends no Idempotency-Key header without a key', async () => {
+    await paymentResource.refund(PAYMENT_ID_1, { reason: 'duplicate' });
+
+    expect(fetchMock.mock.calls[0][1].headers).not.toHaveProperty('Idempotency-Key');
   });
 });

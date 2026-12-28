@@ -193,6 +193,23 @@ export type CancelPaymentParams = NonNullable<
 export type CancelPaymentResponse =
   operations['payments/cancel']['responses'][200]['content']['application/json'];
 
+/** The body of a refund. The same for payments, bookings and subscription payments. */
+export type RefundParams = NonNullable<
+  operations['payments/refund']['requestBody']
+>['content']['application/json'];
+
+export type RefundOptions = {
+  /**
+   * A unique key for this refund, such as a UUID, sent as the `Idempotency-Key` header. Retry a
+   * failed or timed-out request with the same key: if the refund was already made, you get the
+   * record back instead of a second refund.
+   */
+  idempotencyKey?: string;
+};
+
+export type RefundPaymentResponse =
+  operations['payments/refund']['responses'][200]['content']['application/json'];
+
 // Subscriptions
 export type SubscriptionList =
   operations['subscriptions/list']['responses'][200]['content']['application/json'];
@@ -340,6 +357,9 @@ export type CreateBookingParams = NonNullable<
 export type CreateBookingResponse =
   operations['bookings/create']['responses'][201]['content']['application/json'];
 
+export type RefundBookingResponse =
+  operations['bookings/refund']['responses'][200]['content']['application/json'];
+
 // Tickets
 export type ValidateTicketData =
   operations['tickets/validate']['responses'][200]['content']['application/json'];
@@ -380,6 +400,9 @@ export type SubscriptionPayment = SubscriptionPaymentList['data'][number];
 
 export type SubscriptionPaymentResponse =
   operations['subscription-payments/get']['responses'][200]['content']['application/json'];
+
+export type RefundSubscriptionPaymentResponse =
+  operations['subscription-payments/refund']['responses'][200]['content']['application/json'];
 
 export type SubscriptionPaymentListArgs =
   operations['subscription-payments/list']['parameters']['query'];

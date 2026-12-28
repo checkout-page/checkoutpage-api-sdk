@@ -6,6 +6,9 @@ import type {
   CreateBookingParams,
   CreateBookingResponse,
   ReadOptions,
+  RefundBookingResponse,
+  RefundOptions,
+  RefundParams,
 } from '../../types';
 
 export class BookingResource {
@@ -131,6 +134,39 @@ export class BookingResource {
       method: 'GET',
       query,
       path: '/v1/bookings/',
+    });
+  }
+
+  /**
+   * Refund an event booking in full or in part through Stripe. Leave out `amount` to refund
+   * everything still refundable, or refund again to refund the rest in parts. A refund cannot be
+   * undone. The booking and its tickets stay valid. Fires the `booking.refunded` webhook.
+   *
+   * Throws a `ValidationError` when nothing is left to refund, the amount is more than what is
+   * left or there was no card or wallet payment to refund (a complimentary booking, for example).
+   * Throws a `ConflictError` while another refund of the booking is running.
+   *
+   * @example
+   * const { data: booking } = await client.bookings.refund(
+   *   bookingId,
+   *   { reason: 'requested_by_customer', note: 'Cannot attend' },
+   *   { idempotencyKey: crypto.randomUUID() }
+   * );
+   */
+  async refund(
+    bookingId: string,
+    params: RefundParams,
+    options: RefundOptions = {}
+  ): Promise<RefundBookingResponse> {
+    if (!bookingId) {
+      throw new Error('Booking ID is required');
+    }
+
+    return this.client.request<RefundBookingResponse>({
+      method: 'POST',
+      path: `/v1/bookings/${encodeURIComponent(bookingId)}/refund`,
+      body: params,
+      headers: { 'Idempotency-Key': options.idempotencyKey },
     });
   }
 }

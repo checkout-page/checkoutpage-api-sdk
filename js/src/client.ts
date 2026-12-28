@@ -19,6 +19,7 @@ export interface RequestOptions {
   body?: unknown;
   query?: Record<string, string | number | boolean | undefined>;
   formData?: FormData;
+  headers?: Record<string, string | undefined>;
 }
 
 export class CheckoutPageApiClient {
@@ -43,6 +44,9 @@ export class CheckoutPageApiClient {
       Authorization: `Bearer ${this.apiKey}`,
       'User-Agent': '@checkoutpage/sdk/0.1.0',
     };
+    for (const [name, value] of Object.entries(options.headers ?? {})) {
+      if (value !== undefined) headers[name] = value;
+    }
 
     // Only set Content-Type for JSON requests (FormData sets its own boundary)
     if (!options.formData) {

@@ -6,6 +6,9 @@ import type {
   PaymentListParams,
   PaymentResponse,
   ReadOptions,
+  RefundOptions,
+  RefundParams,
+  RefundPaymentResponse,
 } from '../../types';
 
 export class PaymentResource {
@@ -92,6 +95,46 @@ export class PaymentResource {
       method: 'POST',
       path: `/v1/payments/${encodeURIComponent(paymentId)}/cancel`,
       body: params,
+    });
+  }
+
+  /**
+   * Refund a one-time payment in full or in part through Stripe. Leave out `amount` to refund
+   * everything still refundable, or refund again to refund the rest in parts. A refund cannot be
+   * undone. It does not end the order: the order stays active, stock is not put back and the buyer
+   * keeps access to its files. Use `cancel` to end the order. Fires the `payment.refunded` webhook.
+   *
+   * Throws a `ValidationError` when nothing is left to refund, the amount is more than what is
+   * left or there was no card or wallet payment to refund. Throws a `ConflictError` while another
+   * refund of the payment is running.
+   *
+   * @example
+   * const { data: payment } = await client.payments.refund(paymentId, {
+   *   reason: 'requested_by_customer',
+   * });
+   *
+   * @example
+   * // Refund $15.00, email a receipt and make a retry safe
+   * await client.payments.refund(
+   *   paymentId,
+   *   { amount: 1500, reason: 'requested_by_customer', note: 'Arrived damaged', sendEmail: true },
+   *   { idempotencyKey: crypto.randomUUID() }
+   * );
+   */
+  async refund(
+    paymentId: string,
+    params: RefundParams,
+    options: RefundOptions = {}
+  ): Promise<RefundPaymentResponse> {
+    if (!paymentId) {
+      throw new Error('Payment ID is required');
+    }
+
+    return this.client.request<RefundPaymentResponse>({
+      method: 'POST',
+      path: `/v1/payments/${encodeURIComponent(paymentId)}/refund`,
+      body: params,
+      headers: { 'Idempotency-Key': options.idempotencyKey },
     });
   }
 }

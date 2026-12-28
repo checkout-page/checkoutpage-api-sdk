@@ -626,4 +626,36 @@ describe('SubscriptionPaymentResource', () => {
       expect(spy.mock.calls[2][0].query.starting_after).toBeUndefined();
     });
   });
+
+  describe('refund', () => {
+    const SUBSCRIPTION_PAYMENT_ID = '6812fe6e9f39b6760576f0bb';
+
+    it('POSTs the params as the body with the idempotency key', async () => {
+      const refunded = { data: { id: SUBSCRIPTION_PAYMENT_ID, partiallyRefunded: true } };
+      vi.spyOn(client, 'request').mockResolvedValue(refunded);
+
+      const result = await subscriptionPaymentResource.refund(
+        SUBSCRIPTION_PAYMENT_ID,
+        { amount: 1000, reason: 'duplicate' },
+        { idempotencyKey: 'refund-sp-1' }
+      );
+
+      expect(result).toEqual(refunded);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: `/v1/subscription-payments/${SUBSCRIPTION_PAYMENT_ID}/refund`,
+        body: { amount: 1000, reason: 'duplicate' },
+        headers: { 'Idempotency-Key': 'refund-sp-1' },
+      });
+    });
+
+    it('throws for a missing subscription payment id without calling the API', async () => {
+      const spy = vi.spyOn(client, 'request');
+
+      await expect(subscriptionPaymentResource.refund('', { reason: 'duplicate' })).rejects.toThrow(
+        'Subscription payment ID is required'
+      );
+      expect(spy).not.toHaveBeenCalled();
+    });
+  });
 });

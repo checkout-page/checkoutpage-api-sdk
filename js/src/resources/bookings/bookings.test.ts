@@ -863,4 +863,36 @@ describe('BookingResource', () => {
       expect(sent.body).not.toHaveProperty('complimentary');
     });
   });
+
+  describe('refund', () => {
+    const BOOKING_ID = '6812fe6e9f39b6760576f0aa';
+
+    it('POSTs the params as the body with the idempotency key', async () => {
+      const refunded = { data: { id: BOOKING_ID, status: 'refunded', amountRefunded: 4500 } };
+      vi.spyOn(client, 'request').mockResolvedValue(refunded);
+
+      const result = await bookingResource.refund(
+        BOOKING_ID,
+        { reason: 'requested_by_customer', note: 'Cannot attend' },
+        { idempotencyKey: 'refund-booking-1' }
+      );
+
+      expect(result).toEqual(refunded);
+      expect(client.request).toHaveBeenCalledWith({
+        method: 'POST',
+        path: `/v1/bookings/${BOOKING_ID}/refund`,
+        body: { reason: 'requested_by_customer', note: 'Cannot attend' },
+        headers: { 'Idempotency-Key': 'refund-booking-1' },
+      });
+    });
+
+    it('throws for a missing booking id without calling the API', async () => {
+      const spy = vi.spyOn(client, 'request');
+
+      await expect(bookingResource.refund('', { reason: 'duplicate' })).rejects.toThrow(
+        'Booking ID is required'
+      );
+      expect(spy).not.toHaveBeenCalled();
+    });
+  });
 });
