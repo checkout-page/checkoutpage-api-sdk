@@ -13,6 +13,7 @@
     "timestamp": "{{body.timestamp}}",
     "sellerId": "{{body.sellerId}}",
     "booking": "{{body.data.booking}}",
+    "refund": "{{body.data.refund}}",
     "recoveryUrl": "{{body.data.recoveryUrl}}"
   }
 }

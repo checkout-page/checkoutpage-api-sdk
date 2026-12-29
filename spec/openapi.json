@@ -113092,6 +113092,201 @@
         ]
       }
     },
+    "/v1/bookings/:bookingId/refund": {
+      "post": {
+        "description": "Refunds an event booking in full or in part through Stripe and returns the booking. Leave out `amount` to refund everything still refundable. Refund again to refund the rest in parts. A refund cannot be undone. It is a money correction only: the booking and its tickets stay valid. Send an `Idempotency-Key` header so a retried request cannot refund twice. Fires the `booking.refunded` webhook.",
+        "operationId": "bookings/refund",
+        "parameters": [
+          {
+            "description": "The ID of the event booking to refund.",
+            "in": "path",
+            "name": "bookingId",
+            "required": true,
+            "schema": {
+              "description": "The ID of the event booking to refund.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A unique key for this refund, such as a UUID. Send the same key when you retry a request: if a refund was already made with that key, the request returns the record as it is instead of refunding again. Keys are kept per payment.",
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "description": "A unique key for this refund, such as a UUID. Send the same key when you retry a request: if a refund was already made with that key, the request returns the record as it is instead of refunding again. Keys are kept per payment.",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "description": "Refunds money to the customer through Stripe. A refund cannot be undone. It does not cancel the order, put stock back or remove access to files. Refund more than once to refund in parts.",
+                "properties": {
+                  "amount": {
+                    "description": "Amount to refund in the smallest currency unit (for example, `2500` for $25.00). Omit it to refund everything still refundable. Cannot be more than what is still refundable.",
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  "note": {
+                    "description": "Free-text note stored with the refund. Returned as `lastRefundReasonNote`.",
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  "reason": {
+                    "description": "Why the money is refunded. Valid values: duplicate, fraudulent, requested_by_customer.",
+                    "enum": [
+                      "duplicate",
+                      "fraudulent",
+                      "requested_by_customer"
+                    ],
+                    "type": "string"
+                  },
+                  "sendEmail": {
+                    "description": "When `true`, emails the customer a refund receipt. Defaults to `false`.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetailResponse"
+                }
+              }
+            },
+            "description": "Booking refunded"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "This order is already fully refunded",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - invalid body, nothing is left to refund, the amount is more than what is still refundable, there was no card or wallet payment to refund (a complimentary order or a payment recorded offline), the payment isn't complete or Stripe refused the refund"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Booking not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Booking not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "A refund operation is already in progress for this charge. Please try again in a moment.",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - another refund of this booking is in progress; try again shortly"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Refund a booking",
+        "tags": [
+          "Events"
+        ]
+      }
+    },
     "/v1/bookings/:bookingId/ticket-pdf": {
       "get": {
         "description": "Returns the booking's ticket PDF as the response body (`application/pdf`), containing every ticket in the booking. The response is the file itself, not JSON. Each request returns the current PDF, so ticket changes (for example attendee updates) are reflected on the next download. This endpoint requires your API key, so never call it from a browser, mobile app, or email link - proxy it through your own server instead: your user clicks a download button in your app, your server calls this endpoint and streams the file back. To link to the PDF from an email or host it at a stable URL, download it and attach or re-host it yourself. Returns 404 when no PDF exists, for example when the booking is unpaid or abandoned.",
@@ -132202,6 +132397,201 @@
         ]
       }
     },
+    "/v1/payments/:paymentId/refund": {
+      "post": {
+        "description": "Refunds a one-time payment in full or in part through Stripe and returns the payment. Leave out `amount` to refund everything still refundable. Refund again to refund the rest in parts. A refund cannot be undone. It is a money correction only: the order stays active, stock is not put back and the buyer keeps access to the order's files. To end the order as well, cancel the payment. Send an `Idempotency-Key` header so a retried request cannot refund twice. Fires the `payment.refunded` webhook.",
+        "operationId": "payments/refund",
+        "parameters": [
+          {
+            "description": "The ID of the payment to refund. Bookings for events have their own endpoint.",
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "description": "The ID of the payment to refund. Bookings for events have their own endpoint.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A unique key for this refund, such as a UUID. Send the same key when you retry a request: if a refund was already made with that key, the request returns the record as it is instead of refunding again. Keys are kept per payment.",
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "description": "A unique key for this refund, such as a UUID. Send the same key when you retry a request: if a refund was already made with that key, the request returns the record as it is instead of refunding again. Keys are kept per payment.",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "description": "Refunds money to the customer through Stripe. A refund cannot be undone. It does not cancel the order, put stock back or remove access to files. Refund more than once to refund in parts.",
+                "properties": {
+                  "amount": {
+                    "description": "Amount to refund in the smallest currency unit (for example, `2500` for $25.00). Omit it to refund everything still refundable. Cannot be more than what is still refundable.",
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  "note": {
+                    "description": "Free-text note stored with the refund. Returned as `lastRefundReasonNote`.",
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  "reason": {
+                    "description": "Why the money is refunded. Valid values: duplicate, fraudulent, requested_by_customer.",
+                    "enum": [
+                      "duplicate",
+                      "fraudulent",
+                      "requested_by_customer"
+                    ],
+                    "type": "string"
+                  },
+                  "sendEmail": {
+                    "description": "When `true`, emails the customer a refund receipt. Defaults to `false`.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentDetailResponse"
+                }
+              }
+            },
+            "description": "Payment refunded"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "This order is already fully refunded",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - invalid body, nothing is left to refund, the amount is more than what is still refundable, there was no card or wallet payment to refund (a complimentary order or a payment recorded offline), the payment isn't complete or Stripe refused the refund"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Payment not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Payment not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "A refund operation is already in progress for this charge. Please try again in a moment.",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - another refund of this payment is in progress; try again shortly"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Refund a payment",
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
     "/v1/products/": {
       "get": {
         "description": "Returns a paginated list of your products, newest first, including archived products.",
@@ -141574,6 +141964,201 @@
         ]
       }
     },
+    "/v1/subscription-payments/:subscriptionPaymentId/refund": {
+      "post": {
+        "description": "Refunds one subscription payment in full or in part through Stripe and returns the subscription payment. Leave out `amount` to refund everything still refundable. Refund again to refund the rest in parts. A refund cannot be undone. It does not cancel or pause the subscription. Send an `Idempotency-Key` header so a retried request cannot refund twice. Fires the `subscription_payment.refunded` webhook.",
+        "operationId": "subscription-payments/refund",
+        "parameters": [
+          {
+            "description": "The ID of the subscription payment to refund.",
+            "in": "path",
+            "name": "subscriptionPaymentId",
+            "required": true,
+            "schema": {
+              "description": "The ID of the subscription payment to refund.",
+              "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "A unique key for this refund, such as a UUID. Send the same key when you retry a request: if a refund was already made with that key, the request returns the record as it is instead of refunding again. Keys are kept per payment.",
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "description": "A unique key for this refund, such as a UUID. Send the same key when you retry a request: if a refund was already made with that key, the request returns the record as it is instead of refunding again. Keys are kept per payment.",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "description": "Refunds money to the customer through Stripe. A refund cannot be undone. It does not cancel the order, put stock back or remove access to files. Refund more than once to refund in parts.",
+                "properties": {
+                  "amount": {
+                    "description": "Amount to refund in the smallest currency unit (for example, `2500` for $25.00). Omit it to refund everything still refundable. Cannot be more than what is still refundable.",
+                    "exclusiveMinimum": 0,
+                    "type": "integer"
+                  },
+                  "note": {
+                    "description": "Free-text note stored with the refund. Returned as `lastRefundReasonNote`.",
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  "reason": {
+                    "description": "Why the money is refunded. Valid values: duplicate, fraudulent, requested_by_customer.",
+                    "enum": [
+                      "duplicate",
+                      "fraudulent",
+                      "requested_by_customer"
+                    ],
+                    "type": "string"
+                  },
+                  "sendEmail": {
+                    "description": "When `true`, emails the customer a refund receipt. Defaults to `false`.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionPaymentDetailResponse"
+                }
+              }
+            },
+            "description": "Subscription payment refunded"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "This subscription payment is already fully refunded",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request - invalid body, nothing is left to refund, the amount is more than what is still refundable, the payment was never taken or Stripe refused the refund"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Missing or invalid API key",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized - Missing or invalid API key"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Insufficient permissions requires: BOOKINGS_WRITE",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden - Insufficient permissions or validation error"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Subscription payment not found",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Subscription payment not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "A refund operation is already in progress for this charge. Please try again in a moment.",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict - another refund of this subscription payment is in progress; try again shortly"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "API key rate limit exceeded. Please try again later."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiRateLimitResponse"
+                }
+              }
+            },
+            "description": "Rate Limit Exceeded - Please try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Internal server error",
+                  "status": "error",
+                  "type": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SellerApiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "api_key_auth": []
+          }
+        ],
+        "summary": "Refund a subscription payment",
+        "tags": [
+          "Subscription Payments"
+        ]
+      }
+    },
     "/v1/subscriptions/": {
       "get": {
         "description": "Returns a paginated list of your subscriptions. The subscriptions are sorted in order, with the most recent subscriptions appearing first.",
@@ -146819,10 +147404,12 @@
                 "payment.created",
                 "payment.paid",
                 "payment.canceled",
+                "payment.refunded",
                 "booking.abandoned",
                 "booking.created",
                 "booking.paid",
                 "booking.canceled",
+                "booking.refunded",
                 "ticket.created",
                 "ticket.canceled",
                 "ticket.updated",
@@ -146844,7 +147431,8 @@
                 "subscription.resumed",
                 "subscription.expired",
                 "subscription_payment.paid",
-                "subscription_payment.failed"
+                "subscription_payment.failed",
+                "subscription_payment.refunded"
               ],
               "type": "string"
             }
@@ -146885,7 +147473,7 @@
                           "events": {
                             "description": "Events this endpoint receives.",
                             "items": {
-                              "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                              "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                               "enum": [
                                 "webhook.test",
                                 "customer.created",
@@ -146894,10 +147482,12 @@
                                 "payment.created",
                                 "payment.paid",
                                 "payment.canceled",
+                                "payment.refunded",
                                 "booking.abandoned",
                                 "booking.created",
                                 "booking.paid",
                                 "booking.canceled",
+                                "booking.refunded",
                                 "ticket.created",
                                 "ticket.canceled",
                                 "ticket.updated",
@@ -146919,7 +147509,8 @@
                                 "subscription.resumed",
                                 "subscription.expired",
                                 "subscription_payment.paid",
-                                "subscription_payment.failed"
+                                "subscription_payment.failed",
+                                "subscription_payment.refunded"
                               ],
                               "type": "string"
                             },
@@ -147138,7 +147729,7 @@
                       "subscription.created"
                     ],
                     "items": {
-                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
+                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded.",
                       "enum": [
                         "customer.created",
                         "customer.updated",
@@ -147146,10 +147737,12 @@
                         "payment.created",
                         "payment.paid",
                         "payment.canceled",
+                        "payment.refunded",
                         "booking.abandoned",
                         "booking.created",
                         "booking.paid",
                         "booking.canceled",
+                        "booking.refunded",
                         "ticket.created",
                         "ticket.canceled",
                         "ticket.updated",
@@ -147171,7 +147764,8 @@
                         "subscription.resumed",
                         "subscription.expired",
                         "subscription_payment.paid",
-                        "subscription_payment.failed"
+                        "subscription_payment.failed",
+                        "subscription_payment.refunded"
                       ],
                       "type": "string"
                     },
@@ -147242,7 +147836,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147251,10 +147845,12 @@
                               "payment.created",
                               "payment.paid",
                               "payment.canceled",
+                              "payment.refunded",
                               "booking.abandoned",
                               "booking.created",
                               "booking.paid",
                               "booking.canceled",
+                              "booking.refunded",
                               "ticket.created",
                               "ticket.canceled",
                               "ticket.updated",
@@ -147276,7 +147872,8 @@
                               "subscription.resumed",
                               "subscription.expired",
                               "subscription_payment.paid",
-                              "subscription_payment.failed"
+                              "subscription_payment.failed",
+                              "subscription_payment.refunded"
                             ],
                             "type": "string"
                           },
@@ -147524,7 +148121,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147533,10 +148130,12 @@
                               "payment.created",
                               "payment.paid",
                               "payment.canceled",
+                              "payment.refunded",
                               "booking.abandoned",
                               "booking.created",
                               "booking.paid",
                               "booking.canceled",
+                              "booking.refunded",
                               "ticket.created",
                               "ticket.canceled",
                               "ticket.updated",
@@ -147558,7 +148157,8 @@
                               "subscription.resumed",
                               "subscription.expired",
                               "subscription_payment.paid",
-                              "subscription_payment.failed"
+                              "subscription_payment.failed",
+                              "subscription_payment.refunded"
                             ],
                             "type": "string"
                           },
@@ -147805,7 +148405,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -147814,10 +148414,12 @@
                               "payment.created",
                               "payment.paid",
                               "payment.canceled",
+                              "payment.refunded",
                               "booking.abandoned",
                               "booking.created",
                               "booking.paid",
                               "booking.canceled",
+                              "booking.refunded",
                               "ticket.created",
                               "ticket.canceled",
                               "ticket.updated",
@@ -147839,7 +148441,8 @@
                               "subscription.resumed",
                               "subscription.expired",
                               "subscription_payment.paid",
-                              "subscription_payment.failed"
+                              "subscription_payment.failed",
+                              "subscription_payment.refunded"
                             ],
                             "type": "string"
                           },
@@ -148076,7 +148679,7 @@
                       "subscription.created"
                     ],
                     "items": {
-                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed.",
+                      "description": "An event a webhook can subscribe to. Valid values: customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded.",
                       "enum": [
                         "customer.created",
                         "customer.updated",
@@ -148084,10 +148687,12 @@
                         "payment.created",
                         "payment.paid",
                         "payment.canceled",
+                        "payment.refunded",
                         "booking.abandoned",
                         "booking.created",
                         "booking.paid",
                         "booking.canceled",
+                        "booking.refunded",
                         "ticket.created",
                         "ticket.canceled",
                         "ticket.updated",
@@ -148109,7 +148714,8 @@
                         "subscription.resumed",
                         "subscription.expired",
                         "subscription_payment.paid",
-                        "subscription_payment.failed"
+                        "subscription_payment.failed",
+                        "subscription_payment.refunded"
                       ],
                       "type": "string"
                     },
@@ -148178,7 +148784,7 @@
                         "events": {
                           "description": "Events this endpoint receives.",
                           "items": {
-                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, booking.abandoned, booking.created, booking.paid, booking.canceled, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
+                            "description": "An event a webhook can subscribe to. Valid values: webhook.test, customer.created, customer.updated, payment.abandoned, payment.created, payment.paid, payment.canceled, payment.refunded, booking.abandoned, booking.created, booking.paid, booking.canceled, booking.refunded, ticket.created, ticket.canceled, ticket.updated, submission.created, submission.updated, submission.canceled, checkout_page.created, checkout_page.updated, product.created, product.updated, subscription.abandoned, subscription.created, subscription.trialing, subscription.scheduled, subscription.active, subscription.completed, subscription.canceled, subscription.paused, subscription.resumed, subscription.expired, subscription_payment.paid, subscription_payment.failed, subscription_payment.refunded. `webhook.test` is the payload sent by the dashboard's test-delivery action.",
                             "enum": [
                               "webhook.test",
                               "customer.created",
@@ -148187,10 +148793,12 @@
                               "payment.created",
                               "payment.paid",
                               "payment.canceled",
+                              "payment.refunded",
                               "booking.abandoned",
                               "booking.created",
                               "booking.paid",
                               "booking.canceled",
+                              "booking.refunded",
                               "ticket.created",
                               "ticket.canceled",
                               "ticket.updated",
@@ -148212,7 +148820,8 @@
                               "subscription.resumed",
                               "subscription.expired",
                               "subscription_payment.paid",
-                              "subscription_payment.failed"
+                              "subscription_payment.failed",
+                              "subscription_payment.refunded"
                             ],
                             "type": "string"
                           },
@@ -148920,6 +149529,132 @@
         "summary": "booking.paid"
       }
     },
+    "/webhook/booking_refunded_webhook": {
+      "post": {
+        "description": "Triggered once for each refund of an event booking, from the API, the dashboard or Stripe. `refund` is this refund. `amountRefunded` on the booking is the total refunded so far. A refund does not cancel the booking or its tickets.",
+        "operationId": "webhooks/booking.refunded",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "booking": {
+                        "$ref": "#/components/schemas/Booking"
+                      },
+                      "refund": {
+                        "description": "One refund. A record refunded in parts has one of these per refund: `amountRefunded` on the record is their total.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount of this refund in the smallest currency unit.",
+                            "type": "integer"
+                          },
+                          "createdAt": {
+                            "description": "When the refund was recorded.",
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "currency": {
+                            "description": "Three-letter ISO currency code, in lowercase.",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "The ID of the refund. It is one of the `transactionIds` on the refunded record.",
+                            "type": "string"
+                          },
+                          "note": {
+                            "description": "Free-text note stored with the refund.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "reason": {
+                            "description": "Why the money is refunded. Valid values: duplicate, fraudulent, requested_by_customer.",
+                            "enum": [
+                              "duplicate",
+                              "fraudulent",
+                              "requested_by_customer",
+                              null
+                            ],
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "amount",
+                          "currency"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "booking",
+                      "refund"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "booking.refunded"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "booking.refunded"
+      }
+    },
     "/webhook/checkout_page_created_webhook": {
       "post": {
         "description": "Triggered when a checkout page is created",
@@ -149517,6 +150252,132 @@
           }
         },
         "summary": "payment.paid"
+      }
+    },
+    "/webhook/payment_refunded_webhook": {
+      "post": {
+        "description": "Triggered once for each refund of a payment, from the API, the dashboard or Stripe. `refund` is this refund. `amountRefunded` on the payment is the total refunded so far.",
+        "operationId": "webhooks/payment.refunded",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "payment": {
+                        "$ref": "#/components/schemas/Payment"
+                      },
+                      "refund": {
+                        "description": "One refund. A record refunded in parts has one of these per refund: `amountRefunded` on the record is their total.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount of this refund in the smallest currency unit.",
+                            "type": "integer"
+                          },
+                          "createdAt": {
+                            "description": "When the refund was recorded.",
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "currency": {
+                            "description": "Three-letter ISO currency code, in lowercase.",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "The ID of the refund. It is one of the `transactionIds` on the refunded record.",
+                            "type": "string"
+                          },
+                          "note": {
+                            "description": "Free-text note stored with the refund.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "reason": {
+                            "description": "Why the money is refunded. Valid values: duplicate, fraudulent, requested_by_customer.",
+                            "enum": [
+                              "duplicate",
+                              "fraudulent",
+                              "requested_by_customer",
+                              null
+                            ],
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "amount",
+                          "currency"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "payment",
+                      "refund"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "payment.refunded"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "payment.refunded"
       }
     },
     "/webhook/product_created_webhook": {
@@ -156371,6 +157232,132 @@
           }
         },
         "summary": "subscription_payment.paid"
+      }
+    },
+    "/webhook/subscription_payment_refunded_webhook": {
+      "post": {
+        "description": "Triggered once for each refund of a subscription payment made from the API or the dashboard. `refund` is this refund. A refund does not cancel the subscription.",
+        "operationId": "webhooks/subscription_payment.refunded",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "refund": {
+                        "description": "One refund. A record refunded in parts has one of these per refund: `amountRefunded` on the record is their total.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount of this refund in the smallest currency unit.",
+                            "type": "integer"
+                          },
+                          "createdAt": {
+                            "description": "When the refund was recorded.",
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "currency": {
+                            "description": "Three-letter ISO currency code, in lowercase.",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "The ID of the refund. It is one of the `transactionIds` on the refunded record.",
+                            "type": "string"
+                          },
+                          "note": {
+                            "description": "Free-text note stored with the refund.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "reason": {
+                            "description": "Why the money is refunded. Valid values: duplicate, fraudulent, requested_by_customer.",
+                            "enum": [
+                              "duplicate",
+                              "fraudulent",
+                              "requested_by_customer",
+                              null
+                            ],
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "amount",
+                          "currency"
+                        ],
+                        "type": "object"
+                      },
+                      "subscriptionPayment": {
+                        "$ref": "#/components/schemas/SubscriptionPaymentDetail"
+                      }
+                    },
+                    "required": [
+                      "subscriptionPayment",
+                      "refund"
+                    ],
+                    "type": "object"
+                  },
+                  "event": {
+                    "enum": [
+                      "subscription_payment.refunded"
+                    ],
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "description": "Unique identifier for idempotency",
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "deprecated": true,
+                    "type": "string"
+                  },
+                  "sellerId": {
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "seller_id": {
+                    "deprecated": true,
+                    "description": "Unique identifier. Must be in BSON ObjectId format.",
+                    "example": "65f4a1c2e4a9f3d2b1c0a9e8",
+                    "pattern": "^[0-9a-fA-F]{24}$",
+                    "type": "string"
+                  },
+                  "timestamp": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seller_id",
+                  "sellerId",
+                  "timestamp",
+                  "event_id",
+                  "eventId",
+                  "event",
+                  "data"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully."
+          }
+        },
+        "summary": "subscription_payment.refunded"
       }
     },
     "/webhook/subscription_resumed_webhook": {

@@ -389,6 +389,20 @@ const failed = await checkoutpage.subscriptionPayments.list({
 const unpaid = await checkoutpage.subscriptionPayments.list({ paid: 'false' });
 ```
 
+#### Refund a subscription payment
+
+```typescript
+const { data: payment } = await checkoutpage.subscriptionPayments.refund(
+  subscriptionPaymentId,
+  { amount: 1000, reason: 'duplicate' },
+  { idempotencyKey: crypto.randomUUID() }
+);
+```
+
+This refunds one payment. The subscription keeps running: it is not canceled or paused. The
+options are the same as for `payments.refund`. Refunding fires the `subscription_payment.refunded`
+webhook.
+
 ### Payments
 
 #### List payments
@@ -412,6 +426,33 @@ const previousPage = await checkoutpage.payments.list({
   ending_before: firstPage.data[0].id,
 });
 ```
+
+#### Refund a payment
+
+```typescript
+const { data: payment } = await checkoutpage.payments.refund(
+  paymentId,
+  { amount: 1500, reason: 'requested_by_customer', note: 'Arrived damaged', sendEmail: true },
+  { idempotencyKey: crypto.randomUUID() }
+);
+
+console.log(payment.status, payment.amountRefunded); // 'partial_refund' 1500
+```
+
+Leave out `amount` to refund everything still refundable. Refund again to refund the rest in parts.
+`reason` is one of `duplicate`, `fraudulent` or `requested_by_customer`. `sendEmail: true` emails
+the customer a refund receipt.
+
+A refund cannot be undone. It is a money correction only: the order stays active, stock is not put
+back and the buyer keeps access to the order's files. To end the order as well, cancel it.
+
+Pass an `idempotencyKey` and reuse it when you retry after a timeout or network error. If the first
+request already refunded, the retry returns the payment instead of refunding twice.
+
+A payment with nothing left to refund, an amount above what is left or no card payment to refund
+(a complimentary order, or one paid offline) throws a `ValidationError`. A second refund of the same
+payment while one is running throws a `ConflictError`. Refunding fires the `payment.refunded`
+webhook.
 
 #### Cancel a payment
 
@@ -560,6 +601,20 @@ const paidFor = await checkoutpage.bookings.list({
   isComplimentary: 'false',
 });
 ```
+
+#### Refund a booking
+
+```typescript
+const { data: booking } = await checkoutpage.bookings.refund(
+  bookingId,
+  { reason: 'requested_by_customer', note: 'Cannot attend' },
+  { idempotencyKey: crypto.randomUUID() }
+);
+```
+
+The booking and its tickets stay valid. The options are the same as for `payments.refund`. A
+complimentary booking has no payment to refund and throws a `ValidationError`. Refunding fires the
+`booking.refunded` webhook.
 
 ### Invoices
 

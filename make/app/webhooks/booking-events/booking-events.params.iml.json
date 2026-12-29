@@ -5,7 +5,13 @@
     "label": "Events",
     "required": true,
     "multiple": true,
-    "default": ["booking.created", "booking.paid", "booking.abandoned", "booking.canceled"],
+    "default": [
+      "booking.created",
+      "booking.paid",
+      "booking.abandoned",
+      "booking.canceled",
+      "booking.refunded"
+    ],
     "options": [
       {
         "label": "Booking created",
@@ -22,6 +28,10 @@
       {
         "label": "Booking canceled",
         "value": "booking.canceled"
+      },
+      {
+        "label": "Booking refunded",
+        "value": "booking.refunded"
       }
     ]
   }

@@ -13,6 +13,7 @@
     "timestamp": "{{body.timestamp}}",
     "sellerId": "{{body.sellerId}}",
     "subscriptionPayment": "{{body.data.subscriptionPayment}}",
+    "refund": "{{body.data.refund}}",
     "attemptCount": "{{body.data.attemptCount}}",
     "nextPaymentAttemptAt": "{{body.data.nextPaymentAttemptAt}}"
   }

@@ -94,5 +94,13 @@
     "variants": null,
     "visitId": null
   },
+  "refund": {
+    "amount": 0,
+    "createdAt": null,
+    "currency": "text",
+    "id": "text",
+    "note": null,
+    "reason": null
+  },
   "recoveryUrl": null
 }

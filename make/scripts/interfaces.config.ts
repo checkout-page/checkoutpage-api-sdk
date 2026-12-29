@@ -20,8 +20,9 @@ export interface Target {
     recoveryUrl?: boolean;
     data?: DataSource[];
     // Spec webhook names; their extra `data` fields join the bundle, and the first one's event
-    // is the sample's.
+    // is the sample's unless `sampleEvent` is set.
     webhooks?: string[];
+    sampleEvent?: string;
   };
 }
 
@@ -42,14 +43,19 @@ const trigger = (
   module: string,
   path: string,
   key: string,
-  opts: { recoveryUrl?: boolean; labels?: Labels } = {}
+  opts: { recoveryUrl?: boolean; labels?: Labels; webhooks?: string[] } = {}
 ): Target => ({
   module,
   method: 'GET',
   path,
   items: true,
   ...(opts.labels ? { labels: under(key, opts.labels) } : {}),
-  wrap: { event: true, key, ...(opts.recoveryUrl ? { recoveryUrl: true } : {}) },
+  wrap: {
+    event: true,
+    key,
+    ...(opts.recoveryUrl ? { recoveryUrl: true } : {}),
+    ...(opts.webhooks ? { webhooks: opts.webhooks, sampleEvent: `${key}.created` } : {}),
+  },
 });
 
 const read =
@@ -69,10 +75,12 @@ export const targets: Target[] = [
   trigger('watchPayments', '/v1/payments/', 'payment', {
     recoveryUrl: true,
     labels: { ...CHECKOUT_PAGE, ...UPSELL },
+    webhooks: ['payment_refunded_webhook'],
   }),
   trigger('watchBookings', '/v1/bookings/', 'booking', {
     recoveryUrl: true,
     labels: { ...EVENT, ...UPSELL },
+    webhooks: ['booking_refunded_webhook'],
   }),
   trigger('watchTickets', '/v1/tickets/', 'ticket', { labels: { pageId: EVENT.pageId } }),
   trigger('watchSubscriptions', '/v1/subscriptions/', 'subscription', {
@@ -88,7 +96,11 @@ export const targets: Target[] = [
     wrap: {
       event: true,
       key: 'subscriptionPayment',
-      webhooks: ['subscription_payment_paid_webhook', 'subscription_payment_failed_webhook'],
+      webhooks: [
+        'subscription_payment_paid_webhook',
+        'subscription_payment_failed_webhook',
+        'subscription_payment_refunded_webhook',
+      ],
     },
   },
   trigger('watchSubmissions', '/v1/submissions/', 'submission', { labels: FORM }),

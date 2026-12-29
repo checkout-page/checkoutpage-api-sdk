@@ -31,11 +31,11 @@ Checkout Page support gave you another URL.
 
 | Module                            | What it does                                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Watch payments                    | Triggers when a payment is created, paid, abandoned or canceled.                                |
-| Watch bookings                    | Triggers when an event booking is created, paid, abandoned or canceled.                         |
+| Watch payments                    | Triggers when a payment is created, paid, abandoned, canceled or refunded.                      |
+| Watch bookings                    | Triggers when an event booking is created, paid, abandoned, canceled or refunded.               |
 | Watch tickets                     | Triggers when a ticket is created, updated or canceled.                                         |
 | Watch subscriptions               | Triggers when a subscription is created or changes status.                                      |
-| Watch subscription payments       | Triggers when a subscription payment is paid or fails.                                          |
+| Watch subscription payments       | Triggers when a subscription payment is paid, fails or is refunded.                             |
 | Watch submissions                 | Triggers when a form submission is created, updated or canceled.                                |
 | Watch customers                   | Triggers when a customer is created or updated.                                                 |
 | Watch checkout pages and products | Triggers when a checkout page or product is created or updated.                                 |
@@ -103,11 +103,11 @@ selected by default:
 
 | Trigger                           | Events                                                                                                      |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Watch payments                    | Payment created, paid, abandoned, canceled                                                                  |
-| Watch bookings                    | Booking created, paid, abandoned, canceled                                                                  |
+| Watch payments                    | Payment created, paid, abandoned, canceled, refunded                                                        |
+| Watch bookings                    | Booking created, paid, abandoned, canceled, refunded                                                        |
 | Watch tickets                     | Ticket created, updated, canceled                                                                           |
 | Watch subscriptions               | Subscription created, trialing, scheduled, active, completed, canceled, paused, resumed, expired, abandoned |
-| Watch subscription payments       | Subscription payment paid, failed                                                                           |
+| Watch subscription payments       | Subscription payment paid, failed, refunded                                                                 |
 | Watch submissions                 | Submission created, updated, canceled                                                                       |
 | Watch customers                   | Customer created, updated                                                                                   |
 | Watch checkout pages and products | Checkout page created, updated, product created, updated                                                    |

@@ -49,5 +49,13 @@
     "updatedAt": "2026-01-01T12:00:00.000Z"
   },
   "attemptCount": 1,
-  "nextPaymentAttemptAt": null
+  "nextPaymentAttemptAt": null,
+  "refund": {
+    "amount": 0,
+    "createdAt": null,
+    "currency": "text",
+    "id": "text",
+    "note": null,
+    "reason": null
+  }
 }
