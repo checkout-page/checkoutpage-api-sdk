@@ -345,3 +345,15 @@ export {
   ValidationError,
   APIError,
 } from './errors';
+export {
+  signCustomerToken,
+  createCustomerSession,
+  verifyCustomerSession,
+  endCustomerSession,
+  CustomerTokenRefusedError,
+} from './customer-login/customer-login';
+export type {
+  CustomerTokenOptions,
+  CustomerSession,
+  CustomerSessionAccess,
+} from './customer-login/customer-login';
